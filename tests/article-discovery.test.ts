@@ -54,6 +54,7 @@ const exactTagCases = {
     "one-model-not-enough",
     "prose-exams",
     "trial-review-system",
+    "unattended-software-factory",
     "unattended-workflow-resume",
     "workflow-vs-skill",
   ],

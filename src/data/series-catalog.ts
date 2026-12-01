@@ -161,6 +161,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "stale-doc-smoke-detector",
       "steal-determinism-layer",
       "test-theater",
+      "unattended-software-factory",
     ],
     validConnectors: ["hook", "automation"],
   },
