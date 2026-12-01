@@ -21,6 +21,7 @@ function formatDate(d: Date): string {
   return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
 }
 
+const siteTitle = "gggodlin — AI 工作流實戰筆記";
 const siteDescription = "跟 Claude Code 一起踩坑，邊寫 code 邊寫心得。";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const rssURL = new URL("rss.xml", Astro.site);
@@ -47,11 +48,11 @@ const serializedBlogJsonLd = JSON.stringify(blogJsonLd).replace(/</g, "\\u003c")
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>gggodlin</title>
+    <title>{siteTitle}</title>
     <meta name="description" content={siteDescription} />
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="gggodlin" />
+    <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={siteDescription} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="gggodlin" />
