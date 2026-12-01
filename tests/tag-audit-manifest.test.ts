@@ -31,6 +31,7 @@ const expectedPreConnectorTags = {
   "dcg-safety-lock": ["claude-code", "hook", "security", "tooling", "tool-adoption"],
   "decouple-workflow-from-models": ["vendor-swap", "model-routing", "proxy", "subagent", "security", "methodology"],
   "deep-research-rate-limit": ["claude-code", "workflow", "deep-research"],
+  "dont-let-ai-grade-itself": ["code-review", "review-governance", "verify", "multi-model", "ai-workflow", "methodology"],
   "exit-0-illusion": ["claude-code", "subagent", "fabrication", "verify"],
   "gpt-in-cc-performance": ["claude-code", "vendor-swap", "gpt", "llm", "model-behavior"],
   "gpt-in-cc": ["claude-code", "vendor-swap", "gpt", "llm"],
@@ -152,6 +153,7 @@ const expectedTopicMemberships = {
   "dcg-safety-lock": ["tools", "automation"],
   "decouple-workflow-from-models": ["workflow", "models", "tools"],
   "deep-research-rate-limit": ["workflow"],
+  "dont-let-ai-grade-itself": ["workflow", "models", "quality"],
   "exit-0-illusion": ["workflow", "quality"],
   "gpt-in-cc-performance": ["models"],
   "gpt-in-cc": ["models"],
@@ -197,7 +199,7 @@ function readCurrentArticleTags(slug: string): readonly string[] {
   return tags;
 }
 
-test("approved connector manifest defines the 52-article final corpus", () => {
+test("approved connector manifest defines the 53-article final corpus", () => {
   const articleSlugs = blogCorpus.map((article) => article.slug);
   const expectedSlugs = Object.keys(expectedFinalTags).sort((left, right) => left.localeCompare(right));
   const affectedArticles = Object.keys(approvedConnectorAdditions)
@@ -209,9 +211,9 @@ test("approved connector manifest defines the 52-article final corpus", () => {
   const usedTags = new Set<string>(Object.values(expectedFinalTags).flat());
   const registryIds = new Set(canonicalTagRegistry.entries.map((entry) => entry.id));
 
-  assert.equal(articleSlugs.length, 52);
+  assert.equal(articleSlugs.length, 53);
   assert.deepEqual(articleSlugs, expectedSlugs);
-  assert.equal(assignmentCount, 258);
+  assert.equal(assignmentCount, 264);
   assert.equal(approvedAdditionCount, 24);
   assert.equal(affectedArticles.length, 20);
   assert.equal(registryIds.size, 58);
@@ -240,7 +242,7 @@ test("approved audit manifest fixes registry IDs and aliases without a migration
   assert.equal(registryIds.has("token-optimization"), true);
 });
 
-test("six broad topics match the approved labels, memberships, counts, and 52-article coverage", () => {
+test("six broad topics match the approved labels, memberships, counts, and 53-article coverage", () => {
   assert.deepEqual(topicGroups, expectedTopicGroups);
   assert.throws(
     () => createTopicGroups([{ id: "invalid", label: "Invalid", tags: ["unknown-tag"] }]),
@@ -260,12 +262,12 @@ test("six broad topics match the approved labels, memberships, counts, and 52-ar
   }
 
   assert.deepEqual(topicCounts, {
-    workflow: 19,
-    models: 18,
+    workflow: 20,
+    models: 19,
     tools: 21,
     memory: 8,
-    quality: 22,
+    quality: 23,
     automation: 19,
   });
-  assert.equal(coveredArticles, 52);
+  assert.equal(coveredArticles, 53);
 });

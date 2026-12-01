@@ -172,6 +172,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "review 不只要增加視角；還要讓發現接受獨立複查、讓人保留否決權，並在審查前補上 diff 本身看不到的影響面。",
     members: [
       "advisor-one-question",
+      "dont-let-ai-grade-itself",
       "model-routing",
       "one-model-not-enough",
       "review-materiality-gate",
