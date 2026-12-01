@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>gggodlin</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f3ee;
+      --panel: #eeede6;
+      --ink: #191817;
+      --secondary: #5a554e;
+      --muted: #8a847a;
+      --terracotta: #c96442;
+      --peach: #e89268;
+      --rule: #d8d3c8;
+      --serif: Georgia, "Songti TC", "Noto Serif TC", serif;
+      --sans: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+      --mono: "SF Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    .card {
+      width: 1200px;
+      height: 630px;
+      padding: 72px 84px;
+      background: var(--paper);
+    }
+
+    .wordmark {
+      margin: 0 0 28px;
+      font-family: var(--serif);
+      font-size: 144px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.04;
+    }
+
+    .terminal {
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      background: var(--panel);
+      font-family: var(--mono);
+    }
+
+    .title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 49px;
+      padding-inline: 26px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .title-bar span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .title-bar span:nth-child(2) { background: var(--peach); }
+    .title-bar span:nth-child(3) { background: var(--muted); }
+
+    .command {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: baseline;
+      column-gap: 31px;
+      margin: 0;
+      padding: 29px 36px 33px;
+      font-size: 44px;
+      line-height: 1.34;
+    }
+
+    .prompt {
+      color: var(--secondary);
+      font-size: 38px;
+      white-space: nowrap;
+    }
+
+    .prompt b {
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .address {
+      margin: 27px 0 0;
+      color: var(--secondary);
+      font-family: var(--mono);
+      font-size: 32px;
+      line-height: 1.2;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="wordmark">gggodlin</h1>
+    <div class="terminal">
+      <div class="title-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="command">
+        <span class="prompt" aria-hidden="true"><b>$</b> claude</span>
+        <span>跟 Claude Code 一起踩坑，<br>邊寫 code 邊寫心得。</span>
+      </p>
+    </div>
+    <p class="address">blog.gggodlin.com</p>
+  </main>
+</body>
+</html>

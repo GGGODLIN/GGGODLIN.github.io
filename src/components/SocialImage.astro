@@ -1,0 +1,10 @@
+---
+// 圖檔由 src/og/default-card.html 產生：playwright screenshot --viewport-size=1200,630 file://<該檔絕對路徑> public/og/default.png
+// 社群平台會丟掉相對網址，所以 og:image 必須是含網域的絕對網址
+const imageURL = new URL("/og/default.png", Astro.site);
+---
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="gggodlin：跟 Claude Code 一起踩坑，邊寫 code 邊寫心得。" />
+<meta name="twitter:image" content={imageURL} />

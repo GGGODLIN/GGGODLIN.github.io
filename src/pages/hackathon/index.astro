@@ -4,6 +4,7 @@ import ThemeBoot from "../../components/ThemeBoot.astro";
 import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 import Nav from "../../components/Nav.astro";
 import Analytics from "../../components/Analytics.astro";
+import SocialImage from "../../components/SocialImage.astro";
 
 const entries = [
   {
@@ -49,7 +50,8 @@ const serializedHackathonJsonLd = JSON.stringify(hackathonJsonLd).replace(/</g, 
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="gggodlin" />
     <meta property="og:locale" content="zh_TW" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <SocialImage />
     <link rel="alternate" type="application/rss+xml" title="gggodlin" href={rssURL} />
     <script is:inline type="application/ld+json" set:html={serializedHackathonJsonLd} />
     <ThemeBoot />
