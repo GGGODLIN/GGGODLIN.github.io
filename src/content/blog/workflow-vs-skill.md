@@ -9,7 +9,7 @@ tags: ["claude-code", "workflow", "skill", "deep-research"]
 
 # ultracode workflow，別跑完就丟
 
-多數人用 ultracode 現場生一支腳本、跑完就關掉了。沒人按 `s` 存。這是從 session-only 設計機制和社群觀察推導出的判斷，不是有統計數字支撐的宣稱。但機制如此，不存下次就要重新來過。
+用 ultracode 現場生一支腳本，跑完就關掉，下次得重新來過。從預設的存檔方式和社群觀察來看，我猜多數人就這樣用。要留著下次跑，就按 `s` 存下來。
 
 ---
 
@@ -20,8 +20,6 @@ tags: ["claude-code", "workflow", "skill", "deep-research"]
 一個是 **prompt 關鍵字**：在輸入框打 `ultracode`，CC 會現場生一支 JavaScript 腳本，叫一批 subagent 在背景的隔離環境裡跑，你只收最後的結果。這就是接手 `workflow` 觸發角色的那個，觸發後不會動到 session 的 effort 設定。
 
 另一個是 **`/effort ultracode` 檔位**：等於把 effort 開到最高，再加上每個正經任務都自動編排成 workflow。它只活在當下這個 session，關掉就重置，沒辦法寫進設定檔留著。
-
-同名，但不是同一個東西。
 
 觸發 workflow 的方式有三種，都還在：第一種是 prompt 關鍵字（現在改叫 `ultracode`）、第二種是直接用自然語句描述任務、第三種是用 `/<name>` 點名已經存好的 named workflow。2026-06-02 的 v2.1.160 只動了第一種的關鍵字，把 `workflow` 改名成 `ultracode`，舊的打 `workflow` 已經不會觸發了。這個改名目前只記在 [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)，[官方文件](https://code.claude.com/docs/en/workflows)截至 2026-06-02 查證仍寫舊關鍵字 `workflow`，以 CHANGELOG 為準。
 
@@ -35,13 +33,13 @@ tags: ["claude-code", "workflow", "skill", "deep-research"]
 
 > Use skills when the know-how should be reusable. Use workflows when the orchestration itself should be repeatable.
 
-[Skill](https://code.claude.com/docs/en/skills) 存的是「指令」，Claude 遵循後結果進 context window。Workflow 存的是「編排本身」，runtime 執行 JS 腳本、只回最終答案。兩者留存路徑不同，不是誰取代誰。
+[Skill](https://code.claude.com/docs/en/skills) 存的是「指令」，Claude 遵循後結果進 context window。Workflow 存的是「編排本身」，執行 JS 腳本後只回最終答案。
 
 這樣算起來，固化的載體有三種：slash command、skill、workflow，各自對應不同需求。你要固化的是一條單線做法或一段知識，那是 skill 的活；是多個 agent 並行、或好幾個階段要照固定順序跑，才輪到 workflow。
 
 存成 named workflow 的方法：`/workflows` 視圖按 `s`，Tab 選存入 `.claude/workflows/`（專案共用）或 `~/.claude/workflows/`（個人全域）。之後 `/<name>` 呼叫，可以透過全域變數 `args` 接收參數復用。
 
-存法簡單，但有幾條硬限制要知道：腳本本身不能太大，一支 workflow 最多開到一千個 agent，能同時並行的數量看你機器有幾顆核心（大概十幾個上限），而且腳本裡不能用會變動的東西，像當下時間或亂數，不然會破壞它續跑時的快取。
+腳本有大小限制。一支 workflow 最多開到一千個 agent，能同時並行的數量看你機器有幾顆核心（大概十幾個上限）。為了讓續跑能沿用快取，腳本得避開當下時間或亂數這類會變動的值。
 
 ---
 
@@ -76,12 +74,12 @@ CC 內建了一支官方的 deep-research workflow（編在程式裡，沒有檔
 3. 按 `s` 存檔是額外刻意的一步，預設不存。
 4. `/effort ultracode` 常駐模式 session-only，結束重置，無法持久化。
 
-這不是使用者懶，是設計本身。官方文件也直接說：「If you exit Claude Code while a workflow is running, the next session starts the workflow fresh.」
+官方文件也直接說「If you exit Claude Code while a workflow is running, the next session starts the workflow fresh.」
 
 ---
 
 ## skill 還是 workflow，怎麼選
 
-一句話分：你要固化的是一條單線做法或一段知識，用 skill；是多個 agent 並行、或多階段要照固定順序跑，用 workflow。兩者不是誰取代誰，skill 寫不出來的「多 agent 並行」就交給 workflow。
+一句話分：你要固化的是一條單線做法或一段知識，用 skill；是多個 agent 並行、或多階段要照固定順序跑，用 workflow。
 
-ultracode 的真正價值不在「現場生一支、跑完就丟」，而在「把編排本身存成可復用資產」。這個步驟需要刻意為之：按 `s` 存、用 `/<name>` 點名。不做這步，ultracode 永遠只是 session 內的一次性編排，關掉就沒了。
+想把這次的編排留到下次用，就按 `s` 存成 named workflow，下次用 `/<name>` 點名。

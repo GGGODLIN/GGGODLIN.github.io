@@ -15,7 +15,7 @@ tags: ["claude-code", "memory", "vector-db", "retrospective", "tool-adoption"]
 
 ## 裝的時候覺得很合理
 
-Cursor 2023 爆紅，核心敘事是「AI 第一次真懂整個 repo」，底層據說是 vector embedding 在跑。不管底層對不對，那個「AI 懂我」的體感是真的，然後就有一批人開始把 RAG 這套邏輯帶進個人工作流，想複製同樣感覺。
+Cursor 2023 爆紅，核心敘事是「AI 第一次真懂整個 repo」，底層據說用了向量 embedding。有一批人也想在自己的工作流程裡重現那種「AI 懂我」的感覺，就把 RAG 帶了進來。
 
 我也是這批人。
 
@@ -44,7 +44,7 @@ hook 每次都有 log，每次對話結束都有觸發，感覺一直在動。�
 
 ## 退役前做了 6 個測試，結果讓我有點難受🤣
 
-帶著「說不定 0.09% 只是因為我懶得搜尋，不代表搜起來沒用」的自我安慰，挑了 6 個真實工作查詢，mempalace MCP 對照直接 grep MEMORY.md：
+看到搜尋/drawer 比只有 0.09%，我想知道真的要找答案時，mempalace 能不能幫上忙。我挑了 6 個真實工作查詢，用 mempalace MCP 搜尋，再對照直接 grep MEMORY.md 的結果。
 
 | 查詢 | mempalace | grep |
 |---|---|---|
@@ -57,13 +57,11 @@ hook 每次都有 log，每次對話結束都有觸發，感覺一直在動。�
 
 6/6，grep 全對，mempalace 全錯。
 
-不是一題兩題的問題，是系統性的。
-
 ---
 
 ## 根本原因不是 ChromaDB 爛，是語料性質不對盤
 
-我原本以為向量搜尋失準是 HNSW 參數沒調好，或是 embedding model 的問題，測了才知道根本不是這個層次的事。
+我原本懷疑是 HNSW 參數或 embedding 模型。做完這組對照，我回頭看兩邊拿來搜尋的內容。
 
 問題是 3,429 條 drawers 的內容本質——原始 session 對話片段，未整理，命中了也只有上下文片段，沒有結論。grep MEMORY.md 命中的是什麼？是我手工整理過的結論濃縮，自帶答案。
 
@@ -71,7 +69,7 @@ hook 每次都有 log，每次對話結束都有觸發，感覺一直在動。�
 
 要不要把抽取流程換成 LLM 萃取精華片段？那就等於手工整理 memory，向量索引那層反而多餘。也評估過 Mem0、Memori 的混合方案，以及阿里的 ReMe（有趣的事：AgentScope ReMe Light 模式長期記憶檔案名稱就叫 MEMORY.md，和我手工系統完全相同）——結論一樣，替代方案只解召回那一半，語料整理那一半不解。
 
-整理品質決定結果，不是撈取演算法。
+對我這類查詢，先把內容整理成能直接回答問題的摘要，才是關鍵。
 
 ---
 
@@ -94,8 +92,6 @@ hook 每次都有 log，每次對話結束都有觸發，感覺一直在動。�
 Claude Code binary 2.1.98+ 版本裡藏了 `/dream` skill（Piebald-AI/claude-code-system-prompts 10.1k★ 驗證從 npm bundle 提取）——但被 kill-switch 擋住沒發布；Anthropic Dreams API 進 Managed Agents Research Preview；OpenClaw Dreaming v2026.4.5+ 走 cron + Light/REM/Deep 三階段；社群 `grandamenium/dream-skill`（55★）走 Stop hook + 24 小時條件。
 
 共同方向：從向量撈取移向排程式蒸餾整合，也就是「定期把原始 session 蒸成整理過的片段」。我用 macOS launchd cron + `claude -p` 每日跑的做法，和 Anthropic 內部設計方向相同。
-
-這個不是說自己早，只是確認了退役決策的方向沒錯。
 
 ---
 

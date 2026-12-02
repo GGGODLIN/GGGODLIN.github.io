@@ -11,7 +11,7 @@ tags: ["claude-code", "workflow", "workflow-resume", "deep-research"]
 
 我想讓一個會展開成上百個 agent 的重型研究，在我睡覺的時候自己跑完，就算用的是額度不大的帳號也一樣。這是我一開始想搞這套 resume 機制的出發點。
 
-難點在這種 workflow 跑幾十分鐘就把一段「每 5 小時的額度上限」燒爆，接著只能停下來等下一段恢復。它的因果順序是「幾十分鐘燒爆、然後等」，從頭到尾經過的時間拉到數小時甚至跨夜，大半都在等，不是 CPU 一直在跑。想讓它無人值守跑完，就得有個東西看著額度、撞上限自動暫停、等額度恢復自動接著跑，跨好幾段才行。
+難點在這種 workflow 跑幾十分鐘就把一段「每 5 小時的額度上限」燒爆，接著只能停下來等下一段恢復。從頭到尾可能拉到數小時甚至跨夜，大半時間都在等額度恢復。想讓它無人值守跑完，就得有個東西看著額度、撞上限自動暫停、等額度恢復自動接著跑，跨好幾段才行。
 
 這其實是上一篇的續集。[第二篇](https://gggodlin.github.io/blog/deep-research-rate-limit/) 處理的是另一種壓力：75 個 agent 同時湧入、撞上伺服器 429，用自建的批次節流版搞定；節流之後，額度這道牆才浮出來。
 
@@ -29,7 +29,7 @@ tags: ["claude-code", "workflow", "workflow-resume", "deep-research"]
 
 讀起來很直觀。跑過的會從快取回來，沒跑完的繼續跑。理所當然，對吧。
 
-官方同一份文件的 [#cost](https://code.claude.com/docs/en/workflows#cost) 段寫：「Runs count toward your plan's usage and rate limits like any other session」、「stop the run … without losing completed work」。官方的賣點是「不丟已完成的工作」，「省 token」那個推斷是讀者腦補的，官方沒這樣說。
+官方同一份文件的 [#cost](https://code.claude.com/docs/en/workflows#cost) 段寫：「Runs count toward your plan's usage and rate limits like any other session」、「stop the run … without losing completed work」。官方說的是保留已完成的工作。實際能省多少 token，要看續跑時有哪些 agent 能從快取取回結果。
 
 ---
 
@@ -47,17 +47,17 @@ resume 的運作方式是把腳本從頭到尾重新執行一遍，過程中對�
 
 LLM 自己每次回答不完全一樣沒關係，進度紀錄凍結了上次的輸出、重跑時直接讀。要確定的是「把 agent 串起來的那段膠水程式碼，從相同的輸入每次都產生相同的 prompt」，也就是 workflow 的確定性。
 
-這正是官方「completed / cached」那句話沒說出來的前提。誤判的根源是官方文字給了一個合理但不完整的預期，讀者照字面理解完全沒錯。
+這就是官方「completed / cached」那句話省略的前提。
 
 ---
 
 ## 非確定性在哪裡
 
-根因在 Fetch 階段，而且這是官方 `/deep-research` 本來就有的設計，不是我 fork 出來才有的，我用的 paced 版只是直接繼承了它。
+根因在 Fetch 階段。我用的 paced 版沿用了官方 `/deep-research` 的設計。
 
 官方的 search→fetch 是一條沒有「等結果到齊」關卡的 pipeline：Fetch 在 Search 結果陸續回來時就開始跑，靠一個共用的計數器和一份清單追蹤哪些 URL 已經被選走。問題是 pipeline 的完成順序不固定，五個 Search angle 哪個先回來每次都不一樣。這個共用狀態在不固定的順序下被改寫，選出的 URL 集合和排序每次執行就可能不同，Fetch 的 prompt 跟著變。Fetch 一變，下游抽出來的主張、Verify 的 prompt 全部跟著變。從 Scope + Search 之後，所有 agent 的 prompt 跨次對不上，快取全部 miss。
 
-換句話說，你直接用官方原版 `/deep-research`、跑到一半 pause 再 resume，會踩到一模一樣的事。
+官方原版 `/deep-research` 暫停後續跑時，也可能因為選出的 URL 或順序變動而重跑。
 
 ---
 
@@ -71,7 +71,7 @@ LLM 自己每次回答不完全一樣沒關係，進度紀錄凍結了上次的�
 
 ## 怎麼確認 resume 真的重用了
 
-不能靠感覺，要有硬數字。方法是數各段啟動的 transcript 新增了多少 agent-*.jsonl，對照 journal 的 agentCount 增量。從快取 replay 的 agent 不產生新的 jsonl；真正重花 token 重新執行的才會產生。
+我用每段執行紀錄裡新增的 agent-*.jsonl 數量，對照 journal 的 agentCount 增量。只有實際執行、花掉 token 的 agent 才會產生新的 jsonl。
 
 確定性修後的三段 resume 實測（2026-06-07）：
 
@@ -86,11 +86,11 @@ LLM 自己每次回答不完全一樣沒關係，進度紀錄凍結了上次的�
 
 第二段是關鍵：新跑 60 個 agent，journal 只加 54。前一段那 52 個重量級 agent（Scope / Search / Fetch，包含抓了 27 份完整來源）已經在 journal 裡，這次只從快取 replay，不會再產生新 jsonl，所以不算在這 60 裡、也不再花 token。
 
-有人會問：第二段這 60 個不也很多嗎？這 60 個不是重跑，是第二段本來就輪到要做的新工作，幾乎全是 Verify 驗證。前一段那些重的（帶完整來源的 Scope / Search / Fetch）已經 replay 掉、不用再做了；真正白做的重跑，只有那 6 個邊界 agent。
+第二段的 60 次執行裡，絕大多數是原定由這一段處理的 Verify 工作，只有 6 個邊界 agent 是重跑。
 
 重跑浪費怎麼算：每段「新產生 jsonl 減 journal 增量」就是那段的邊界重跑，第一段 52−52=0、第二段 60−54=6、第三段 11−4=7，合計 13。這些是 pause 剛好落在 Verify 批次中段、還沒寫進 journal 就被中斷、resume 後重跑的 agent，都很輕。
 
-沒有確定性修的對照：第二段不會只新增 60，而會接近第二段該完成的 106 個，因為已 journal 的前綴之後幾乎全部重跑。
+拿第二段的 60 個來對照，如果 Fetch 的順序還會變，新增數量可能接近第二段原先該完成的 106 個，因為已寫入 journal 的前綴之後幾乎都得重跑。
 
 ---
 
@@ -102,13 +102,13 @@ LLM 自己每次回答不完全一樣沒關係，進度紀錄凍結了上次的�
 
 ## 為什麼這才是重點
 
-省 token 只是副產物，主線是：低額度帳號也能在無人值守下跑完重型 workflow。
+我修 Fetch 的順序，是為了讓低額度帳號也能在無人值守時跑完重型 workflow。
 
-官方其實有手動的 pause/resume：在 `/workflows` 進度視圖選中那個 run，按 `p` 就能暫停或繼續。問題是這要人在電腦前盯著、自己按。我要的是跨好幾段額度、人去睡覺它自己跑完，手動按鍵做不到，才自建一套自動的。
+在官方的 `/workflows` 進度視圖選中那個 run，按 `p` 就能手動暫停或繼續。要讓研究在我睡覺時跨好幾段額度接著跑，我把暫停和續跑也自動化了。
 
-自建的 workflow-monitor 掛一個 watch 監控額度，接近上限就觸發 TaskStop 暫停（門檻設在 85% 不是 100%，留緩衝給延遲和快取更新），等下一段「每 5 小時的額度上限」恢復後自動喚醒 resume。額度是滾動恢復的，不是固定時間重置；有一次 pause 剛好卡在快重置的時間點，等大概 3 分鐘整段額度就歸零、自動接著跑。整個迴圈不需要人在旁邊。
+自建的 workflow-monitor 掛一個 watch 監控額度，接近上限就觸發 TaskStop 暫停。門檻設在 85%，到 100% 之前的空間留給延遲和快取更新。等下一段「每 5 小時的額度上限」恢復後，workflow 就會自動醒來接著跑。額度會滾動恢復。有一次 pause 剛好卡在快重置的時間點，等大概 3 分鐘，整段額度的用量就歸零，workflow 自動接著跑。
 
-確定性是這條路成立的前提。照機制推，若 resume 不確定性、每次喚醒幾乎全重跑，很可能跨了好幾段額度還卡在原地，同時把 7 天週額度一直燒在重跑上。這個推論我沒真遇過，但機制是這樣走的，官方 #cost 段也寫明重跑吃額度。修了確定性，低額度帳號才扛得起這種規模的研究。
+依官方 #cost 段的說法，每次執行都會計入額度。如果每次喚醒都因為 prompt 變了而幾乎全重跑，workflow 可能跨了好幾段還卡在原地，連 7 天週額度都花在重跑上。
 
 附帶一個個人小妙招：不想等額度自然恢復，pause 後用 /login 切到一個用量還很低的帳號，watch 讀到它還有額度就自動 resume 繼續跑，費用計到新帳號。
 
@@ -126,4 +126,4 @@ LLM 自己每次回答不完全一樣沒關係，進度紀錄凍結了上次的�
 
 一開始我想要的很簡單：讓重型研究在我睡覺的時候自己跑完。
 
-現在這件事成了，而且不需要一個額度很大的帳號。關鍵不是什麼取巧的招，是把 Fetch 那段不確定性修掉，讓 resume 真的能重用跑過的 agent。有了這個，額度小的帳號也扛得起以前只能看著它撞牆的研究規模：掛著、人去睡覺，隔天就跑完了。
+現在這件事成了。把 Fetch 的順序固定下來後，resume 就能重用跑過的 agent。用額度小的帳號也能把以前只能看著它撞牆的研究掛著跑，人去睡覺，隔天回來就跑完了。
