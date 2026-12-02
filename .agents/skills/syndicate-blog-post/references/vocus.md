@@ -5,7 +5,7 @@
 ## 平台硬規則
 
 - 不讀取 localStorage token，也不逆向呼叫內部 API；只操作使用者已登入的 Chrome UI。
-- `啟用整合網址 Beta` 仍要勾並填原站 URL，但公開頁 canonical 預期會指回方格子自己。這是已知限制，不要因此重複發布或無限排查。
+- `啟用整合網址 Beta` 必勾並填原站 URL；驗證時比對公開頁 `link rel=canonical` 與當次填入的原站 URL 並照實記錄（早期曾回 vocus self，2026-12-01 抽查 7 篇已皆指回原站）。即使某篇偶發回 self，只要 UI 已存整合網址且內容完整，也不要因此重複發布或無限排查。
 - AI／工具／Claude Code 類文章分類預設選 `軟體開發`；泛科技文章才選 `科技`。
 - 沒有圖片的文章選 `不使用縮圖`，避免平台預設圖。
 
@@ -37,9 +37,9 @@
 
 1. 在公開頁 driver-side 通過主流程內容硬閘。
 2. 用 `curl` 把公開 HTML 下載到 `/tmp`，用 `rg` 確認標題、末段片段與 canonical。
-3. canonical 預期為 vocus self；只要 UI 已存整合網址且內容完整，就視為成功。
+3. 比對公開 HTML 的 `link rel="canonical"` 與當次填入的原站 URL 並照實記錄（2026-12-01 實測 7 篇皆指回原站；偶發回 vocus self 時只要 UI 已存整合網址且內容完整仍視為成功，不因此重發）。
 4. 立即寫：
 
 ```text
-- YYYY-MM-DD | <slug> | <vocus URL> | canonical=vocus-self（已知 Beta 不生效，全文照轉）
+- YYYY-MM-DD | <slug> | <vocus URL> | canonical=ok（或實測值，如 canonical=vocus-self）
 ```
