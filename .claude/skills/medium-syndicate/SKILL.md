@@ -37,7 +37,7 @@ slug = `src/content/blog/` 下的檔名（不含 .md）；`posts/` 是寫作草�
      let tab = await cua.createBrowserTab("chrome", "https://medium.com/new-story", { sessionName: "📝 Medium Syndicate" });
      ```
      若同回合已有自建 `tab`，直接用 `await tab.goto("https://medium.com/new-story")` 導航。不呼叫 `cua.getState()`，不碰使用者既有無關分頁；若 LCU 未載入、未連線或遭拒絕授權，立即停下回報阻塞，不自行改切 `claude-in-chrome`、`chrome-devtools` 或其他工具。
-   - 讀回首次呼叫附帶的說明文件與初始 AX 狀態：若畫面落在登入頁（無編輯器輸入區），先呼叫 `await tab.markHandoff()`（避免回合結束自動清理關掉使用者的登入分頁），再送出 `mcp__lcu__js({ completion_summary: "Requested Medium login" })` 後停下，請使用者手動登入後說「好了」再續做（不代填帳密）。
+   - 讀回首次呼叫附帶的說明文件與初始 AX 狀態：若畫面落在登入頁（無編輯器輸入區），先呼叫 `await tab.markHandoff()`（避免回合結束自動清理關掉使用者的登入分頁）後停下，請使用者手動登入後說「好了」再續做（不代填帳密）。
    - 已登入看到編輯器 → 呼叫一次 `nodeRepl.write(await agent.documentation.get("capabilities/tab/cdp"));` 解鎖 `cdp` 能力文件。怎樣算做完：確認已登入 Medium 編輯器且 `capabilities/tab/cdp` 文件已讀取。完成後接 Step 6。
 6. **內容注入與逐塊比對（CDP `ClipboardEvent`）**：
    在 `mcp__lcu__js` 中取 `let cdp = await tab.capabilities.get("cdp")`，用 `await import("node:fs")` 從磁碟直接讀 `<outDir>/paste.html`（不手貼長字串或 base64，避免模型複述漂移）：
@@ -59,7 +59,7 @@ slug = `src/content/blog/` 下的檔名（不含 .md）；`posts/` 是寫作草�
    - 點擊對話框內的最終 `Publish` 按鈕送出（使用者已授權，2026-06-13），等待約 7 秒跳轉至公開文章頁。怎樣算做完：頁面跳轉至公開文章 URL 且取得 `article:published_time`。完成後接 Step 10。
 10. **發布後 driver-side 驗證與 LCU 收尾**：
     - Medium 對外部 `curl` 一律回 403，因此直接在已跳轉的公開文章頁透過 `cdp.send("Runtime.evaluate", ...)` 讀取 `document.querySelector('link[rel="canonical"]')?.href` 與 `location.href`（去掉 `?postPublishedType=initial` 查詢參數即乾淨公開 URL），確認 `canonical` 精確指回原站 `canonicalURL`。
-    - **LCU 收尾硬規則**：如果同一輪緊接著還要用同一個 `tab` 跑方格子轉發，就保留 `tab` 續跑並在雙平台都驗完後才送收尾；如果瀏覽器操作到此全部結束，**下一個工具呼叫必須單獨呼叫 `mcp__lcu__js` 並只傳 `completion_summary`**（2–4 個英文字、過去式動詞開頭，如 `"Published Medium story"`，不帶 `code`），送完才可呼叫本地檔案工具進入 Step 11。怎樣算做完：`link[rel="canonical"]` 已確認指回原站，且（若瀏覽器任務結束）已送出單獨的 `completion_summary`。完成後接 Step 11。
+    - **LCU 收尾**：如果同一輪緊接著還要用同一個 `tab` 跑方格子轉發，就保留 `tab` 續跑；如果瀏覽器操作到此全部結束，直接用本地檔案工具進入 Step 11，不另送收尾呼叫（`mcp__lcu__js` 只收 `code`／`timeout_ms`／`title`），也不輸出 `::browser-complete{...}`；LCU 活動由回合結束時的 Stop hook 清理（見 `~/.claude/rules/common/browser-routing.md`）。怎樣算做完：`link[rel="canonical"]` 已確認指回原站。完成後接 Step 11。
 11. **轉發紀錄落檔**（副作用步驟，不可略過）：append 到 `docs/philip/syndication-log.md` 的 `## Medium` 段（含 `publishedAt` ISO 時間以供 24 小時兩篇上限對帳）：
 
     ```
@@ -80,4 +80,4 @@ slug = `src/content/blog/` 下的檔名（不含 .md）；`posts/` 是寫作草�
 - **禁止模型手貼長字串或 base64 進評估腳本**：模型複述數千字元 base64 必然單字漂移（實測「就」變「面」）；在 `cua_repl` 直接 `fs.readFileSync("<outDir>/paste.html", "utf8")` 變數傳遞，或讓瀏覽器跨源 `fetch` 原站（GitHub Pages 具 `access-control-allow-origin: *`），並強制執行逐塊比對（`dispatched: false` 只代表事件被消化，不保證尾段未被壓縮）。
 - **draft-js 一次貼入 45+ 塊長文時偶發尾段壓縮**：前段完全吻合但最後 4–5 塊被合成單一塊時，提取尾段 HTML 對最後一個 `.graf` 用 `Range.selectNodeContents` 選取後補派一次 `ClipboardEvent('paste')` 並清除錯合殘塊，再重驗 `mismatchCount === 0`。
 - **Advanced Settings 預設收合且 canonical 欄位常預設 `disabled`**：`/p/<id>/settings` 裡的 `#advanced_settings` 未點擊展開前 DOM 內無子節點；勾選 checkbox 後無論新舊草稿都先檢查有無「Edit canonical link」按鈕（有就先點開），再用 React native input setter 寫值並點「Save canonical link」。
-- **LCU 協定三個硬邊界**：首次呼叫只能單獨一行 `cua.createBrowserTab(...)`、首次使用 `tab.capabilities.get("cdp")` 前須先讀 `agent.documentation.get("capabilities/tab/cdp")`、瀏覽器階段一結束切回本地工具前須單獨送一發只含 `completion_summary` 的 `mcp__lcu__js`（未登入交棒則先 `await tab.markHandoff()`）。
+- **LCU 協定兩個硬邊界**：首次呼叫只能單獨一行 `cua.createBrowserTab(...)`、首次使用 `tab.capabilities.get("cdp")` 前須先讀 `agent.documentation.get("capabilities/tab/cdp")`。瀏覽器階段結束不另送收尾呼叫，`mcp__lcu__js` 只收 `code`／`timeout_ms`／`title`，送 `completion_summary` 會被拒；未登入交棒只呼叫 `await tab.markHandoff()`。
