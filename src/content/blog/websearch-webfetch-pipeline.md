@@ -1,12 +1,12 @@
 ---
-title: "難怪 AI 查文件老是漏細節，它讀的都是小模型二手摘要"
+title: "難怪 AI 查文件總漏細節，讀的都是小模型二手摘要"
 description: "實測拆解 Claude Code 搜尋與讀頁分工：同題搜尋 Exa 6/6 對照 Tavily 與 You.com 1/6，原頁逐點核對 Context.dev 29/35 對照 WebFetch 15/35，最後把抓頁改回原頁存檔直讀並用一週 2,313 份可解析回件 98.7% 有效回傳率驗備援與冷卻。"
 tldr: "當源頭的搜尋與讀頁仍靠不透明後端和小模型轉述，再嚴格的下游把關都失去依據。把找網頁與讀原文分開實測，改為原頁存檔讓主模型直讀，再依實測品質排好備援與冷卻，才能守住輸入品質。"
 pubDate: 2026-12-04
 tags: ["claude-code", "websearch", "tool-evaluation", "fact-check", "report-vs-reality", "methodology"]
 ---
 
-# 難怪 AI 查文件老是漏細節，它讀的都是小模型二手摘要
+# 難怪 AI 查文件總漏細節，讀的都是小模型二手摘要
 
 最近社群一直在傳，說 Claude Code 查網頁的底層其實都是 Haiku 在跑
 
