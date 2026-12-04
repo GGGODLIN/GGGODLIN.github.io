@@ -21,6 +21,12 @@ export const TITLE_MAX_CHARS = 25;
 export const TLDR_BANNED_CLICHES = ["本文將", "反直覺", "總而言之"] as const;
 export const PITFALL_BANNED_TERMS = ["踩坑", "翻車", "防雷"] as const;
 
+// Managed public repositories that must carry a clickable link when named in published prose
+// (codified from recurring Step 3 ablation failure where drafts omitted the verified repo URL).
+export const MANAGED_PUBLIC_TOOL_LINKS: Readonly<Record<string, string>> = {
+  "repo-to-bench": "https://github.com/GGGODLIN/repo-to-bench",
+};
+
 export const TAIWAN_LOCALE_REPLACEMENTS: Readonly<Record<string, string>> = {
   質量: "品質",
   數據庫: "資料庫",
@@ -352,7 +358,32 @@ export function validateEditorialProse(body: string, slug: string): readonly Edi
     });
   }
 
+  for (const [toolName, expectedUrl] of Object.entries(MANAGED_PUBLIC_TOOL_LINKS)) {
+    if (prose.includes(toolName)) {
+      const escapedTool = toolName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escapedUrl = expectedUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const linkPattern = new RegExp(`\\[[^\\]]*${escapedTool}[^\\]]*\\]\\(${escapedUrl}/?\\)`);
+      if (!linkPattern.test(prose)) {
+        violations.push({
+          rule: "prose-managed-tool-link",
+          message: `body mentions "${toolName}" without clickable link to ${expectedUrl}`,
+        });
+      }
+    }
+  }
+
   return violations;
+}
+
+export function validateNoInternalFrontmatterSource(source: string): readonly EditorialViolation[] {
+  const fmSource = extractFrontmatterField(source, "source");
+  if (!fmSource) return [];
+  return [
+    {
+      rule: "frontmatter-no-internal-source",
+      message: `published frontmatter must not leak internal source field ("${fmSource}")`,
+    },
+  ];
 }
 
 export function validatePublishedArticle(input: PublishedArticleInput): readonly EditorialViolation[] {

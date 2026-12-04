@@ -10,6 +10,7 @@ import {
   extractFrontmatterField,
   extractMarkdownBody,
   validateEditorialProse,
+  validateNoInternalFrontmatterSource,
   validatePublishedArticle,
   validateTitle,
   validateTldr,
@@ -107,6 +108,23 @@ test("validateEditorialProse catches pitfall tropes, panzhun, mainland terms, an
       (v) => v.rule === "prose-no-disclaimer-heading",
     ),
   );
+  assert.ok(
+    validateEditorialProse("這篇參考 repo-to-bench 的設計卻忘了附連結。", "brand-new-post").some(
+      (v) => v.rule === "prose-managed-tool-link",
+    ),
+  );
+  assert.deepEqual(
+    validateEditorialProse(
+      "這篇參考 [repo-to-bench](https://github.com/GGGODLIN/repo-to-bench) 的設計並附上連結。",
+      "brand-new-post",
+    ),
+    [],
+  );
+  assert.ok(
+    validateNoInternalFrontmatterSource("---\ntitle: t\nsource: posts/x-MATERIAL.md\n---\n").some(
+      (v) => v.rule === "frontmatter-no-internal-source",
+    ),
+  );
 });
 
 test("every published article passes editorial lint and legacy exemptions contain no stale slugs", () => {
@@ -118,13 +136,16 @@ test("every published article passes editorial lint and legacy exemptions contai
     const tldr = extractFrontmatterField(article.source, "tldr");
     const body = extractMarkdownBody(article.source);
     const firstH1 = extractFirstH1(body);
-    const violations = validatePublishedArticle({
-      slug: article.slug,
-      title: article.title,
-      firstH1,
-      tldr,
-      body,
-    });
+    const violations = [
+      ...validateNoInternalFrontmatterSource(article.source),
+      ...validatePublishedArticle({
+        slug: article.slug,
+        title: article.title,
+        firstH1,
+        tldr,
+        body,
+      }),
+    ];
     for (const violation of violations) {
       failures.push(`${article.slug} [${violation.rule}]: ${violation.message}`);
     }
