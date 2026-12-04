@@ -150,6 +150,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
     minimumCommonConcept:
       "先把可列舉證據交給程式；是否升成 hook、硬攔截或人工放行，取決於復發、誤攔成本與攔截位置，不是焦慮程度。",
     members: [
+      "after-ai-writes-code",
       "checker-layoff",
       "dcg-safety-lock",
       "hook-watchdog",
