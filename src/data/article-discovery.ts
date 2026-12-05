@@ -5,13 +5,13 @@ export interface ArticleDiscoveryItem {
   readonly tagIds: readonly string[];
 }
 
-export interface ArticleDiscoveryState {
+interface ArticleDiscoveryState {
   readonly query: string;
   readonly topicId: string;
   readonly tagId: string;
 }
 
-export type ArticleDiscoveryAction =
+type ArticleDiscoveryAction =
   | { readonly type: "search"; readonly query: string }
   | { readonly type: "topic"; readonly topicId: string }
   | { readonly type: "tag"; readonly tagId: string }
@@ -66,7 +66,7 @@ export function hasArticleDiscoveryFilters(
   );
 }
 
-export interface ArticleDiscoveryParamOptions {
+interface ArticleDiscoveryParamOptions {
   readonly validTopics?: ReadonlySet<string>;
   readonly validTags?: ReadonlySet<string>;
 }

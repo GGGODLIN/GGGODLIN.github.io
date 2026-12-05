@@ -1,6 +1,6 @@
-export type TagDimension = "subject" | "article-angle" | "proper-name";
+type TagDimension = "subject" | "article-angle" | "proper-name";
 
-export interface TagDefinition {
+interface TagDefinition {
   readonly id: string;
   readonly label: string;
   readonly aliases: readonly string[];
@@ -9,7 +9,7 @@ export interface TagDefinition {
   readonly boundary: string;
 }
 
-export interface TagRegistry {
+interface TagRegistry {
   readonly entries: readonly TagDefinition[];
   readonly resolveId: (value: string) => string | undefined;
   readonly getLabel: (id: string) => string;

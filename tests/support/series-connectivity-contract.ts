@@ -9,16 +9,15 @@ export {
   expectedSeries,
   forbiddenSeriesConnectorTags,
   intentionalIslandSlugs,
-  type ExpectedSeriesDefinition,
 };
 
-export interface SeriesConnectivityEdge {
+interface SeriesConnectivityEdge {
   readonly source: string;
   readonly target: string;
   readonly connectors: readonly string[];
 }
 
-export interface SeriesConnectivityResult extends ExpectedSeriesDefinition {
+interface SeriesConnectivityResult extends ExpectedSeriesDefinition {
   readonly connected: boolean;
   readonly components: readonly (readonly string[])[];
   readonly edges: readonly SeriesConnectivityEdge[];

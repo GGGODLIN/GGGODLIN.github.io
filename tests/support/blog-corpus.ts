@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, relative, resolve, sep } from "node:path";
 
-export interface BlogCorpusArticle {
+interface BlogCorpusArticle {
   readonly absolutePath: string;
   readonly fileName: string;
   readonly slug: string;

@@ -1,11 +1,11 @@
-export interface ContentSignature {
+interface ContentSignature {
   readonly topLevelBlocks: number;
   readonly externalLinks: number;
   readonly firstParagraph: string;
   readonly lastParagraph: string;
 }
 
-export interface PastePayloadStats {
+interface PastePayloadStats {
   readonly slug: string;
   readonly canonicalURL: string;
   readonly selfCanonicalVerified: boolean;
@@ -19,9 +19,9 @@ export interface PastePayloadStats {
   readonly contentSignature: ContentSignature;
 }
 
-export type SyndicationPlatform = "medium" | "vocus";
+type SyndicationPlatform = "medium" | "vocus";
 
-export interface SyndicationState {
+interface SyndicationState {
   readonly status: "NEW" | "PUBLISHED" | "QUEUED_DRAFT" | "MEDIUM_COOLDOWN";
   readonly platform: SyndicationPlatform;
   readonly slug: string;
@@ -67,7 +67,7 @@ export function extractCanonicalHref(pageHtml: string): string | null {
   return null;
 }
 
-export function computeContentSignature(pasteHtml: string): ContentSignature {
+function computeContentSignature(pasteHtml: string): ContentSignature {
   const blocks =
     pasteHtml.match(
       /<(?:p|h2|h3|h4|blockquote|ul|ol|figure)\b[^>]*>[\s\S]*?<\/(?:p|h2|h3|h4|blockquote|ul|ol|figure)>/gi,

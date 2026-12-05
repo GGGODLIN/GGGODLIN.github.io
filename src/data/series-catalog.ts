@@ -12,7 +12,7 @@ export interface SeriesArticleSummary {
   readonly pubDate: Date;
 }
 
-export interface SeriesReadingItem {
+interface SeriesReadingItem {
   readonly slug: string;
   readonly title: string;
   readonly pubDate: Date;

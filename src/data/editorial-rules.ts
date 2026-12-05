@@ -1,11 +1,11 @@
 import { parseTldrBlocks } from "./tldr.ts";
 
-export interface EditorialViolation {
+interface EditorialViolation {
   readonly rule: string;
   readonly message: string;
 }
 
-export interface PublishedArticleInput {
+interface PublishedArticleInput {
   readonly slug: string;
   readonly title: string;
   readonly firstH1: string | null;
@@ -13,21 +13,21 @@ export interface PublishedArticleInput {
   readonly body: string;
 }
 
-export const TLDR_MIN_CHARS = 55;
-export const TLDR_MAX_CHARS = 95;
-export const TLDR_MAX_LINKS = 2;
-export const TITLE_MAX_CHARS = 25;
+const TLDR_MIN_CHARS = 55;
+const TLDR_MAX_CHARS = 95;
+const TLDR_MAX_LINKS = 2;
+const TITLE_MAX_CHARS = 25;
 
-export const TLDR_BANNED_CLICHES = ["本文將", "反直覺", "總而言之"] as const;
-export const PITFALL_BANNED_TERMS = ["踩坑", "翻車", "防雷"] as const;
+const TLDR_BANNED_CLICHES = ["本文將", "反直覺", "總而言之"] as const;
+const PITFALL_BANNED_TERMS = ["踩坑", "翻車", "防雷"] as const;
 
 // Managed public repositories that must carry a clickable link when named in published prose
 // (codified from recurring Step 3 ablation failure where drafts omitted the verified repo URL).
-export const MANAGED_PUBLIC_TOOL_LINKS: Readonly<Record<string, string>> = {
+const MANAGED_PUBLIC_TOOL_LINKS: Readonly<Record<string, string>> = {
   "repo-to-bench": "https://github.com/GGGODLIN/repo-to-bench",
 };
 
-export const TAIWAN_LOCALE_REPLACEMENTS: Readonly<Record<string, string>> = {
+const TAIWAN_LOCALE_REPLACEMENTS: Readonly<Record<string, string>> = {
   質量: "品質",
   數據庫: "資料庫",
   軟件: "軟體",
@@ -126,7 +126,7 @@ export const LEGACY_MAINLAND_TERM_SLUGS: ReadonlySet<string> = new Set([
 const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
 const DISCLAIMER_HEADING_PATTERN = /^#{2,4}\s+.*(?:還沒驗證|未驗證的事|免責聲明|老實說我沒量過)/m;
 
-export function stripMarkdownCode(markdown: string): string {
+function stripMarkdownCode(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, "")
     .replace(/`[^`\n]+`/g, "");
@@ -192,7 +192,7 @@ export function extractFirstH1(body: string): string | null {
   return match ? match[1].trim() : null;
 }
 
-export function renderTldrPlainText(tldr: string): { readonly plainText: string; readonly linkCount: number; readonly paragraphCount: number } {
+function renderTldrPlainText(tldr: string): { readonly plainText: string; readonly linkCount: number; readonly paragraphCount: number } {
   const blocks = parseTldrBlocks(tldr);
   let linkCount = 0;
   const paragraphTexts = blocks.map((paragraph) =>
@@ -213,7 +213,7 @@ export function renderTldrPlainText(tldr: string): { readonly plainText: string;
   };
 }
 
-export function countChineseSentences(text: string): number {
+function countChineseSentences(text: string): number {
   const parts = text
     .split(/[。！？!?]+/)
     .map((part) => part.trim())

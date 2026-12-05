@@ -1,10 +1,10 @@
-export interface FocusablePanelElement {
+interface FocusablePanelElement {
   inert: boolean;
   setAttribute(name: string, value: string): void;
   focus(): void;
 }
 
-export interface SyncThemePanelParams {
+interface SyncThemePanelParams {
   readonly open: boolean;
   readonly trigger: FocusablePanelElement;
   readonly panel: FocusablePanelElement;

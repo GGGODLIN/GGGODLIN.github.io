@@ -1,0 +1,4 @@
+{
+  "minimumVersion": "3.53.0",
+  "ignorePatterns": ["public/**", ".scratch/**"]
+}

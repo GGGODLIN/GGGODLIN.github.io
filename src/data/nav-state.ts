@@ -1,6 +1,6 @@
-export type NavSection = "blog" | "workshops" | "hackathon" | "tier" | "demo";
+type NavSection = "blog" | "workshops" | "hackathon" | "tier" | "demo";
 
-export interface NavItemState {
+interface NavItemState {
   readonly active: boolean;
   readonly ariaCurrent: "page" | undefined;
 }

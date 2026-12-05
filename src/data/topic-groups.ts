@@ -1,6 +1,6 @@
 import { canonicalTagRegistry } from "./tag-registry.ts";
 
-export interface TopicGroup {
+interface TopicGroup {
   readonly id: string;
   readonly label: string;
   readonly tags: readonly string[];

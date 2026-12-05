@@ -1,10 +1,10 @@
-export type TldrInlineToken =
+type TldrInlineToken =
   | { readonly type: "text"; readonly value: string }
   | { readonly type: "strong"; readonly value: string }
   | { readonly type: "code"; readonly value: string }
   | { readonly type: "link"; readonly label: string; readonly href: string };
 
-export type TldrParagraph = readonly TldrInlineToken[];
+type TldrParagraph = readonly TldrInlineToken[];
 
 const INLINE_PATTERN =
   /\[([^\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;

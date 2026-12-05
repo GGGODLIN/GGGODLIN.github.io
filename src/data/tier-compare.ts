@@ -15,7 +15,7 @@ export interface CompareModelRecord {
   }>;
 }
 
-export interface CompareRow {
+interface CompareRow {
   key: string;
   label: string;
   shared: boolean;

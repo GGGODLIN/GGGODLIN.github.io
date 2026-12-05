@@ -1,6 +1,6 @@
 export type CopyButtonPhase = "idle" | "copied" | "failed";
 
-export interface CopyButtonView {
+interface CopyButtonView {
   readonly text: string;
   readonly ariaLabel: string;
   readonly copied: "true" | "false";
