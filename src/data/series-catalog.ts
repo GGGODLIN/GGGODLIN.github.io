@@ -73,6 +73,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "原始對話大量自動寫入沒有用，整理後的結論、分層索引與持續健康檢查才構成可用 memory。",
     members: [
       "cc-session-index",
+      "compress-storage-not-meaning",
       "keep-the-wiki-alive",
       "memory-cap-reframe",
       "memory-origin-audit",
@@ -203,6 +204,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
     minimumCommonConcept:
       "不能只看總 token 或工具自報省幅；固定啟動成本、prompt cache、proxy 路徑、模型單價與配額權重會改變最後是否划算。",
     members: [
+      "compress-storage-not-meaning",
       "dynamic-effort-routing",
       "model-routing",
       "proxy-warmup-cost",
