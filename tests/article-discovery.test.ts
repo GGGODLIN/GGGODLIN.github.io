@@ -38,11 +38,13 @@ const exactTagCases = {
   ],
   skill: [
     "consent-provenance",
+    "decouple-review-standards",
     "matt-philosophy",
     "prose-exams",
     "workflow-vs-skill",
   ],
   subagent: [
+    "decouple-review-standards",
     "decouple-workflow-from-models",
     "exit-0-illusion",
     "measure-revealed-adoption",
