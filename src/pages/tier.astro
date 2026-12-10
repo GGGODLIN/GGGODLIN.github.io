@@ -970,7 +970,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
         grid-template-columns: 184px 216px 206px 150px 136px minmax(220px, 1fr);
       }
       .cols--non-frontier {
-        grid-template-columns: 176px 96px 96px 188px 118px 124px minmax(230px, 1fr);
+        grid-template-columns: 176px 120px 136px 188px 118px 124px minmax(230px, 1fr);
       }
 
       /* Asymmetric Banded Roster Body */
@@ -1293,21 +1293,26 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
         }
       }
 
-      /* Tablet & narrow laptop: horizontal scroll before note column compresses */
       @media (max-width: 1320px) and (min-width: 769px) {
         .tier-wide {
           width: calc(100vw - 48px);
         }
+      }
+
+      /* Tablet & narrow laptop: horizontal scroll before note column compresses.
+         min-width = Tier pillar + row padding + fixed grid tracks + gaps; if it drifts below that,
+         cells spill past the band card. Above 1340px the base width (100vw - 64px) already fits. */
+      @media (max-width: 1340px) and (min-width: 769px) {
         .roster-scroll {
           overflow-x: auto;
           -webkit-overflow-scrolling: touch;
           padding-bottom: 6px;
         }
         .roster--non-frontier {
-          min-width: 1180px;
+          min-width: 1266px;
         }
         .roster--frontier {
-          min-width: 1170px;
+          min-width: 1274px;
         }
       }
 
