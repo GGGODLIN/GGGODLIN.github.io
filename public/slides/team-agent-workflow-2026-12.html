@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <title>把注意力留給判斷｜我的 AI 開發工作流分享｜2026-12-11</title>
-<meta name="description" content="AI 開發工作流分享（2026-12-11）：把人的注意力留給 4 類高槓桿判斷，其餘交給 4 包可選安裝的 Claude Code plugin（calyx-workflow、calyx-qa、calyx-guardrails、calyx-pr-hygiene，共 30 項）與 5 條零污染隔離通道。">
+<meta name="description" content="AI 開發工作流分享（2026-12-11）：把人的注意力留給 4 類高槓桿判斷，其餘交給 4 包可選安裝的 Claude Code plugin（calyx-workflow、calyx-qa、calyx-guardrails、calyx-pr-hygiene，共 31 項）與 5 條零污染隔離通道。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@600;900&amp;display=swap">
@@ -755,7 +755,7 @@ details.more .more-body{padding:0 16px 16px}
     <ol>
       <li><a href="#ch-why" data-toc-link><span class="n">01</span><span>總覽：把注意力留給判斷</span></a></li>
       <li><a href="#ch-map" data-toc-link><span class="n">02</span><span>完整流程：一個任務的注意力分工</span></a></li>
-      <li><a href="#ch-deal" data-toc-link><span class="n">03</span><span>交付：4 包、30 項、不干擾老手</span></a></li>
+      <li><a href="#ch-deal" data-toc-link><span class="n">03</span><span>交付：4 包、31 項、不干擾老手</span></a></li>
       <li><a href="#ch-matt" data-toc-link><span class="n">04</span><span>Matt 強化 6 支：只看核心觀念</span></a></li>
       <li><a href="#ch-own" data-toc-link><span class="n">05</span><span>補齊缺口的 10 塊：從跨場記憶到審 PR</span></a></li>
       <li><a href="#ch-qa" data-toc-link><span class="n">06</span><span>calyx-qa：最後一關 AI QA</span></a></li>
@@ -998,9 +998,9 @@ details.more .more-body{padding:0 16px 16px}
           <span class="small muted">前 6 支平常無感、踩雷才擋；最後 1 包強制要求 PR 前註解清掃收據，刻意獨立拆開。</span>
         </div>
         <div class="lane v2">
-          <b>後續延伸<span class="v2-tag">v2</span></b>
+          <b>會後補上<span class="v2-tag">v2</span></b>
           <a class="mchip v2" href="#v2-roadmap" data-goto="v2-roadmap"><span class="nm">self-closeout</span></a>
-          <span class="small muted">只剩多視窗精準收尾 <code>self-closeout</code> 較重，先收在頁底預告，之後找時間再補。</span>
+          <span class="small muted">多視窗精準收尾 <code>self-closeout</code> 已在會後收進 <code>calyx-workflow</code> 0.4.0，說明在頁底。</span>
         </div>
       </div>
     </div>
@@ -1011,14 +1011,14 @@ details.more .more-body{padding:0 16px 16px}
   <div class="wrap">
     <header class="ch-head reveal">
       <p class="ch-no">03 · 交付與原則</p>
-      <h2 id="h-deal">4 包 plugin、30 項工具，<br>裝不裝由你決定</h2>
+      <h2 id="h-deal">4 包 plugin、31 項工具，<br>裝不裝由你決定</h2>
       <p class="ch-lead">這套工具都是這幾個月在 Calyx 實際用下來的，拆成四包各自選裝。平常無感的安全護欄跟會強制改開 PR 習慣的硬門禁刻意拆開，老手可以只挑一包補缺口。</p>
     </header>
     <div class="packs reveal">
       <article class="pack wf">
-        <div class="pack-top"><span class="badge wf">calyx-workflow</span><span class="pack-n">19<small>項</small></span></div>
+        <div class="pack-top"><span class="badge wf">calyx-workflow</span><span class="pack-n">20<small>項</small></span></div>
         <h3>工作流主幹＋跨場記憶＋審 PR</h3>
-        <p>18 支 skill（Matt 強化 6 支＋補齊缺口 8 支＋<code>STATE.md</code> 3 支＋<code>pr-review</code>）與 1 支零干擾 SessionStart hook。</p>
+        <p>19 支 skill（Matt 強化 6 支＋補齊缺口 8 支＋<code>STATE.md</code> 3 支＋<code>pr-review</code>＋<code>self-closeout</code>）與 1 支零干擾 SessionStart hook。</p>
         <div class="pack-items"><a href="#ch-matt">Matt 強化 6 支</a><a href="#ch-own">補齊缺口 10 塊</a><a href="#tab-sm-pr-review" data-goto="tab-sm-pr-review">pr-review</a><a href="#tab-sm-state" data-goto="tab-sm-state">STATE.md</a></div>
       </article>
       <article class="pack qa">
@@ -2467,15 +2467,15 @@ claude plugin install calyx-pr-hygiene@&lt;marketplace&gt;</code></pre></div>
 
     <div class="v2-box reveal anchor" id="v2-roadmap">
       <div class="v2-head">
-        <h3>接下來還想補的：最後一塊多視窗安全收尾</h3>
-        <span class="badge">v2 預告</span>
+        <h3>會後補上的：多視窗安全收尾</h3>
+        <span class="badge">v2 · 已上線（calyx-workflow 0.4.0）</span>
       </div>
-      <p class="v2-lead"><code>STATE.md</code> 跨場接續、<code>pr-review</code>、兩支防呆 hook 與 PR 前註解清掃門禁都已經收進上面四包。最後剩下這塊背後追蹤腳本最重，等大家跑熟現有四包、收完回饋再整理上來：</p>
+      <p class="v2-lead">分享時預告的最後一塊，會後已經收進 <code>calyx-workflow</code>。把 plugin 更新到 0.4.0，收尾時打 <code>/calyx-workflow:self-closeout</code> 就能用：</p>
       <div class="v2-grid" style="grid-template-columns:minmax(0,1fr)">
         <article class="v2-card">
           <span class="v2-k"><b>v2</b><span>多工收尾 · 不誤收</span></span>
           <h4><code>self-closeout</code>（多視窗只收自己改的檔）</h4>
-          <p>同一時間開兩三個視窗改不同事，叫 AI 收尾最怕把別的視窗改到一半的檔案一起 commit 進去。打算把背後的溯源腳本瘦身成通用版，只核對並提交這個 session 自己動過的檔，其餘未提交改動只回報、不動手。</p>
+          <p>同一時間開兩三個視窗改不同事，叫 AI 收尾最怕把別的視窗改到一半的檔案一起 commit 進去。它讀這個 session 的對話紀錄，只 commit 自己用 Edit／Write 改過的檔；兩個視窗都改過的檔、用 Bash 改的檔、別的視窗的檔都只列出來，不動手。在 <code>main</code>／<code>stage</code> 上不 commit，也不 push。實測兩個視窗同時收尾，各收各的，互不誤收。</p>
         </article>
       </div>
       <p class="v2-note"><b>不包成 plugin、之後分享 v2 會順便聊的頭尾習慣：</b>開工讀碼前先掃完人寫來源（工單 → PRD → 討論紀錄 → 產品知識庫 → 技術文件）、改頁面同批更新活規格，以及合上測試站後先由 AI 跑一遍並寫好給 PM 的「看哪裡」步驟。</p>
