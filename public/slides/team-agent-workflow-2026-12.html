@@ -817,8 +817,8 @@ details.more .more-body{padding:0 16px 16px}
           <div class="lens-panel" data-panel="risks" hidden>
             <p class="lens-cap">同一個任務 · 沒有這套流程會默默上線的坑</p>
             <ul>
-              <li class="lens-row bad"><span class="ico">✗</span><span>報表 PDF 預覽漏擋<em class="why">原需求只寫一般資料出口，開工前掃碼才發現還有第二個窗口</em></span><span class="tag">sharpen</span></li>
-              <li class="lens-row bad"><span class="ico">✗</span><span>回 403 直接把人踢登出<em class="why">全站心跳把 403 當登入失效，開工前改走專屬狀態碼避掉</em></span><span class="tag">sharpen</span></li>
+              <li class="lens-row bad"><span class="ico">✗</span><span>第二個資料出口漏擋<em class="why">原需求只寫一般資料出口，開工前掃碼才發現還有第二個窗口</em></span><span class="tag">sharpen</span></li>
+              <li class="lens-row bad"><span class="ico">✗</span><span>新錯誤碼撞到既有登入檢查<em class="why">既有登入檢查會誤判這個錯誤碼，開工前改用專屬狀態碼避掉</em></span><span class="tag">sharpen</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>單元測試全綠，實際漏驗一大片<em class="why">變異測試一跑才照出分數只有 72%，補測後拉到 92%</em></span><span class="tag">mutation</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>AI 自己多開了測試端點差點沒說<em class="why">實作帳本被獨立稽核攔下來，改交回人決定要不要留</em></span><span class="tag">auto-choice</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>開彈窗焦點直跳文末，直接解鎖同意鈕<em class="why">測試全綠，換成特定瀏覽器搭大字體實測才抓到</em></span><span class="tag">multi-qa</span></li>
@@ -891,7 +891,7 @@ details.more .more-body{padding:0 16px 16px}
               <a class="mchip" href="#tab-mf-grill-me" data-goto="tab-mf-grill-me"><span class="nm">grill-me</span><span class="og matt">Matt 強化</span></a>
               <a class="mchip" href="#tab-mf-domain-modeling" data-goto="tab-mf-domain-modeling"><span class="nm">domain-modeling</span><span class="og matt">Matt 強化</span></a>
             </div>
-            <p class="fcase"><b>實例：</b><code>sharpen</code> 開工前先唯讀掃過前後端，抓出「報表 PDF 預覽是第二個資料漏口」跟「全站心跳把 403 當登出」這兩件事。</p>
+            <p class="fcase"><b>實例：</b><code>sharpen</code> 開工前先唯讀掃過前後端，抓出「還有第二個資料出口」跟「新錯誤碼會撞到既有登入檢查」這兩件事。</p>
           </div>
           <p class="fnote hand">人不用自己翻 repo，直接決定外部 API 跟牆上看板要不要擋</p>
         </li>
@@ -1230,7 +1230,7 @@ details.more .more-body{padding:0 16px 16px}
           <div class="more-body">
             <div class="ex-flow">
               <div class="ex-turn ai"><b>AI</b><span>開工前先檢查完環境，還沒動任何檔案：分支同步、本機容器就緒；一次確認你要自己做（Inline）還是派 subagent、測試走 TDD 還是補回歸。</span></div>
-              <div class="ex-turn ai"><b>AI</b><span>（讀前端呼叫端後主動停手）<b>我先暫停，還沒改任何檔案</b>。這條「成員管轄清單不能是空、否則回 400」的新規則會誤擋到成員本人——前端 Settings 頁存語言跟單位偏好時，打的是同一支 <code>PUT /user</code>，body 只帶偏好欄位。</span></div>
+              <div class="ex-turn ai"><b>AI</b><span>（讀前端呼叫端後主動停手）<b>我先暫停，還沒改任何檔案</b>。這條「成員管轄清單不能是空、否則回 400」的新規則會誤擋到成員本人——前端 Settings 頁存語言跟單位偏好時，打的是同一支共用更新介面，只帶偏好欄位。</span></div>
               <div class="ex-turn res"><b>結果</b><span>一行程式都還沒改就把隱藏回歸揪出來交給人拍板，免掉改完讓全站設定頁壞掉。</span></div>
             </div>
           </div>
@@ -1336,7 +1336,7 @@ details.more .more-body{padding:0 16px 16px}
         </details>
       </div>
     </div>
-    <p class="basis">對照基準：Matt 原版取 <span class="mono">mattpocock/skills</span> <code>3cca18b</code>（2026-09-04）；團隊版取 agent-toolkit <code>feat/team-workflow-plugins</code>（<code>63ab56d</code>）的 SKILL.md。</p>
+    <p class="basis">對照基準：Matt 原版取 <span class="mono">mattpocock/skills</span> <code>3cca18b</code>（2026-09-04）；團隊版取本次分享使用的改編版 SKILL.md。</p>
   </div>
 </section>
 
@@ -1370,14 +1370,14 @@ details.more .more-body{padding:0 16px 16px}
             <div class="idea"><span class="idea-n">2</span><h4>唯讀實驗能回答的，不拿來問人</h4><p class="pain"><b>原本卡在哪：</b>AI 常把「跑一下測試或查一下 API 就知道的事」丟成問題打斷人。</p><p class="move"><b>實際做法：</b>能靠唯讀驗證的先自己試完再給建議；只把偏好、產品取捨跟對外動作留給人拍板。</p></div>
             <div class="idea"><span class="idea-n">3</span><h4>查完先停住交四段摘要，點頭才動手</h4><p class="pain"><b>原本卡在哪：</b>查完就直接改下去，很容易做偏。</p><p class="move"><b>實際做法：</b>固定回報「查到的事實、重寫後需求、多出的範圍、要你決定的題」，確認才開工。</p></div>
           </div>
-          <p class="attn-save"><b>實際體感：</b>條款任務開工前掃過前後端，提前抓出「報表 PDF 預覽漏口」跟「403 撞心跳踢登出」——人沒自己翻程式，直接拍板產品邊界。</p>
+          <p class="attn-save"><b>實際體感：</b>條款任務開工前掃過前後端，提前抓出「第二個資料出口」跟「錯誤碼撞到登入檢查」——人沒自己翻程式，直接拍板產品邊界。</p>
           <details class="more ex">
             <summary>展開真實對話實例（已去敏）：原本以為需求夠清楚，人說「跑跑看」結果掃出兩個暗雷</summary>
             <div class="more-body">
               <div class="ex-flow">
                 <div class="ex-turn ai"><b>AI</b><span>PRD 已經寫到每個按鈕怎麼動了，建議可以直接寫 spec，要不要先跑 <code>/sharpen</code>？</span></div>
                 <div class="ex-turn me"><b>我</b><span>跑跑看。</span></div>
-                <div class="ex-turn ai"><b>AI</b><span>唯讀掃完前後端沒動任何檔案，揪出兩件原需求沒提的事：<b>資料轉送窗口其實有兩個</b>（一般代理跟報表 PDF 預覽），只擋一個會漏；另外全站心跳檢查把 <code>403</code> 當登出，條款閘門回 403 會把還沒同意的人直接踢登出。剩下外部 API 跟牆上看板這兩個產品邊界，我列好對照等你決定。</span></div>
+                <div class="ex-turn ai"><b>AI</b><span>唯讀掃完前後端沒動任何檔案，揪出兩件原需求沒提的事：<b>資料轉送窗口其實有兩個</b>，只擋一個會漏；另外新加的錯誤碼會被既有登入檢查誤判，把還沒同意的人直接登出。剩下兩個產品邊界，我列好對照等你決定。</span></div>
                 <div class="ex-turn res"><b>結果</b><span>人只回兩句就拍板完產品邊界，開工前直接避開兩個會讓整頁壞掉的系統坑。</span></div>
               </div>
             </div>
@@ -1453,7 +1453,7 @@ details.more .more-body{padding:0 16px 16px}
             <div class="more-body">
               <div class="ex-flow">
                 <div class="ex-turn ai"><b>AI</b><span>收尾掃完規格沒寫到的微決定：命名、沿用既有請求取消機制這類有先例的直接放行；但獨立稽核讀完規格跟 diff 後，把原本自判合理的兩處拉起來改標需人確認：</span></div>
-                <div class="ex-turn ai"><b>稽核</b><span>第一，<b>新增的測試專用重設端點</b>（<code>/api/testing/terms</code>）規格沒授權，踩到驗證邊界紅線，直接停下來並附上完整刪除步驟；第二，<b>後端送出嚴格驗證</b>（多帶欄位回 400）屬於契約鬆緊取捨，附上放寬方式交給人決定。</span></div>
+                <div class="ex-turn ai"><b>稽核</b><span>第一，<b>新增的測試專用重設端點</b>規格沒授權，踩到驗證邊界紅線，直接停下來並附上完整刪除步驟；第二，<b>後端送出嚴格驗證</b>（多帶欄位回 400）屬於契約鬆緊取捨，附上放寬方式交給人決定。</span></div>
                 <div class="ex-turn res"><b>結果</b><span>人不用逐行翻完幾百行 diff，只看被攔下來的那幾條——最後保留嚴格驗證，並要求拿掉產品層測試端點。</span></div>
               </div>
             </div>
@@ -1634,14 +1634,14 @@ details.more .more-body{padding:0 16px 16px}
             <div class="idea"><span class="idea-n">1</span><h4>日常用主力，關鍵難題才請外部高階模型</h4><p class="pain"><b>原本卡在哪：</b>整場開最貴模型太浪費，只問同一個模型又容易陷入同溫層盲點。</p><p class="move"><b>實際做法：</b>主 session 不換，從三席挑一個（Fable、Codex CLI 唯讀、或整理成獨立 <code>.md</code> 貼上 Web GPT-6 Pro），由你選、絕不偷跑。</p></div>
             <div class="idea"><span class="idea-n">2</span><h4>盲審隔離＋對照分歧，不盲信任何一方</h4><p class="pain"><b>原本卡在哪：</b>帶著主結論去問顧問常被順著點頭，或反過來整盤照抄顧問建議。</p><p class="move"><b>實際做法：</b>支援拿掉結論的 <code>--blind</code> 盲審；收回後列出「顧問 vs 主 session」分歧並逐條查證，人拍板後才改程式。</p></div>
           </div>
-          <p class="attn-save"><b>實際體感：</b>條款上線前卡在防呆機制怎麼做，同步送給 Fable 與 Web GPT-6 Pro 盲看；兩邊一補查才發現原本的升版流程常帶紅合併，舊假設會整套失效，當場換成更簡單的架構。</p>
+          <p class="attn-save"><b>實際體感：</b>開工前卡在一個機制怎麼設計，同時請兩個不同模型的顧問盲看；顧問查證後發現方案依賴了不成立的發布流程假設，當場換成更簡單的設計。</p>
           <details class="more ex">
             <summary>展開真實對話實例（已去敏）：開工前不放心丟給顧問盲看，揪出漏掉的正式部署票</summary>
             <div class="more-body">
               <div class="ex-flow">
                 <div class="ex-turn me"><b>我</b><span>最終版 spec 跟拆好的票幫我丟給 <code>/advisor</code> 看一眼，確認有沒有漏掉或順序排錯。</span></div>
                 <div class="ex-turn ai"><b>AI</b><span>我把之前審過的跟今天新改的草稿分開打包，你要派哪一席？（主對話不用換模型）→ 選 <b>Fable</b>。</span></div>
-                <div class="ex-turn ai"><b>AI</b><span>顧問打回來叫我<b>「改完再動工」</b>，跟我原本覺得可以直接寫不太一樣。它抓出幾個很實際的洞：合進 stage 只會上測試站，漏了正式環境的部署票；有一張大票其實可以拆開，不用整張卡著等外部回覆；另外還漏了觸發限流時停發的驗收，以及故障通知共用同筆紀錄互相干擾的問題。</span></div>
+                <div class="ex-turn ai"><b>AI</b><span>顧問打回來叫我<b>「改完再動工」</b>，跟我原本覺得可以直接寫不太一樣。它抓出幾個很實際的洞：只規劃了測試環境，漏了正式環境的部署票；有一張大票其實可以拆開，不用整張卡著等外部回覆；另外還漏了觸發限流時停發的驗收，以及故障通知共用同筆紀錄互相干擾的問題。</span></div>
                 <div class="ex-turn res"><b>結果</b><span>寫第一行程式前把票補齊拆順，避開開工後跨組卡死跟少上正式站的坑。</span></div>
               </div>
             </div>
@@ -1717,15 +1717,15 @@ details.more .more-body{padding:0 16px 16px}
 
     <div class="qa-case reveal">
       <div class="qa-case-copy">
-        <p class="mono muted" style="margin:0;font-size:12px">為什麼最後還需要 AI QA · 真實權限盲區案例（2026-12-05）</p>
+        <p class="mono muted" style="margin:0;font-size:12px">為什麼最後還需要 AI QA · 權限盲區示範情境（依真實經驗改寫）</p>
         <h3>Root 帳號看全綠，換角色卻冒出 9 處不合理</h3>
-        <p style="margin:0;color:var(--ink-2)">單測全綠、用管理員帳號點一輪也都正常，結果一上線，非管理員角色就接連爆出權限跟畫面問題：先緊急修了 3 項（第一波），事後又冒出 6 項漏掉的（第二波）。</p>
+        <p style="margin:0;color:var(--ink-2)">單測全綠、用管理員帳號點一輪也都正常，換成非管理員角色一看，才冒出權限跟畫面問題：先找到 3 項，回頭補查又多了 6 項。</p>
         <article class="ticket">
-          <header><span class="tid">第一波</span><span class="mono muted">3 項臨時修補</span></header>
-          <p style="margin:0">一般成員看得到<b>不該看的功能頁</b>與<b>其他人的資料</b>。</p>
+          <header><span class="tid">先找到</span><span class="mono muted">3 項</span></header>
+          <p style="margin:0">一般成員看得到<b>不該看的功能頁與區塊</b>。</p>
         </article>
         <article class="ticket">
-          <header><span class="tid">第二波</span><span class="mono muted">事後再冒出的 6 項遺漏</span></header>
+          <header><span class="tid">補查</span><span class="mono muted">回頭補查多出的 6 項</span></header>
           <ol class="six">
             <li><span class="num">①</span><span>一般成員能做不該做的操作</span></li>
             <li><span class="num">②</span><span>某個選項該不該隱藏，原票沒寫清楚</span></li>
@@ -1742,8 +1742,8 @@ details.more .more-body{padding:0 16px 16px}
           <span class="mono">同一套程式 · 換個身分登入</span>
           <div class="seg" role="group" aria-label="切換登入角色">
             <button type="button" data-lens-btn="root" aria-pressed="true">Root</button>
-            <button type="button" data-lens-btn="grower" aria-pressed="false">一般成員</button>
-            <button type="button" data-lens-btn="visitor" aria-pressed="false">訪客</button>
+            <button type="button" data-lens-btn="member" aria-pressed="false">一般成員</button>
+            <button type="button" data-lens-btn="guest" aria-pressed="false">訪客</button>
           </div>
         </div>
         <div class="lens-body">
@@ -1756,19 +1756,19 @@ details.more .more-body{padding:0 16px 16px}
             </ul>
             <span class="stamp pass lens-stamp">PASS</span>
           </div>
-          <div class="lens-panel" data-panel="grower" hidden>
+          <div class="lens-panel" data-panel="member" hidden>
             <p class="lens-cap">登入身分：一般成員</p>
             <ul>
               <li class="lens-row bad"><span class="ico">✗</span><span>看得到功能頁 A<em class="why">不該看到</em></span><span class="tag">第一波</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>看得到功能頁 B<em class="why">不該看到</em></span><span class="tag">第一波</span></li>
-              <li class="lens-row bad"><span class="ico">✗</span><span>看得到其他人的資料<em class="why">不該看到</em></span><span class="tag">第一波</span></li>
+              <li class="lens-row bad"><span class="ico">✗</span><span>看得到不該看的區塊<em class="why">不該看到</em></span><span class="tag">第一波</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>能做不該做的操作</span><span class="tag">第二波 ①</span></li>
               <li class="lens-row bad"><span class="ico">✗</span><span>該有的設定權限被擋</span><span class="tag">第二波 ⑥</span></li>
               <li class="lens-row dim"><span class="ico">?</span><span>某選項該不該隱藏（原票未標角色）</span><span class="tag">第二波 ②</span></li>
             </ul>
             <span class="stamp odd lens-stamp">Looks odd</span>
           </div>
-          <div class="lens-panel" data-panel="visitor" hidden>
+          <div class="lens-panel" data-panel="guest" hidden>
             <p class="lens-cap">登入身分：訪客</p>
             <ul>
               <li class="lens-row bad"><span class="ico">✗</span><span>某頁顯示錯</span><span class="tag">第二波 ③</span></li>
@@ -1779,7 +1779,7 @@ details.more .more-body{padding:0 16px 16px}
             <span class="stamp odd lens-stamp">Looks odd</span>
           </div>
         </div>
-        <p class="lens-foot"><span>Root <b>0</b> 處</span><span>一般成員 <b>5</b> 處</span><span>訪客 <b>3</b> 處</span><span>未標角色 <b>1</b> 處</span><span class="muted">＝ 第一波 3 項＋第二波 6 項</span></p>
+        <p class="lens-foot"><span>Root <b>0</b> 處</span><span>一般成員 <b>5</b> 處</span><span>訪客 <b>3</b> 處</span><span>未標角色 <b>1</b> 處</span><span class="muted">＝ 先找到 3 項＋補查 6 項</span></p>
       </div>
     </div>
 
@@ -1803,7 +1803,7 @@ details.more .more-body{padding:0 16px 16px}
       <div class="evidence" data-tabs>
         <div class="ev-tabs" role="tablist" aria-label="切換 multi-qa 實測案例">
           <button type="button" role="tab" id="tab-ev-terms" aria-controls="pan-ev-terms" aria-selected="true">條款主線實例（測試站）</button>
-          <button type="button" role="tab" id="tab-ev-1345" aria-controls="pan-ev-1345" aria-selected="false" tabindex="-1">總覽頁 單位切換（正式站）</button>
+          <button type="button" role="tab" id="tab-ev-units" aria-controls="pan-ev-units" aria-selected="false" tabindex="-1">總覽頁 單位切換（上線後唯讀實測）</button>
         </div>
 
         <div role="tabpanel" id="pan-ev-terms" aria-labelledby="tab-ev-terms">
@@ -1815,7 +1815,7 @@ details.more .more-body{padding:0 16px 16px}
           <div class="ev-grid">
             <div>
               <p class="ev-label">範圍內確認 Bug（全靠看圖跟實際操作抓出來，靜態檢查掃不到）</p>
-              <div class="bug"><span class="lvl">B1 · 焦點直跳結尾解鎖</span><p>WebKit 打開彈窗時焦點直落第 10 條連結，條文瞬間捲到底、前 9 條都沒看就直接解鎖同意按鈕；Chromium 按一次 Tab 同樣跳底解鎖。</p></div>
+              <div class="bug"><span class="lvl">B1 · 焦點直跳結尾解鎖</span><p>某些瀏覽器打開彈窗時，焦點直接跳到最後一條連結，畫面捲到底，系統就誤判使用者已讀完、提早解鎖同意按鈕。</p></div>
               <div class="bug"><span class="lvl">B2 · 1.5 倍大字只剩兩行</span><p>字級放大 1.5 倍時，固定抬頭與底部按鈕夾掉空間，條文區只剩約 50px 可讀，按鈕列下緣超出畫面。</p></div>
             </div>
             <div>
@@ -1858,27 +1858,27 @@ details.more .more-body{padding:0 16px 16px}
           </details>
         </div>
 
-        <div role="tabpanel" id="pan-ev-1345" aria-labelledby="tab-ev-1345" hidden>
+        <div role="tabpanel" id="pan-ev-units" aria-labelledby="tab-ev-units" hidden>
           <div class="ev-head">
-            <span class="stamp odd">正式站實測</span>
+            <span class="stamp odd">上線後實測 · 數值已改寫</span>
             <h4>總覽頁 單位切換上線後實測：這次改動沒破，順手挖出頁面原本一堆怪地方</h4>
           </div>
-          <p class="ev-sub"><b>背景：</b>這張卡是讓 總覽頁 跟著使用者偏好切換 kg／lbs。上線後直接對正式站跑了一次 <code>multi-qa</code>（自動擋掉所有寫入，只讀不改資料），確認單位切換與百分比換算全對；順便撈出兩個既有小錯，和七處「程式照規格跑、但人一看很怪」的地方帶去問 PM。</p>
+          <p class="ev-sub"><b>背景：</b>這張卡是讓 總覽頁 跟著使用者偏好切換 kg／lbs。上線後跑了一次 <code>multi-qa</code>（自動擋掉所有寫入，只讀不改資料），確認單位切換與百分比換算全對；順便撈出兩個既有小錯，和七處「程式照規格跑、但人一看很怪」的地方帶去問 PM。</p>
           <div class="ev-grid">
             <div>
               <p class="ev-label">順手抓到的既有小 Bug <span class="muted small">（不是這次改壞的）</span></p>
               <div class="bug"><span class="lvl">操作遮擋 · minor</span><p>純鍵盤聚焦 Overview 捷徑時，浮出的提示（tooltip）會直接遮住同一列的農場名稱。</p></div>
-              <div class="bug"><span class="lvl">英文文法 · cosmetic</span><p><code>1 house of 7 need attention</code>：只有 1 棟時名詞變單數，動詞卻忘了改單數。</p></div>
+              <div class="bug"><span class="lvl">英文文法 · cosmetic</span><p><code>1 house of N need attention</code>：只有 1 棟時名詞變單數，動詞卻忘了改單數。</p></div>
               <p class="hand" style="font-size:19px;margin-top:6px">這次改的 kg↔lbs 換算跟百分比全部對得起來；上面那兩條其中一條是純靠看圖才抓到的。</p>
             </div>
             <div class="oddnote">
               <p class="ev-label">7 處 <code>LOOKS_ODD</code>：程式沒寫錯，但看起來很怪 <span class="muted small">（整包帶去問 PM）</span></p>
               <ol>
-                <li><span>標示 Too early（才 5 天）的場，同一格卻亮紅字落差 <code>-43.8%</code></span></li>
-                <li><span>農場狀態顯示 <code>✓ OK</code>，旁邊卻同時寫 <code>1 house of 7 need attention</code></span></li>
-                <li><span>停報的舍隱藏實際值顯示 <code>— / 87</code>，卻還是算出 <code>-10.3%</code>，畫面根本算不出來</span></li>
+                <li><span>標示 Too early（才 5 天）的場，同一格卻亮紅字落差 <code>-40%</code></span></li>
+                <li><span>農場狀態顯示 <code>✓ OK</code>，旁邊卻同時寫「有 1 棟需要注意」</span></li>
+                <li><span>停報的舍隱藏實際值顯示 <code>— / 80</code>，卻還是算出 <code>-10%</code>，畫面根本算不出來</span></li>
                 <li><span>畫面上明明有體重讀數，卻因缺基準線直接標成 <code>No data</code></span></li>
-                <li><span>43–47 天的資料，出現在 <code>WEEK 6 (DAY 36–42)</code> 標題底下</span></li>
+                <li><span>第 7 週的資料，出現在第 6 週的標題底下</span></li>
                 <li><span>切到德文介面，數字還是用英文的千分位跟小數點</span></li>
                 <li><span>德文介面裡夾雜一整句沒翻的英文</span></li>
               </ol>
@@ -2157,8 +2157,8 @@ node &lt;SKILL_DIR&gt;/scripts/cli.mjs --state &lt;RUN_DIR&gt;/server.json shutd
           <h3>calyx-db-write-gate.py</h3>
           <div class="rec"><span class="badge gr">實測運作 225 次</span><span class="badge">觸發：Bash</span></div>
           <dl>
-            <dt>做什麼</dt><dd>指令碰到正式 Mongo、或 env 指向正式庫時要起後端／跑 e2e，會先跳確認給你按，確定你看過了才放行。</dd>
-            <dt>怎麼關</dt><dd>在 <code>/plugin</code> 停用，或設 <code>CALYX_DB_GATE_DISABLE=1</code>。</dd>
+            <dt>做什麼</dt><dd>指令碰到正式資料庫、或 env 指向正式庫時要起後端／跑 e2e，會先跳確認給你按，確定你看過了才放行。</dd>
+            <dt>怎麼關</dt><dd>在 <code>/plugin</code> 停用，或設對應的停用環境變數。</dd>
           </dl>
           <details class="more">
             <summary>展開判斷方式與邊界限制</summary>
@@ -2290,7 +2290,7 @@ node &lt;SKILL_DIR&gt;/scripts/cli.mjs --state &lt;RUN_DIR&gt;/server.json shutd
         </div>
         <div class="hygiene-step">
           <b>3. 簽發收據＋門禁放行（/sweep-comments）</b>
-          <p>主 session 核對選擇性套用並 commit 後，跑 <code>calyx_comment_receipt.py accept</code> 綁定當前 HEAD SHA；純改文件／設定檔的 PR 免收據直接放行，緊急時建 <code>~/.claude/state/calyx-comment-gate.disabled</code> 可暫停。</p>
+          <p>主 session 核對選擇性套用並 commit 後，跑 <code>calyx_comment_receipt.py accept</code> 綁定當前 HEAD SHA；純改文件／設定檔的 PR 免收據直接放行，緊急時可用停用旗標暫停。</p>
         </div>
       </div>
     </div>
@@ -2412,21 +2412,6 @@ node &lt;SKILL_DIR&gt;/scripts/cli.mjs --state &lt;RUN_DIR&gt;/server.json shutd
     "mattpocock-skills@mattpocock": false
   }
 }</code></pre></div>
-
-    <details class="more reveal" style="margin-top:20px">
-      <summary>展開 4 個公司 repo 目前的 <code>.claude/settings.json</code> 現況（本次全都不動）</summary>
-      <div class="more-body">
-        <table class="tbl">
-          <thead><tr><th>Repo</th><th>共用 <code>.claude/settings.json</code> 現況</th><th>想改用 calyx-workflow 時</th></tr></thead>
-          <tbody>
-            <tr><td data-th="Repo"><b class="mono">frontend-repo</b></td><td data-th="現況"><code>mattpocock-skills</code>＋<code>verify-touched.sh</code>（PostToolUse，自動跑 typecheck＋eslint）</td><td data-th="想改用 calyx-workflow 時">在 <code>settings.local.json</code> 關掉 <code>mattpocock-skills</code></td></tr>
-            <tr><td data-th="Repo"><b class="mono">team-docs-repo</b></td><td data-th="現況"><code>mattpocock-skills</code>＋<code>guard-main</code>／Stop hook</td><td data-th="想改用 calyx-workflow 時">同上</td></tr>
-            <tr><td data-th="Repo"><b class="mono">backend-repo</b></td><td data-th="現況"><code>superpowers</code>＋舊版 <code>openspec</code></td><td data-th="想改用 calyx-workflow 時">依需求在 <code>settings.local.json</code> 調整 <code>superpowers</code></td></tr>
-            <tr><td data-th="Repo"><b class="mono">pipeline-repo</b></td><td data-th="現況">沒有 <code>.claude/settings.json</code></td><td data-th="想改用 calyx-workflow 時">裝了就直接生效</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
   </div>
 </section>
 
