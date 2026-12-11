@@ -984,7 +984,7 @@ details.more .more-body{padding:0 16px 16px}
           <a class="mchip" href="#tab-sm-state" data-goto="tab-sm-state"><span class="nm">STATE.md 跨場接續</span><span class="og">自創</span></a>
           <a class="mchip" href="#tab-sm-pr-review" data-goto="tab-sm-pr-review"><span class="nm">pr-review</span><span class="og">自創</span></a>
           <a class="mchip" href="#tab-sm-advisor" data-goto="tab-sm-advisor"><span class="nm">advisor</span><span class="og">自創</span></a>
-          <span class="small muted">多日任務靠本機 <code>STATE.md</code> 接續；幫同事審大 PR 或事後補審跑 <code>pr-review</code>；卡關叫 <code>advisor</code> 盲看第二意見。</span>
+          <span class="small muted">多日任務靠本機 <code>STATE.md</code> 接續；幫同事審大 PR（單張已合併的也行）跑 <code>pr-review</code>；卡關叫 <code>advisor</code> 盲看第二意見。</span>
         </div>
         <div class="lane tape">
           <b>背景防呆與硬門禁</b>
@@ -1358,7 +1358,7 @@ details.more .more-body{padding:0 16px 16px}
         <button type="button" role="tab" id="tab-sm-debugging" aria-controls="pan-sm-debugging" aria-selected="false" tabindex="-1"><span class="no">07</span><span class="nm">debugging</span><span class="role">查 bug · 先拿證據再動手</span></button>
         <button type="button" role="tab" id="tab-sm-advisor" aria-controls="pan-sm-advisor" aria-selected="false" tabindex="-1"><span class="no">08</span><span class="nm">advisor</span><span class="role">卡關時 · 換顆腦袋盲看</span></button>
         <button type="button" role="tab" id="tab-sm-state" aria-controls="pan-sm-state" aria-selected="false" tabindex="-1"><span class="no">09</span><span class="nm">STATE.md 跨場接續</span><span class="role">跨 session · 本機進度自動載入</span></button>
-        <button type="button" role="tab" id="tab-sm-pr-review" aria-controls="pan-sm-pr-review" aria-selected="false" tabindex="-1"><span class="no">10</span><span class="nm">pr-review</span><span class="role">審別人 PR · 隔離 worktree 多軸補審</span></button>
+        <button type="button" role="tab" id="tab-sm-pr-review" aria-controls="pan-sm-pr-review" aria-selected="false" tabindex="-1"><span class="no">10</span><span class="nm">pr-review</span><span class="role">審別人 PR · 隔離 worktree 多軸審查</span></button>
       </div>
       <div>
         <div class="opanel" role="tabpanel" id="pan-sm-sharpen" aria-labelledby="tab-sm-sharpen">
@@ -1665,39 +1665,39 @@ details.more .more-body{padding:0 16px 16px}
           <p class="op-origin">內含 <code>state-init</code>、<code>state-update</code>、<code>state-archive</code> 與 <code>session-start-state.sh</code>。</p>
           <p class="op-what">一個功能常做兩三天或中途 <code>/compact</code>，隔天開新視窗最煩重頭講「昨天做到哪」。用一份<b>絕不進公司 Git 的本機進度檔</b>，開視窗自動讀入、結案再把決策搬進長期文件清空。</p>
           <div class="ideas">
-            <div class="idea"><span class="idea-n">1</span><h4>不進公司 Git、沒建檔就零干擾</h4><p class="pain"><b>原本卡在哪：</b>把個人進度寫進 repo 容易污染 PR，放別處又每次都要自己貼進對話。</p><p class="move"><b>實際做法：</b><code>/state-init</code> 把檔案建在 <code>.claude/local/STATE.md</code> 並自動寫入本機 <code>.git/info/exclude</code>（不改 <code>.gitignore</code>）；沒建檔時 hook 第一行直接跳過。</p></div>
-            <div class="idea"><span class="idea-n">2</span><h4>收工局部更新＋自動抓過期 PR</h4><p class="pain"><b>原本卡在哪：</b>交接筆記常停在三天前的舊狀態，甚至指向早已合併的 PR。</p><p class="move"><b>實際做法：</b><code>/state-update</code> 綜合對話、<code>git log</code> 與 <code>gh pr view</code> 標出過期條目，確認後只用 Edit 局部更新，不覆蓋你手寫的精確指令與網址。</p></div>
+            <div class="idea"><span class="idea-n">1</span><h4>不進公司 Git、沒建檔就零干擾</h4><p class="pain"><b>原本卡在哪：</b>把個人進度寫進 repo 容易污染 PR，放別處又每次都要自己貼進對話。</p><p class="move"><b>實際做法：</b><code>/state-init</code> 把檔案建在 <code>.claude/local/STATE.md</code> 並自動寫入本機 <code>.git/info/exclude</code>（不改 <code>.gitignore</code>）；沒建檔時 hook 第一行直接跳過。從子資料夾開 Claude 也會找到 worktree 根目錄那份，每個 worktree 各有一份。</p></div>
+            <div class="idea"><span class="idea-n">2</span><h4>收工局部更新＋自動抓過期 PR</h4><p class="pain"><b>原本卡在哪：</b>交接筆記常停在三天前的舊狀態，甚至指向早已合併的 PR。</p><p class="move"><b>實際做法：</b><code>/state-update</code> 綜合對話、<code>git log</code> 與 <code>gh pr view</code> 標出過期條目（PR 網址照原樣查，跨 repo 不會查到別的 repo 的同號 PR），確認後只用 Edit 局部更新，不覆蓋你手寫的精確指令與網址。</p></div>
             <div class="idea"><span class="idea-n">3</span><h4>結案先搬移再顯式清空</h4><p class="pain"><b>原本卡在哪：</b>gitignored 單檔切分支不會消失，新任務常被舊進度干擾。</p><p class="move"><b>實際做法：</b><code>/state-archive</code> 先把有長期價值的決策搬去 spec／docs，確認後才顯式重置成下一個任務或空白狀態。</p></div>
           </div>
           <details class="more">
-            <summary>展開三支指令與自訂路徑方式（演講可略過）</summary>
+            <summary>展開三支指令與父層資料夾用法（演講可略過）</summary>
             <div class="more-body">
               <ol class="olist">
                 <li><div><code>/state-init</code>：在目前 repo 建 <code>.claude/local/STATE.md</code> 骨架並寫進 <code>.git/info/exclude</code>，不改公司設定。</div></li>
                 <li><div><code>/state-update</code>：收工或 <code>/compact</code> 前跑一次，檢查過期 PR／分支並提出最小 diff 待確認後寫入。</div></li>
                 <li><div><code>/state-archive</code>：功能合併後整理可留存的決策搬進永久文件，再顯式清空或切換下一個任務。</div></li>
               </ol>
-              <p class="op-note">如果像第 08 章那樣把跨 repo 進度集中放在父層治理資料夾，只要設環境變數 <code>CALYX_STATE_FILE</code> 就能指向自訂路徑。</p>
+              <p class="op-note">像第 08 章那樣把跨 repo 進度集中在父層治理資料夾時，就在父層那個 git repo 跑 <code>/state-init</code>，進度檔一樣放在它的根目錄。</p>
             </div>
           </details>
         </div>
 
         <div class="opanel" role="tabpanel" id="pan-sm-pr-review" aria-labelledby="tab-sm-pr-review" hidden>
           <div class="op-head"><h3>pr-review</h3><span class="badge">累計 31 次</span><span class="badge">近 30 天 16 次</span><span class="badge own">團隊純 CC 精簡版</span></div>
-          <p class="op-origin">與現有 <code>calyx-codex-review</code>（自己開票時插一道 Codex 覆核）互補，專攻「幫同事審大 PR、跨 repo 整組 PR、或事後補審已合併 PR」。</p>
+          <p class="op-origin">與現有 <code>calyx-codex-review</code>（自己開票時插一道 Codex 覆核）互補，專攻「幫同事審大 PR、跨 repo 整組 PR」，單張已合併的 PR 也能審。</p>
           <p class="op-what">審同事 PR 最怕切壞自己的工作區、大 PR 漏看後半段、或 AI 沒讀原碼就亂報誤警。本 skill 靠<b>獨立 worktree 釘死精確 SHA＋程式化分片防漏檔＋多軸交叉查證</b>，最後只產繁中報告與留言草稿，<b>絕不自動上 GitHub 留言或 approve</b>。</p>
           <div class="ideas">
-            <div class="idea"><span class="idea-n">1</span><h4>隔離 worktree 釘精確 SHA，不碰你的工作區</h4><p class="pain"><b>原本卡在哪：</b>切去同事分支看 code 常把改到一半的檔案弄亂，審到一半推新 commit 還會審成舊版。</p><p class="move"><b>實際做法：</b>建獨立 detached worktree 並核對 <code>HEAD == head_sha</code>；審完安全移除（絕不加 <code>--force</code>）。</p></div>
-            <div class="idea"><span class="idea-n">2</span><h4>程式化清冊＋大 PR 自動分片，強制對帳不漏檔</h4><p class="pain"><b>原本卡在哪：</b>30 個檔以上的 PR 丟給單一 AI，後半段常常被略過還回「看起來沒問題」。</p><p class="move"><b>實際做法：</b>純 Python 腳本抓完整檔案清冊；超過 15 檔或 800 行自動切批平行審，收回時檢查每個檔都有交代、有漏自動補審一輪。</p></div>
-            <div class="idea"><span class="idea-n">3</span><h4>先推審查軸等你點頭，收回回原碼驗證防誤報</h4><p class="pain"><b>原本卡在哪：</b>一次全開浪費額度，單一視角又愛把猜測寫成 Must Fix。</p><p class="move"><b>實際做法：</b>依異動自動推薦主語言／安全權限／架構 F1–F6（有裝 <code>codex</code> CLI 另列選配席）；收回逐條回原碼標 <code>CONFIRMED / PARTIAL / REFUTED / INCONCLUSIVE</code>。</p></div>
+            <div class="idea"><span class="idea-n">1</span><h4>隔離 worktree 釘精確 SHA，不碰你的工作區</h4><p class="pain"><b>原本卡在哪：</b>切去同事分支看 code 常把改到一半的檔案弄亂，審到一半推新 commit 還會審成舊版。</p><p class="move"><b>實際做法：</b>在 repo 外的暫存目錄建 detached worktree 並核對 <code>HEAD == head_sha</code>，比對範圍用 merge-base（跟 GitHub 上看到的一樣）；審完安全移除（絕不加 <code>--force</code>），受審 repo 不留任何目錄。</p></div>
+            <div class="idea"><span class="idea-n">2</span><h4>程式化清冊＋大 PR 自動分片，強制對帳不漏檔</h4><p class="pain"><b>原本卡在哪：</b>30 個檔以上的 PR 丟給單一 AI，後半段常常被略過還回「看起來沒問題」。</p><p class="move"><b>實際做法：</b>純 Python 腳本抓完整檔案清冊；超過 15 檔或 800 行自動切批平行審，主要語言以外的檔（例如 Python PR 裡的 <code>.sh</code>）也會點名；收回時腳本直接讀每席回件逐檔對帳，有漏自動補審一輪。</p></div>
+            <div class="idea"><span class="idea-n">3</span><h4>先推審查軸等你點頭，收回回原碼驗證防誤報</h4><p class="pain"><b>原本卡在哪：</b>一次全開浪費額度，單一視角又愛把猜測寫成 Must Fix。</p><p class="move"><b>實際做法：</b>依異動自動推薦主語言／安全權限／架構 F1–F6（有裝 <code>codex</code> CLI 另列選配席）；300 行內的小 PR 由一席兼審安全，省一半時間與 token；收回逐條回原碼標 <code>CONFIRMED / PARTIAL / REFUTED / INCONCLUSIVE</code>。</p></div>
           </div>
           <details class="more">
             <summary>展開三種用法範例（演講可略過）</summary>
             <div class="more-body">
               <ol class="olist">
-                <li><div><b>審單一同事 PR</b>：<code>/pr-review https://github.com/&lt;org&gt;/&lt;repo&gt;/pull/123</code>（或在該 repo 內直接打 <code>/pr-review 123</code>）。</div></li>
-                <li><div><b>跨 repo 整組 PR 一起審</b>：<code>/pr-review &lt;前端 PR URL&gt; &lt;後端 PR URL&gt;</code>，一次比對前後端欄位與錯誤碼契約。</div></li>
-                <li><div><b>已合併 PR 事後補審</b>：<code>/pr-review --merged &lt;PR-1 URL&gt; &lt;PR-2 URL&gt;</code>，自動按 repo 換算精確起迄 SHA 範圍補審。</div></li>
+                <li><div><b>審單一同事 PR</b>：<code>/calyx-workflow:pr-review https://github.com/&lt;org&gt;/&lt;repo&gt;/pull/123</code>（或在該 repo 內直接打 <code>/calyx-workflow:pr-review 123</code>）。</div></li>
+                <li><div><b>跨 repo 整組 PR 一起審</b>：<code>/calyx-workflow:pr-review &lt;前端 PR URL&gt; &lt;後端 PR URL&gt;</code>，一次比對前後端欄位與錯誤碼契約。</div></li>
+                <li><div><b>單張已合併的 PR</b>：入口一樣，直接給 PR 網址。一次補審一整段時間的合併改動，這版不支援。</div></li>
               </ol>
             </div>
           </details>
@@ -2289,8 +2289,8 @@ node &lt;SKILL_DIR&gt;/scripts/cli.mjs --state &lt;RUN_DIR&gt;/server.json shutd
           <p>用 TypeScript AST 比對套 patch 前後的去註解程式碼必須 100% 相同，且 <code>eslint-disable</code>／<code>@ts-expect-error</code> 等工具指令一個都沒動到才算 <code>pass</code>。</p>
         </div>
         <div class="hygiene-step">
-          <b>3. 簽發收據＋門禁放行（/sweep-comments）</b>
-          <p>主 session 核對選擇性套用並 commit 後，跑 <code>calyx_comment_receipt.py accept</code> 綁定當前 HEAD SHA；純改文件／設定檔的 PR 免收據直接放行，緊急時可用停用旗標暫停。</p>
+          <b>3. 簽發收據＋門禁放行（/calyx-pr-hygiene:sweep-comments）</b>
+          <p>主 session 核對選擇性套用並 commit 後，跑 <code>calyx_comment_receipt.py accept</code> 綁定當前 HEAD SHA 與目標分支（掃完又改了程式就拒簽，被擋時訊息會寫出檢查的是哪個分支）；純改文件／設定檔的 PR 免收據直接放行，緊急時可用停用旗標暫停。</p>
         </div>
       </div>
     </div>
