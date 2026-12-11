@@ -734,7 +734,7 @@ details.more .more-body{padding:0 16px 16px}
     <li><a href="#ch-map" data-rail-link><span class="n">02</span><span>完整流程</span></a></li>
     <li><a href="#ch-deal" data-rail-link><span class="n">03</span><span>交付</span></a></li>
     <li><a href="#ch-matt" data-rail-link><span class="n">04</span><span>Matt 強化</span></a></li>
-    <li><a href="#ch-own" data-rail-link><span class="n">05</span><span>補齊 10 塊</span></a></li>
+    <li><a href="#ch-own" data-rail-link><span class="n">05</span><span>補齊 11 塊</span></a></li>
     <li><a href="#ch-qa" data-rail-link><span class="n">06</span><span>AI QA</span></a></li>
     <li><a href="#ch-guard" data-rail-link><span class="n">07</span><span>防呆與硬門禁</span></a></li>
     <li><a href="#ch-iso" data-rail-link><span class="n">08</span><span>跨 repo 與隔離</span></a></li>
@@ -757,7 +757,7 @@ details.more .more-body{padding:0 16px 16px}
       <li><a href="#ch-map" data-toc-link><span class="n">02</span><span>完整流程：一個任務的注意力分工</span></a></li>
       <li><a href="#ch-deal" data-toc-link><span class="n">03</span><span>交付：4 包、31 項、不干擾老手</span></a></li>
       <li><a href="#ch-matt" data-toc-link><span class="n">04</span><span>Matt 強化 6 支：只看核心觀念</span></a></li>
-      <li><a href="#ch-own" data-toc-link><span class="n">05</span><span>補齊缺口的 10 塊：從跨場記憶到審 PR</span></a></li>
+      <li><a href="#ch-own" data-toc-link><span class="n">05</span><span>補齊缺口的 11 塊：從跨場記憶到多視窗收尾</span></a></li>
       <li><a href="#ch-qa" data-toc-link><span class="n">06</span><span>calyx-qa：最後一關 AI QA</span></a></li>
       <li><a href="#ch-guard" data-toc-link><span class="n">07</span><span>防呆護欄（6 支）與 PR 註解硬門禁</span></a></li>
       <li><a href="#ch-iso" data-toc-link><span class="n">08</span><span>跨 repo 工作法與隔離</span></a></li>
@@ -980,11 +980,12 @@ details.more .more-body{padding:0 16px 16px}
       </ol>
       <div class="flow-extra">
         <div class="lane anytime">
-          <b>跨場、審別人與卡關</b>
+          <b>跨場、審別人、收尾與卡關</b>
           <a class="mchip" href="#tab-sm-state" data-goto="tab-sm-state"><span class="nm">STATE.md 跨場接續</span><span class="og">自創</span></a>
           <a class="mchip" href="#tab-sm-pr-review" data-goto="tab-sm-pr-review"><span class="nm">pr-review</span><span class="og">自創</span></a>
           <a class="mchip" href="#tab-sm-advisor" data-goto="tab-sm-advisor"><span class="nm">advisor</span><span class="og">自創</span></a>
-          <span class="small muted">多日任務靠本機 <code>STATE.md</code> 接續；幫同事審大 PR（單張已合併的也行）跑 <code>pr-review</code>；卡關叫 <code>advisor</code> 盲看第二意見。</span>
+          <a class="mchip" href="#tab-sm-self-closeout" data-goto="tab-sm-self-closeout"><span class="nm">self-closeout</span><span class="og">自創</span></a>
+          <span class="small muted">多日任務靠本機 <code>STATE.md</code> 接續；幫同事審大 PR（單張已合併的也行）跑 <code>pr-review</code>；卡關叫 <code>advisor</code> 盲看第二意見；多個視窗同時開時用 <code>self-closeout</code> 只收自己改的檔。</span>
         </div>
         <div class="lane tape">
           <b>背景防呆與硬門禁</b>
@@ -996,11 +997,6 @@ details.more .more-body{padding:0 16px 16px}
           <a class="mchip gr" href="#hook-doc" data-goto="hook-doc"><span class="nm">doc-repo-autopull.sh</span></a>
           <a class="mchip hy" href="#pr-hygiene" data-goto="pr-hygiene"><span class="nm">calyx-pr-hygiene</span><span class="og">進階硬門禁</span></a>
           <span class="small muted">前 6 支平常無感、踩雷才擋；最後 1 包強制要求 PR 前註解清掃收據，刻意獨立拆開。</span>
-        </div>
-        <div class="lane v2">
-          <b>會後補上<span class="v2-tag">v2</span></b>
-          <a class="mchip v2" href="#v2-roadmap" data-goto="v2-roadmap"><span class="nm">self-closeout</span></a>
-          <span class="small muted">多視窗精準收尾 <code>self-closeout</code> 已在會後收進 <code>calyx-workflow</code> 0.4.0，說明在頁底。</span>
         </div>
       </div>
     </div>
@@ -1019,7 +1015,7 @@ details.more .more-body{padding:0 16px 16px}
         <div class="pack-top"><span class="badge wf">calyx-workflow</span><span class="pack-n">20<small>項</small></span></div>
         <h3>工作流主幹＋跨場記憶＋審 PR</h3>
         <p>19 支 skill（Matt 強化 6 支＋補齊缺口 8 支＋<code>STATE.md</code> 3 支＋<code>pr-review</code>＋<code>self-closeout</code>）與 1 支零干擾 SessionStart hook。</p>
-        <div class="pack-items"><a href="#ch-matt">Matt 強化 6 支</a><a href="#ch-own">補齊缺口 10 塊</a><a href="#tab-sm-pr-review" data-goto="tab-sm-pr-review">pr-review</a><a href="#tab-sm-state" data-goto="tab-sm-state">STATE.md</a></div>
+        <div class="pack-items"><a href="#ch-matt">Matt 強化 6 支</a><a href="#ch-own">補齊缺口 11 塊</a><a href="#tab-sm-pr-review" data-goto="tab-sm-pr-review">pr-review</a><a href="#tab-sm-state" data-goto="tab-sm-state">STATE.md</a><a href="#tab-sm-self-closeout" data-goto="tab-sm-self-closeout">self-closeout</a></div>
       </article>
       <article class="pack qa">
         <div class="pack-top"><span class="badge qa">calyx-qa</span><span class="pack-n">2<small>項</small></span></div>
@@ -1072,7 +1068,7 @@ details.more .more-body{padding:0 16px 16px}
       <a class="cn own" href="#tab-sm-auto-choice" data-goto="tab-sm-auto-choice">auto-choice</a><span class="ca">→</span>
       <a class="cn own" href="#tab-sm-review-implement" data-goto="tab-sm-review-implement">review-implement</a><span class="cs">＋</span><a class="cn own" href="#tab-sm-receiving-code-review" data-goto="tab-sm-receiving-code-review">receiving-code-review</a><span class="ca">→</span>
       <a class="cn own" href="#tab-sm-write-pr-description" data-goto="tab-sm-write-pr-description">write-pr-description</a>
-      <span class="side">另含 <a class="cn own" href="#tab-sm-debugging" data-goto="tab-sm-debugging">debugging</a><a class="cn matt" href="#tab-mf-domain-modeling" data-goto="tab-mf-domain-modeling">domain-modeling</a><a class="cn own" href="#tab-sm-advisor" data-goto="tab-sm-advisor">advisor</a></span>
+      <span class="side">另含 <a class="cn own" href="#tab-sm-debugging" data-goto="tab-sm-debugging">debugging</a><a class="cn matt" href="#tab-mf-domain-modeling" data-goto="tab-mf-domain-modeling">domain-modeling</a><a class="cn own" href="#tab-sm-advisor" data-goto="tab-sm-advisor">advisor</a><a class="cn own" href="#tab-sm-self-closeout" data-goto="tab-sm-self-closeout">self-closeout</a></span>
       <span class="chain-legend">外框＝Matt 強化（本章）　實心＝補齊缺口的 8 支（下一章）</span>
     </div>
 
@@ -1340,15 +1336,15 @@ details.more .more-body{padding:0 16px 16px}
   </div>
 </section>
 
-<section id="ch-own" class="chapter pack-chapter wf" data-chapter data-no="05" data-label="補齊 10 塊" aria-labelledby="h-own">
+<section id="ch-own" class="chapter pack-chapter wf" data-chapter data-no="05" data-label="補齊 11 塊" aria-labelledby="h-own">
   <div class="wrap">
     <header class="ch-head reveal">
-      <p class="ch-no">05 · 第一包 <span class="badge wf">calyx-workflow</span> · B. 補齊缺口的 10 塊</p>
-      <h2 id="h-own">補齊缺口的 10 塊，<br>每塊只講重點做法</h2>
+      <p class="ch-no">05 · 第一包 <span class="badge wf">calyx-workflow</span> · B. 補齊缺口的 11 塊</p>
+      <h2 id="h-own">補齊缺口的 11 塊，<br>每塊只講重點做法</h2>
       <p class="ch-lead">這幾塊補上 Matt 原本沒有的環節（包含跨 session 進度接續、審同事 PR、審查與顧問），專打「AI 寫完後最花心力」「隔天換視窗重頭講」跟「幫同事看大 PR」的關卡。左欄標的是各自卡在哪一段。</p>
     </header>
     <div class="own-wrap reveal anchor" id="own" data-tabs>
-      <div class="own-list" role="tablist" aria-label="補齊缺口的 10 塊能力" aria-orientation="vertical">
+      <div class="own-list" role="tablist" aria-label="補齊缺口的 11 塊能力" aria-orientation="vertical">
         <button type="button" role="tab" id="tab-sm-sharpen" aria-controls="pan-sm-sharpen" aria-selected="true"><span class="no">01</span><span class="nm">sharpen</span><span class="role">開工前 · 先查完再對齊</span></button>
         <button type="button" role="tab" id="tab-sm-review-spec" aria-controls="pan-sm-review-spec" aria-selected="false" tabindex="-1"><span class="no">02</span><span class="nm">review-spec</span><span class="role">寫碼前 · 盲審砍過度設計</span></button>
         <button type="button" role="tab" id="tab-sm-auto-choice" aria-controls="pan-sm-auto-choice" aria-selected="false" tabindex="-1"><span class="no">03</span><span class="nm">auto-choice</span><span class="role">提交前 · 把偷拍板的攤出來</span></button>
@@ -1359,6 +1355,7 @@ details.more .more-body{padding:0 16px 16px}
         <button type="button" role="tab" id="tab-sm-advisor" aria-controls="pan-sm-advisor" aria-selected="false" tabindex="-1"><span class="no">08</span><span class="nm">advisor</span><span class="role">卡關時 · 換顆腦袋盲看</span></button>
         <button type="button" role="tab" id="tab-sm-state" aria-controls="pan-sm-state" aria-selected="false" tabindex="-1"><span class="no">09</span><span class="nm">STATE.md 跨場接續</span><span class="role">跨 session · 本機進度自動載入</span></button>
         <button type="button" role="tab" id="tab-sm-pr-review" aria-controls="pan-sm-pr-review" aria-selected="false" tabindex="-1"><span class="no">10</span><span class="nm">pr-review</span><span class="role">審別人 PR · 隔離 worktree 多軸審查</span></button>
+        <button type="button" role="tab" id="tab-sm-self-closeout" aria-controls="pan-sm-self-closeout" aria-selected="false" tabindex="-1"><span class="no">11</span><span class="nm">self-closeout</span><span class="role">收尾 · 多視窗只收自己改的檔</span></button>
       </div>
       <div>
         <div class="opanel" role="tabpanel" id="pan-sm-sharpen" aria-labelledby="tab-sm-sharpen">
@@ -1698,6 +1695,27 @@ details.more .more-body{padding:0 16px 16px}
                 <li><div><b>審單一同事 PR</b>：<code>/calyx-workflow:pr-review https://github.com/&lt;org&gt;/&lt;repo&gt;/pull/123</code>（或在該 repo 內直接打 <code>/calyx-workflow:pr-review 123</code>）。</div></li>
                 <li><div><b>跨 repo 整組 PR 一起審</b>：<code>/calyx-workflow:pr-review &lt;前端 PR URL&gt; &lt;後端 PR URL&gt;</code>，一次比對前後端欄位與錯誤碼契約。</div></li>
                 <li><div><b>單張已合併的 PR</b>：入口一樣，直接給 PR 網址。一次補審一整段時間的合併改動，這版不支援。</div></li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="opanel" role="tabpanel" id="pan-sm-self-closeout" aria-labelledby="tab-sm-self-closeout" hidden>
+          <div class="op-head"><h3>self-closeout</h3><span class="badge">會後新增 · calyx-workflow 0.4.0</span><span class="badge own">團隊純 CC 精簡版</span></div>
+          <p class="op-origin">一支 skill 加一支溯源腳本 <code>session_changes.py</code>，只需要 <code>git</code> 與 <code>python3</code>。</p>
+          <p class="op-what">同一時間開兩三個視窗改不同事，叫 AI「把改動 commit 起來」最怕把別的視窗改到一半的檔一起收走。這支讀<b>本 session 的對話紀錄</b>判斷哪些檔是自己改的，只 commit 那些；<b>其餘只回報、不動手，也不 push</b>。</p>
+          <div class="ideas">
+            <div class="idea"><span class="idea-n">1</span><h4>歸屬看對話紀錄，不猜時間</h4><p class="pain"><b>原本卡在哪：</b>用檔案修改時間或 <code>git blame</code> 猜是誰改的，兩個視窗同時在改時一定猜錯。</p><p class="move"><b>實際做法：</b>只認本 session（含它派出的 subagent）用 Edit／Write 成功寫過、而且晚於該檔最後一次 commit 的檔；用 Bash（<code>sed</code>、產生器）改的看不出歸屬，列在「未收」問你。</p></div>
+            <div class="idea"><span class="idea-n">2</span><h4>兩個視窗都改過的檔，不自動收</h4><p class="pain"><b>原本卡在哪：</b>同一個檔兩邊都動過，工作樹裡的差異混在一起，誰 commit 都會帶走對方的半成品。</p><p class="move"><b>實際做法：</b>別的 session 在最後一次 commit 之後也寫過的檔標成「有爭議」，附上對方的 session ID，由你決定誰收。</p></div>
+            <div class="idea"><span class="idea-n">3</span><h4>只交點名的檔，部署分支不動</h4><p class="pain"><b>原本卡在哪：</b><code>git add -A</code> 會連別人已暫存的檔一起收；在 <code>main</code> 上切分支又會把別的視窗的改動一起帶走。</p><p class="move"><b>實際做法：</b>用 <code>git commit --only</code> 只交自己的清單，交完核對 commit 內容；在 <code>main</code>、<code>stage</code> 這類分支直接拒絕，改問你要不要先開 feature branch。</p></div>
+          </div>
+          <details class="more">
+            <summary>展開用法、實測與限制（演講可略過）</summary>
+            <div class="more-body">
+              <ol class="olist">
+                <li><div><b>收尾時</b>：打 <code>/calyx-workflow:self-closeout</code>，先列出「自己的／有爭議／未收」三欄，核對後才 commit。</div></li>
+                <li><div><b>實測</b>：兩個視窗在同一個 repo 各改各的檔、再一起改同一個檔，接著各自收尾：各收各的，一起改的檔兩邊都沒收，用 <code>sed</code> 改的檔停下來問。</div></li>
+                <li><div><b>已知限制</b>：掃描完到 commit 之間大約一秒，如果另一個視窗剛好又寫了同一個檔，那次寫入會一起被提交。</div></li>
               </ol>
             </div>
           </details>
@@ -2467,18 +2485,10 @@ claude plugin install calyx-pr-hygiene@&lt;marketplace&gt;</code></pre></div>
 
     <div class="v2-box reveal anchor" id="v2-roadmap">
       <div class="v2-head">
-        <h3>會後補上的：多視窗安全收尾</h3>
-        <span class="badge">v2 · 已上線（calyx-workflow 0.4.0）</span>
+        <h3>下次分享預告：不包成 plugin 的頭尾習慣</h3>
+        <span class="badge">下次分享</span>
       </div>
-      <p class="v2-lead">分享時預告的最後一塊，會後已經收進 <code>calyx-workflow</code>。把 plugin 更新到 0.4.0，收尾時打 <code>/calyx-workflow:self-closeout</code> 就能用：</p>
-      <div class="v2-grid" style="grid-template-columns:minmax(0,1fr)">
-        <article class="v2-card">
-          <span class="v2-k"><b>v2</b><span>多工收尾 · 不誤收</span></span>
-          <h4><code>self-closeout</code>（多視窗只收自己改的檔）</h4>
-          <p>同一時間開兩三個視窗改不同事，叫 AI 收尾最怕把別的視窗改到一半的檔案一起 commit 進去。它讀這個 session 的對話紀錄，只 commit 自己用 Edit／Write 改過的檔；兩個視窗都改過的檔、用 Bash 改的檔、別的視窗的檔都只列出來，不動手。在 <code>main</code>／<code>stage</code> 上不 commit，也不 push。實測兩個視窗同時收尾，各收各的，互不誤收。</p>
-        </article>
-      </div>
-      <p class="v2-note"><b>不包成 plugin、之後分享 v2 會順便聊的頭尾習慣：</b>開工讀碼前先掃完人寫來源（工單 → PRD → 討論紀錄 → 產品知識庫 → 技術文件）、改頁面同批更新活規格，以及合上測試站後先由 AI 跑一遍並寫好給 PM 的「看哪裡」步驟。</p>
+      <p class="v2-lead">這幾個習慣不包成 plugin，下次分享再聊：開工讀碼前先掃完人寫來源（工單 → PRD → 討論紀錄 → 產品知識庫 → 技術文件）、改頁面同批更新活規格，以及合上測試站後先由 AI 跑一遍並寫好給 PM 的「看哪裡」步驟。</p>
     </div>
   </div>
 </section>
