@@ -1,7 +1,7 @@
 {
   "title": "模型 Tier 表",
   "lang": "zh-TW",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "tables": [
     {
       "id": "frontier",
@@ -330,6 +330,35 @@
                 },
                 "summary": {
                   "text": "突變綜合名次排在 Argon、Hydrogen 前面，第 1 題也比兩款抓到更多改壞版本。實作通過數和品質都與 Hydrogen 相同，各有 2 題評 A、0 題評 C。作答時間中位數為 46.2 分鐘，在前沿表偏長。"
+                }
+              }
+            },
+            {
+              "model": {
+                "name": "Meta Muse Wonder 1.0",
+                "note": "2026-12-11 列入榜單｜推理設定 max（突變第 1 題用 high）｜經 LiveKit Inference 測試"
+              },
+              "cells": {
+                "realPr": {
+                  "strong": "重算 4/8",
+                  "text": "題",
+                  "sub": "原始過 3 題｜測試平均 96.7%｜品質 A 2、B 5、C 1 題"
+                },
+                "mutation": {
+                  "text": "未排名",
+                  "sub": "①604/647（93.35%） ②241/244 ③無成績",
+                  "tone": "na"
+                },
+                "realBug": {
+                  "text": "未測",
+                  "tone": "na"
+                },
+                "timePerTask": {
+                  "text": "中位 18.8 分鐘",
+                  "sub": "同時跑 3 場"
+                },
+                "summary": {
+                  "text": "實作品質有 2 題評 A，但有 1 題因設計問題評 C，是前沿表唯一有 C 的模型。突變第 3 題三次作答都因服務連線中斷沒有成績，所以沒有綜合名次；已完成的兩題與 Hydrogen 同分。"
                 }
               }
             }
