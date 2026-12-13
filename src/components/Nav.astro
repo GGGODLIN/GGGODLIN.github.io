@@ -7,6 +7,7 @@ const blogNav = resolveNavItemState(pathname, "blog");
 const workshopsNav = resolveNavItemState(pathname, "workshops");
 const hackathonNav = resolveNavItemState(pathname, "hackathon");
 const tierNav = resolveNavItemState(pathname, "tier");
+const dailyNav = resolveNavItemState(pathname, "daily");
 const demoNav = resolveNavItemState(pathname, "demo");
 ---
 
@@ -31,6 +32,11 @@ const demoNav = resolveNavItemState(pathname, "demo");
     aria-current={tierNav.ariaCurrent}
     data-active={tierNav.active ? "true" : undefined}
   >Tier</a>
+  <a
+    href="/daily/"
+    aria-current={dailyNav.ariaCurrent}
+    data-active={dailyNav.active ? "true" : undefined}
+  >Daily</a>
   <a
     href="/demo/"
     aria-current={demoNav.ariaCurrent}

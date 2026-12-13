@@ -48,6 +48,10 @@ test("resolveNavItemState marks exact page matches with aria-current='page' and 
     active: true,
     ariaCurrent: "page",
   });
+  assert.deepEqual(resolveNavItemState("/daily/", "daily"), {
+    active: true,
+    ariaCurrent: "page",
+  });
   assert.deepEqual(resolveNavItemState("/404", "blog"), {
     active: false,
     ariaCurrent: undefined,

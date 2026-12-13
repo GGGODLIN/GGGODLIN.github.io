@@ -16,6 +16,10 @@ const files = [
     selector: /\.demo-kind\s*\{([^}]+)\}/,
   },
   {
+    name: "src/pages/daily.astro",
+    selector: /\.card-meta\s*\{([^}]+)\}/,
+  },
+  {
     name: "src/pages/tier.astro",
     selector: /\.tone-na \.cell-val\s*\{([^}]+)\}/,
   },

@@ -9,6 +9,7 @@ const shareableTemplates = [
   "src/pages/hackathon/index.astro",
   "src/pages/tier.astro",
   "src/pages/workshops.astro",
+  "src/pages/daily.astro",
 ] as const;
 
 const readSource = (relPath: string) =>

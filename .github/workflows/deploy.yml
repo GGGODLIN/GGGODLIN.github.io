@@ -4,18 +4,36 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 每日話題日報在台北清晨 commit 到 daily-topic-radar；台北 07:00 與 13:00 各重建一次把新一期帶上站
+  schedule:
+    - cron: "0 23 * * *"
+    - cron: "0 5 * * *"
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DIGEST_SOURCE: .digest-source/reports
+      DIGEST_REQUIRED: "1"
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v6
+      - name: Checkout daily topic digests
+        uses: actions/checkout@v6
+        with:
+          repository: GGGODLIN/daily-topic-radar
+          path: .digest-source
+          sparse-checkout: reports
+          fetch-depth: 1
       - name: Install, build, and upload your site
         uses: withastro/action@v6
 

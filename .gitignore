@@ -9,3 +9,5 @@ tools/
 node_modules/
 dist/
 .astro/
+public/daily/
+.digest-source/

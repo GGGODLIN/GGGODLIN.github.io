@@ -1,0 +1,199 @@
+---
+import "../styles/global.css";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import ThemeBoot from "../components/ThemeBoot.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import Nav from "../components/Nav.astro";
+import Analytics from "../components/Analytics.astro";
+import SocialImage from "../components/SocialImage.astro";
+import type { DigestMeta } from "../data/daily-digest";
+
+// index.json 由 scripts/sync-daily-digests.ts 在 build 前產生；本機沒設 DIGEST_SOURCE 時就是空列表
+const indexPath = join(process.cwd(), "public", "daily", "index.json");
+const digests: DigestMeta[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : [];
+
+const href = (date: string) => `/daily/digest-${date}.html`;
+const shortDate = (date: string) => date.slice(5).replace("-", "/");
+// 標題取自「今日判讀」時列主軸；標題本身就是第一條主軸時跳過它
+const subItems = (digest: DigestMeta) =>
+  digest.highlights.length > 0 ? digest.themes : digest.themes.slice(1);
+const statLine = (digest: DigestMeta) =>
+  [
+    `${digest.themes.length} 條主軸`,
+    digest.signals ? `${digest.signals.toLocaleString("en-US")} 則訊號` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+const [latest, ...older] = digests;
+const months = new Map<string, DigestMeta[]>();
+for (const digest of older) {
+  const key = digest.date.slice(0, 7);
+  months.set(key, [...(months.get(key) ?? []), digest]);
+}
+const monthLabel = (key: string) => `${key.slice(0, 4)} 年 ${Number(key.slice(5))} 月`;
+
+const pageTitle = "每日話題 — gggodlin";
+const pageDescription = "每天清晨從上百個社群與新聞來源收集 AI、開發工具與資安訊號，整理成當天幾條主軸的日報。";
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const rssURL = new URL("rss.xml", Astro.site);
+const dailyJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: pageTitle,
+  description: pageDescription,
+  url: canonicalURL.toString(),
+  inLanguage: "zh-Hant",
+  author: {
+    "@type": "Person",
+    name: "Philip Lin",
+    alternateName: "GGGODLIN",
+    url: "https://gggodlin.com",
+  },
+};
+const serializedDailyJsonLd = JSON.stringify(dailyJsonLd).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="zh-Hant" data-theme="anthropic-warm" data-mode="light" data-user-mode="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="gggodlin" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <SocialImage />
+    <link rel="alternate" type="application/rss+xml" title="gggodlin" href={rssURL} />
+    <script is:inline type="application/ld+json" set:html={serializedDailyJsonLd} />
+    <ThemeBoot />
+  </head>
+  <body>
+    <main class="container">
+      <header class="site-header">
+        <div class="header-row">
+          <h1><a href="/">GGGODLIN</a></h1>
+          <Nav />
+        </div>
+      </header>
+      <section aria-labelledby="daily-heading">
+        <h2 id="daily-heading">每日話題</h2>
+        <p class="intro">
+          每天清晨從 X、Reddit、Hacker News、GitHub 熱榜與中文技術社群等上百個來源收集訊號，再由 AI 讀過整理成當天的幾條主軸。內容自動產生，引用前請點進原始連結確認。
+        </p>
+
+        {digests.length === 0 && <p class="empty">目前還沒有可以顯示的日報。</p>}
+
+        {
+          latest && (
+            <a href={href(latest.date)} class="featured">
+              <span class="kicker">
+                最新一期 · {latest.date}（週{latest.weekday}）
+              </span>
+              <h3>{latest.headline}</h3>
+              <ul class="featured-list">
+                {(latest.highlights.length > 1 ? latest.highlights.slice(1) : subItems(latest))
+                  .slice(0, 6)
+                  .map((item) => <li>{item}</li>)}
+              </ul>
+              <span class="featured-foot">
+                <span class="stats">{statLine(latest)}</span>
+                <span class="action">
+                  閱讀全文 <span aria-hidden="true">→</span>
+                </span>
+              </span>
+            </a>
+          )
+        }
+
+        {
+          [...months].map(([key, items]) => (
+            <section class="month" aria-label={monthLabel(key)}>
+              <h3 class="month-label">{monthLabel(key)}</h3>
+              <div class="grid">
+                {items.map((digest) => {
+                  const rest = subItems(digest);
+                  return (
+                    <a href={href(digest.date)} class="card">
+                      <span class="card-date">
+                        <span class="day">{shortDate(digest.date)}</span>
+                        <span class="weekday">週{digest.weekday}</span>
+                      </span>
+                      <h4>{digest.headline}</h4>
+                      <ul>
+                        {rest.slice(0, 3).map((theme) => (
+                          <li>{theme}</li>
+                        ))}
+                      </ul>
+                      <span class="card-meta">
+                        {statLine(digest)}
+                        {rest.length > 3 && ` · 另 ${rest.length - 3} 條`}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </section>
+    </main>
+    <ThemeSwitcher />
+    <Analytics />
+    <style>
+      .site-header { margin-bottom: var(--section-gap); }
+      .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--baseline) * 2); flex-wrap: wrap; }
+      .header-row h1 { margin: 0; }
+      .header-row h1 a { color: inherit; border: none; }
+      .header-row h1 a:hover { color: var(--accent); }
+      .intro { color: var(--text-secondary); margin-bottom: calc(var(--baseline) * 5); }
+      .empty { color: var(--text-secondary); }
+
+      .featured,
+      .card { display: block; color: inherit; border: 1px solid var(--border); border-radius: 10px; transition: border-color 150ms ease, transform 150ms ease; }
+      .featured:hover,
+      .card:hover { border-color: var(--accent); }
+      .featured:focus-visible,
+      .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+      .featured { padding: calc(var(--baseline) * 4); margin-bottom: calc(var(--baseline) * 6); background: var(--bg-secondary); border-left: 4px solid var(--accent); }
+      .kicker { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+      .featured h3 { margin: var(--baseline) 0 calc(var(--baseline) * 2); font-size: var(--text-xl); line-height: 1.35; }
+      .featured:hover h3 { color: var(--accent); }
+      .featured-list { margin: 0 0 calc(var(--baseline) * 3); padding-left: 1.2em; color: var(--text-secondary); }
+      .featured-list li { margin-bottom: calc(var(--baseline) * 0.5); }
+      .featured-foot { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--baseline) * 2); flex-wrap: wrap; }
+      .stats { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+      .action { color: var(--accent); font-size: var(--text-sm); }
+      .action span { display: inline-block; transition: transform 150ms ease; }
+      .featured:hover .action span { transform: translateX(3px); }
+
+      .month { margin-bottom: calc(var(--baseline) * 6); }
+      .month-label { font-size: var(--text-base); color: var(--text-secondary); margin: 0 0 calc(var(--baseline) * 2); padding-bottom: var(--baseline); border-bottom: 1px solid var(--border); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: calc(var(--baseline) * 2); }
+      .card { padding: calc(var(--baseline) * 2.5); background: var(--bg-secondary); }
+      .card:hover { transform: translateY(-2px); }
+      .card-date { display: flex; align-items: baseline; gap: var(--baseline); font-family: var(--font-mono); }
+      .day { font-size: var(--text-lg); color: var(--text-primary); }
+      .weekday { font-size: var(--text-xs); color: var(--text-secondary); }
+      .card h4 { margin: var(--baseline) 0; font-size: var(--text-base); line-height: 1.45; }
+      .card:hover h4 { color: var(--accent); }
+      .card ul { margin: 0 0 var(--baseline); padding-left: 1.1em; font-size: var(--text-sm); color: var(--text-secondary); }
+      .card li { margin-bottom: calc(var(--baseline) * 0.25); }
+      .card-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card:hover { transform: none; }
+        .featured:hover .action span { transform: none; }
+      }
+    </style>
+  </body>
+</html>

@@ -9,6 +9,7 @@ const pageTemplates = [
   "src/pages/workshops.astro",
   "src/pages/hackathon/index.astro",
   "src/pages/tier.astro",
+  "src/pages/daily.astro",
 ] as const;
 
 test("all primary page templates link /favicon.svg and public/favicon.svg exists", () => {

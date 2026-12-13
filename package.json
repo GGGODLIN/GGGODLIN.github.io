@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "npm test && npm run check",
+    "prebuild": "npm run sync:daily && npm test && npm run check",
+    "sync:daily": "node --experimental-strip-types scripts/sync-daily-digests.ts",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

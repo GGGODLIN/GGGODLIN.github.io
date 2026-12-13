@@ -1,4 +1,4 @@
-type NavSection = "blog" | "workshops" | "hackathon" | "tier" | "demo";
+type NavSection = "blog" | "workshops" | "hackathon" | "tier" | "daily" | "demo";
 
 interface NavItemState {
   readonly active: boolean;
