@@ -1,1040 +1,1034 @@
 {
   "title": "模型 Tier 表",
-  "lang": "zh-TW",
-  "updated": "2026-12-11",
-  "tables": [
+  "updated": "2026-12-17",
+  "papers": [
     {
-      "id": "frontier",
-      "heading": "前沿模型",
-      "lead": "這組模型都用真實專案改程式、寫測試找出刻意改壞的版本，多數也考了抓真 bug。兩張表可用「自己做真實 PR」的成績對照，每款模型每題採計 1 次作答。分級看三項：品質評級、突變測試名次、抓真 bug 得分，每項分前段、中段、後段。三項都在前段是 S；沒有任何一項在後段是 A；有任一項在後段是 B。同一級內不排先後，依模型名稱列出；各項怎麼切分見表下「分級」附註。",
-      "tierColumnLabel": "Tier",
-      "columns": [
+      "name": "前端",
+      "language": "TypeScript",
+      "size": 40,
+      "context": "圖表和表單碰到資料缺漏，或使用者連續切換選項時，畫面還維持正常嗎？"
+    },
+    {
+      "name": "後端",
+      "language": "TypeScript",
+      "size": 26,
+      "context": "每天定時彙整資料、產出報表，碰到跨日或只送出一半時，剩下的資料怎麼處理？"
+    },
+    {
+      "name": "IoT",
+      "language": "TypeScript",
+      "size": 14,
+      "context": "裝置持續回報讀值，遇到資料晚到、重送或斷線時，紀錄會不會漏掉？"
+    },
+    {
+      "name": "協作工具",
+      "language": "TypeScript",
+      "size": 28,
+      "context": "在多個對話和工作視窗之間切換，舊訊息載入後，還找得到剛才讀的那一行嗎？"
+    },
+    {
+      "name": "商務規則",
+      "language": "ClojureScript",
+      "size": 13,
+      "context": "商店的訂閱、取貨和退貨規則改了之後，存進去的設定跟顯示出來的結果一致嗎？"
+    },
+    {
+      "name": "通知",
+      "language": "Python",
+      "size": 16,
+      "context": "監測到狀態改變就發通知，失敗了要補送，已經送過的不能一直重複打擾人。"
+    },
+    {
+      "name": "請求分流",
+      "language": "Go",
+      "size": 12,
+      "context": "替請求挑一條可用的服務路線，額度用完要換路，回覆傳到一半斷線也得讓呼叫端知道。"
+    },
+    {
+      "name": "雲端執行",
+      "language": "Python",
+      "size": 14,
+      "context": "在遠端機器上啟動工作並收回結果，途中如果斷線，怎麼確認工作到底跑了沒？"
+    },
+    {
+      "name": "資源排隊",
+      "language": "Python",
+      "size": 14,
+      "context": "多人共用有限的運算資源，誰先用、何時歸還、斷線後要不要讓下一位補上？"
+    }
+  ],
+  "models": [
+    {
+      "name": "Carbon",
+      "display": "Gemini 4 Carbon",
+      "tier": "S",
+      "review": "從前端畫面一路修到雲端服務，換了幾種工作，它都能帶回不少成果。只能選一款當主力，我會先選它，趕時間時才會猶豫。",
+      "example": "後端少回幾個欄位，畫面就會整個掛掉。除了修好這個問題，它也修了通知系統裡同一輪第二則通知蓋掉第一則的錯。",
+      "compound": 2,
+      "time": "5h 56m",
+      "median": "39.1 分",
+      "price": "US$101.73",
+      "input": "177.75M",
+      "cached": "169.73M",
+      "output": "1.78M",
+      "rateSource": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
+      "rateNote": "採標準價與隱式快取費率。",
+      "runs": [
         {
-          "key": "realPr",
-          "label": "自己做真實 PR",
-          "hint": "共 8 題，列原始與重算通過數，品質另評"
+          "paper": "前端",
+          "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 22, 23, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39],
+          "regressions": 1,
+          "lines": 448,
+          "time": "57.5"
         },
         {
-          "key": "mutation",
-          "label": "突變測試排名",
-          "hint": "加總 3 題名次。小字列各題抓到幾個版本及總數"
+          "paper": "後端",
+          "hits": [1, 2, 3, 6, 7, 8, 11, 13, 14, 16, 17, 24, 26],
+          "regressions": 0,
+          "lines": 119,
+          "time": "33.3"
         },
         {
-          "key": "realBug",
-          "label": "抓真 bug",
-          "hint": "預定 6 份考卷，列審核後的得分和滿分"
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          "regressions": 1,
+          "lines": 309,
+          "time": "39.1"
         },
         {
-          "key": "timePerTask",
-          "label": "每題作答時間",
-          "hint": "8 題自己做真實 PR 的中位耗時"
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 27],
+          "regressions": 1,
+          "lines": 236,
+          "time": "46.1"
         },
         {
-          "key": "summary",
-          "label": "一句話",
-          "kind": "note"
-        }
-      ],
-      "groups": [
-        {
-          "tier": {
-            "label": "S",
-            "variant": "s"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "Claude Opus 5.5",
-                "note": "推理設定 xhigh"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 98.3%｜品質 A 5、B 3、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 2 名",
-                  "sub": "①618/647（95.52%） ②243/244 ③1408/1427"
-                },
-                "timePerTask": {
-                  "text": "中位 20 分鐘",
-                  "sub": "耗時最長的實作題花了 95 分鐘",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "突變測試綜合第 2。第 2 題抓到 243/244 個改壞版本，前沿表最多。實作品質有 5 題評 A，與 GPT-6.2 Sol 並列最多。重算後沒過的 4 題，各差 1 項測試。"
-                },
-                "realBug": {
-                  "strong": "53/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜前段（50 分以上）",
-                  "tone": "good"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "GPT-6.2 Astra",
-                "note": "2026-11-21 新版重測｜推理設定 ultra"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 5/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.5%｜品質 A 4、B 4、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 3 名",
-                  "sub": "①618/647（95.52%） ②241/244 ③1410/1427"
-                },
-                "realBug": {
-                  "strong": "52/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜前段（50 分以上）",
-                  "tone": "good"
-                },
-                "timePerTask": {
-                  "text": "中位 10.0 分鐘",
-                  "sub": "輪替帳號作答｜該批最多並行 3 場"
-                },
-                "summary": {
-                  "text": "前沿表交齊 6 份考卷的模型中，Astra 抓真 bug 得 52/58 分，僅次於 Opus。突變測試綜合第 3，首題與 Opus 同分。實作品質為 A 4、B 4、C 0 題，重算後仍有 3 題沒過，各差 1～6 項測試。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "GPT-6.2 Sol",
-                "note": "2026-11-21 新版重測｜推理設定 ultra"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 5/8",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 96.3%｜品質 A 5、B 3、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 1 名",
-                  "sub": "①620/647（95.83%） ②241/244 ③1410/1427",
-                  "tone": "good"
-                },
-                "realBug": {
-                  "strong": "50/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜前段（50 分以上）",
-                  "tone": "good"
-                },
-                "timePerTask": {
-                  "text": "中位 8.3 分鐘",
-                  "sub": "輪替帳號作答｜8 題都在 15 分鐘內",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "突變測試綜合第 1，首題抓到 620/647 個改壞版本，前沿表最多。作答時間中位數在前沿表最短，品質有 5 題評 A，與 Opus 並列最多。重算後有 1 題仍差 6 項測試。"
-                }
-              }
-            }
-          ]
+          "paper": "商務規則",
+          "hits": [1, 3, 6, 10, 11, 12],
+          "regressions": 0,
+          "lines": 438,
+          "time": "45.2"
         },
         {
-          "tier": {
-            "label": "A",
-            "variant": "a"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "Gemini 4 Carbon",
-                "note": "2026-11-11 列入榜單｜推理設定 high"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 86.4%｜品質 A 0、B 7、C 0 題（共評 7 題）"
-                },
-                "mutation": {
-                  "text": "綜合並列第 4 名",
-                  "sub": "①619/647（95.67%） ②241/244 ③1406/1427"
-                },
-                "timePerTask": {
-                  "text": "中位 42.8 分鐘",
-                  "sub": "同時跑 3 場｜共用服務額度",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "突變首題在前沿表排第 2，僅次於 GPT-6.2 Sol。實作有 1 題超過單次 32,768 token 的輸出上限，未交出程式。其餘 7 題的測試平均為 98.8%，品質皆評 B。"
-                },
-                "realBug": {
-                  "strong": "44/48",
-                  "text": "分",
-                  "sub": "交 5/6 份｜同 5 份與 Opus 同分，算前段",
-                  "tone": "good"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Gemini 4 Neon",
-                "note": "2026-11-19 列入榜單｜推理設定 xhigh"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 6/8",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 97.4%｜品質 A 1、B 7、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合並列第 4 名",
-                  "sub": "①612/647（94.59%） ②241/244 ③1410/1427"
-                },
-                "timePerTask": {
-                  "text": "中位 16.4 分鐘",
-                  "sub": "同時跑 3 場"
-                },
-                "summary": {
-                  "text": "突變第 3 題抓到 1410/1427 個改壞版本，與兩款 GPT-6.2 並列最多。實作重算過 6/8 題，與 Argon、Terra 並列最多。有 1 題原始差 8 項測試，重算後仍差 2 項。實作品質有 1 題評 A。"
-                },
-                "realBug": {
-                  "strong": "50/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜前段（50 分以上）",
-                  "tone": "good"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "GPT-6.1 Terra",
-                "note": "2026-10-29 列入榜單｜推理設定 max"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 6/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 97.2%｜品質 A 3、B 5、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 6 名",
-                  "sub": "①614/647（94.90%） ②239/244 ③1408/1427"
-                },
-                "timePerTask": {
-                  "text": "中位 10.5 分鐘",
-                  "sub": "同時跑 2 場"
-                },
-                "summary": {
-                  "text": "實作重算過 6/8 題，與 Argon、Neon 並列最多。突變第 3 題並列第 4，第 2 題抓到的版本數全表最少。"
-                },
-                "realBug": {
-                  "strong": "51/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜前段（50 分以上）",
-                  "tone": "good"
-                }
-              }
-            }
-          ]
+          "paper": "通知",
+          "hits": [1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16],
+          "regressions": 1,
+          "lines": 339,
+          "time": "40.4"
         },
         {
-          "tier": {
-            "label": "B",
-            "variant": "b",
-            "sub": "交界"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "Gemini 4 Argon",
-                "note": "也列在非前沿表供比較"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 6/8",
-                  "text": "題",
-                  "sub": "原始過 5 題｜測試平均 98.7%｜品質 A 0、B 8、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 8 名",
-                  "sub": "①595/647（91.96%） ②241/244 ③1404/1427"
-                },
-                "timePerTask": {
-                  "text": "中位約 50 分鐘",
-                  "sub": "含服務限制用量後的等待",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "8 題實作的測試平均和原始通過數都是前沿表最高，重算過 6/8 題，與 Neon、Terra 並列最多，品質全評 B。作答時間中位約 50 分鐘，為前沿表最長，含服務限量後的等待。"
-                },
-                "realBug": {
-                  "text": "未測",
-                  "tone": "na"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Gemini 4 Hydrogen",
-                "note": "2026-11-13 列入榜單｜推理設定 xhigh"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.9%｜品質 A 2、B 6、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 9 名",
-                  "sub": "①604/647（93.35%） ②241/244 ③1377/1427"
-                },
-                "timePerTask": {
-                  "text": "中位 10.5 分鐘",
-                  "sub": "同時跑 3 場"
-                },
-                "summary": {
-                  "text": "3 題突變測試都在 5 分鐘內交卷。第 3 題抓到 1377/1427 個改壞版本，比前沿表其他模型至少少 21 個。實作品質有 2 題評 A。"
-                },
-                "realBug": {
-                  "strong": "45/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜後段（49 分以下）",
-                  "tone": "warn"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Qwen4-Max",
-                "note": "2026-11-21 列入榜單｜推理設定 high｜用 Nous Portal 5 天免費方案測試"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 95.4%｜品質 A 2、B 6、C 0 題"
-                },
-                "mutation": {
-                  "text": "綜合第 7 名",
-                  "sub": "①610/647（94.28%） ②241/244 ③1398/1427"
-                },
-                "realBug": {
-                  "strong": "46/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜後段（49 分以下）",
-                  "tone": "warn"
-                },
-                "timePerTask": {
-                  "text": "中位 46.2 分鐘",
-                  "sub": "同時跑 2 場",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "突變綜合名次排在 Argon、Hydrogen 前面，第 1 題也比兩款抓到更多改壞版本。實作通過數和品質都與 Hydrogen 相同，各有 2 題評 A、0 題評 C。作答時間中位數為 46.2 分鐘，在前沿表偏長。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Meta Muse Wonder 1.0",
-                "note": "2026-12-11 列入榜單｜推理設定 max（突變第 1 題用 high）｜經 LiveKit Inference 測試"
-              },
-              "cells": {
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.7%｜品質 A 2、B 5、C 1 題"
-                },
-                "mutation": {
-                  "text": "未排名",
-                  "sub": "①604/647（93.35%） ②241/244 ③無成績",
-                  "tone": "na"
-                },
-                "realBug": {
-                  "strong": "42/58",
-                  "text": "分",
-                  "sub": "6 份考卷｜後段（49 分以下）",
-                  "tone": "warn"
-                },
-                "timePerTask": {
-                  "text": "中位 18.8 分鐘",
-                  "sub": "同時跑 3 場"
-                },
-                "summary": {
-                  "text": "實作品質有 2 題評 A，但有 1 題因設計問題評 C，是前沿表唯一有 C 的模型。抓真 bug 6 份卷審核後 42 分，為前沿表最低。突變第 3 題三次作答都因服務連線中斷沒有成績，所以沒有綜合名次；已完成的兩題與 Hydrogen 同分。"
-                }
-              }
-            }
-          ]
+          "paper": "請求分流",
+          "hits": [1, 3, 5, 9, 11, 12],
+          "regressions": 0,
+          "lines": 650,
+          "time": "27.5"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 4, 5, 6, 8, 9, 11, 13, 14],
+          "regressions": 0,
+          "lines": 112,
+          "time": "30.8"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [4, 7, 10, 13, 14],
+          "regressions": 4,
+          "lines": 252,
+          "time": "35.8"
         }
       ]
     },
     {
-      "id": "non-frontier",
-      "heading": "非前沿模型",
-      "tierColumnLabel": "Tier",
-      "columns": [
+      "name": "Fable 5.2",
+      "display": "Claude Fable 5.2",
+      "tier": "S",
+      "review": "前後端都能打，難得的是修得多，下手卻很輕。要在老系統裡動手，又想盡量保留原本的行為，我會先看它的改法。",
+      "example": "前後端都能打，難得的是修得多，下手卻很輕。使用者斷線後，排隊系統也會釋出名額給下一位。",
+      "compound": 0,
+      "time": "約 6h 06m",
+      "median": "約 47.3 分",
+      "price": "US$305.72",
+      "input": "350.73M",
+      "cached": "340.99M",
+      "output": "2.04M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "含一小時快取寫入費用；耗時已扣除可辨識的額度等待，為估計值。",
+      "runs": [
         {
-          "key": "daily",
-          "label": "日常任務",
-          "hint": "50 次作答中達標幾次"
+          "paper": "前端",
+          "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 22, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38],
+          "regressions": 0,
+          "lines": 258,
+          "time": "約 51.0"
         },
         {
-          "key": "speed",
-          "label": "速度",
-          "hint": "通常量 400 字寫作，例外見格內"
+          "paper": "後端",
+          "hits": [1, 2, 3, 6, 7, 8, 11, 12, 13, 14, 17, 24, 26],
+          "regressions": 0,
+          "lines": 123,
+          "time": "約 25.2"
         },
         {
-          "key": "realPr",
-          "label": "自己做真實 PR",
-          "hint": "共 8 題，列原始與重算通過數，品質另評"
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          "regressions": 1,
+          "lines": 142,
+          "time": "24.3"
         },
         {
-          "key": "solReview",
-          "label": "Sol 拆工驗收",
-          "hint": "Sol 拆工，表中模型實作。預定 8 題"
+          "paper": "協作工具",
+          "hits": [3, 5, 8, 10, 11, 12, 14, 15, 16, 17, 18, 19, 23, 27, 28],
+          "regressions": 1,
+          "lines": 84,
+          "time": "27.2"
         },
         {
-          "key": "analysis",
-          "label": "分析類",
-          "hint": "清點檔案、核對紀錄，取 4 題的平均正確率"
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 0,
+          "lines": 77,
+          "time": "約 48.3"
         },
         {
-          "key": "summary",
-          "label": "一句話",
-          "kind": "note"
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 11, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 80,
+          "time": "47.7"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 9],
+          "regressions": 0,
+          "lines": 256,
+          "time": "27.7"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [2, 5, 6, 8, 9, 10, 11, 13, 14],
+          "regressions": 0,
+          "lines": 65,
+          "time": "約 47.3"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [1, 2, 4, 7, 10, 13],
+          "regressions": 1,
+          "lines": 40,
+          "time": "67.1"
         }
-      ],
-      "groups": [
+      ]
+    },
+    {
+      "name": "Neon",
+      "display": "Gemini 4 Neon",
+      "tier": "S",
+      "review": "畫面和表單我可以放心先交給它。要是問題出在背後彙整資料、產出報表的程式，我會多找人看一遍。",
+      "example": "使用者手速比網路快，舊資料還沒載完就切換選項，畫面會留住最後選的那份資料，不被晚到的回覆蓋掉。偶爾才觸發的前端互動問題，這輪處理得很乾淨。",
+      "compound": 5,
+      "time": "4h 40m",
+      "median": "30.1 分",
+      "price": "US$84.17",
+      "input": "218.60M",
+      "cached": "210.77M",
+      "output": "1.94M",
+      "rateSource": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
+      "rateNote": "採標準價與隱式快取費率。",
+      "runs": [
         {
-          "tier": {
-            "label": "交界",
-            "variant": "reference"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "Gemini 4 Argon",
-                "note": "前沿表 B 級，在這裡供對照"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "50/50 次達標",
-                  "sub": "2026-10-16 測試"
-                },
-                "speed": {
-                  "text": "未列耗時",
-                  "tone": "na"
-                },
-                "realPr": {
-                  "strong": "重算 6/8",
-                  "text": "題",
-                  "sub": "原始過 5 題｜測試平均 98.7%｜品質 A 0、B 8、C 0 題"
-                },
-                "solReview": {
-                  "text": "未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "strong": "95.8%",
-                  "sub": "4/4 題計分｜0 題被標記為引用內容在來源中找不到"
-                },
-                "summary": {
-                  "text": "用「自己做真實 PR」欄，對照免費模型和這款前沿表 B 級模型的成績。"
-                }
-              }
-            }
-          ]
+          "paper": "前端",
+          "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39],
+          "regressions": 0,
+          "lines": 379,
+          "time": "38.9"
         },
         {
-          "tier": {
-            "label": "T1",
-            "variant": "t1"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "MiMo V2.6 Flash"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "43～50/50 次達標",
-                  "sub": "對照組，列多次作答的範圍"
-                },
-                "speed": {
-                  "text": "8.6 秒"
-                },
-                "realPr": {
-                  "strong": "重算 5/8",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 95.9%｜品質 A 0、B 7、C 1 題"
-                },
-                "solReview": {
-                  "strong": "重算 4/7",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 94.0%｜1 題遭拒答"
-                },
-                "analysis": {
-                  "text": "100%",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 重算過 5/8 題，本表免費模型中最多。由 Sol 拆工時，有 1 題被服務商拒答。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Grok 4.7"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "47/50 次達標"
-                },
-                "speed": {
-                  "text": "約 1.7 倍耗時",
-                  "sub": "同一寫作題，以 MiMo 為基準",
-                  "tone": "warn"
-                },
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.1%｜品質 A 2、B 6、C 0 題"
-                },
-                "solReview": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 82.0%｜1 題編譯失敗"
-                },
-                "analysis": {
-                  "text": "92.7%"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 的 8 題中，2 題評 A、6 題評 B、0 題評 C。寫同一題時，比 MiMo 花的時間長。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Qwen4-Max",
-                "note": "2026-11-21 列入榜單｜推理設定 high｜用 Nous Portal 5 天免費方案測試"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "49/50 次達標"
-                },
-                "speed": {
-                  "text": "18.7 秒",
-                  "sub": "輸出上限 131,072 token｜上限 4,000 時 22.4 秒"
-                },
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 95.4%｜品質 A 2、B 6、C 0 題"
-                },
-                "solReview": {
-                  "text": "未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "text": "95.8%"
-                },
-                "summary": {
-                  "text": "實作品質與 Grok 相同，8 題中有 2 題 A、6 題 B、0 題 C。三道突變測試的總名次高於 Argon 和 Hydrogen，也列在前沿表 B 級。8 題實作的每題作答時間中位數為 46.2 分鐘。"
-                }
-              }
-            }
-          ]
+          "paper": "後端",
+          "hits": [2, 6, 11, 12, 13, 17, 24, 26],
+          "regressions": 1,
+          "lines": 103,
+          "time": "33.1"
         },
         {
-          "tier": {
-            "label": "T2",
-            "variant": "t2"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "SWE-2 Max",
-                "note": "2026-10-16 列入榜單"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "46/50 次達標",
-                  "sub": "2 次原答對，答案被工具覆蓋，未算達標"
-                },
-                "speed": {
-                  "text": "11.5 秒",
-                  "sub": "測速推理設定 Max"
-                },
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.2%｜品質 A 0、B 6、C 2 題"
-                },
-                "solReview": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 93.7%"
-                },
-                "analysis": {
-                  "text": "92.7%"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 的測試平均接近 Grok。品質有 2 題 C，MiMo 有 1 題、Grok 有 0 題。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Gemini 3.8 Flash"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "50/50 次達標"
-                },
-                "speed": {
-                  "text": "11.3 秒"
-                },
-                "realPr": {
-                  "strong": "重算 4/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 94.7%｜品質 A 0、B 6、C 2 題"
-                },
-                "solReview": {
-                  "strong": "重算 2/7",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 94.6%｜1 題未計"
-                },
-                "analysis": {
-                  "text": "100%",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "日常任務 50/50 次達標，較長的實作題得分偏低。測試用的免費方案額度較少。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Meta Muse Ember 1.1",
-                "note": "2026-12-10 改列正式版｜經 OpenRouter 免費方案測試｜Tinsel Alpha 是它的匿名預覽版"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "50/50 次達標"
-                },
-                "speed": {
-                  "text": "9.2 秒",
-                  "sub": "3 次作答的中位數"
-                },
-                "realPr": {
-                  "strong": "重算 5/8",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 95.5%｜品質 A 1、B 6、C 1 題"
-                },
-                "solReview": {
-                  "strong": "重算 5/5",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 99.4%｜3 題未計"
-                },
-                "analysis": {
-                  "text": "100%",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "日常任務 50/50 次達標，分析類 4 題 100%。自己做真實 PR 重算過 5/8 題、測試平均 95.5%，品質 1 題 A、6 題 B、1 題 C，與 T1 的 MiMo 接近。匿名預覽版 Tinsel Alpha 同 8 題為 0 題 A、6 題 B、2 題 C。"
-                }
-              }
-            }
-          ]
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 12, 13],
+          "regressions": 1,
+          "lines": 159,
+          "time": "36.9"
         },
         {
-          "tier": {
-            "label": "T3",
-            "variant": "t3"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "DeepSeek V4.1 Flash"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "48/50 次達標"
-                },
-                "speed": {
-                  "text": "8.8 秒"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 93.0%｜品質 A 1、B 4、C 3 題"
-                },
-                "solReview": {
-                  "strong": "重算 6/8",
-                  "text": "題",
-                  "sub": "原始過 4 題｜測試平均 96.9%"
-                },
-                "analysis": {
-                  "text": "90.1%"
-                },
-                "summary": {
-                  "text": "由 Sol 拆工時重算過 6/8 題，比同欄有成績的 T1 模型多。自己做真實 PR 有 3 題評 C。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "MiniMax M3.1 Flash",
-                "note": "2026-10-22 列入榜單"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "43/50 次達標",
-                  "sub": "有誤判、漏報和超出任務範圍，暫緩換用"
-                },
-                "speed": {
-                  "text": "12.8 秒",
-                  "sub": "日常題每次作答的中位耗時"
-                },
-                "realPr": {
-                  "strong": "重算 2/8",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 92.9%｜品質 A 2、B 4、C 2 題"
-                },
-                "solReview": {
-                  "strong": "重算 3/6",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 95.1%｜2 題未計"
-                },
-                "analysis": {
-                  "text": "100%",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 重算過 2/8 題，品質有 2 題 A、2 題 C。測試用的免費帳號每日額度較少。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Maritaca S5-free",
-                "note": "2026-11-07 列入榜單，分級暫定｜用限時免費方案測試"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "47/50 次達標"
-                },
-                "speed": {
-                  "text": "6.9 秒",
-                  "sub": "測速推理設定 xhigh",
-                  "tone": "good"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 80.6%（1 題編譯失敗，見附註）｜品質 A 2、B 3、C 3 題"
-                },
-                "solReview": {
-                  "text": "未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "text": "69.2%",
-                  "sub": "按時交檔 3/4 題｜這 3 題平均 92.2%",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "400 字寫作的中位耗時為 6.9 秒，接近 SWE-2 Flash。自己做真實 PR 重算過 3/8 題，品質有 2 題 A。有 1 道長題因多輪工具對話撞到 256,000 token 的上限而中斷，留下的程式編譯失敗。此方案每分鐘的輸入、輸出也各限 256,000 token。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "SWE-2 Flash",
-                "note": "2026-11-05 列入榜單｜測試所用方案免費至 2026-11-30"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "47/50 次達標"
-                },
-                "speed": {
-                  "text": "7.0 秒",
-                  "sub": "測速推理設定 Max",
-                  "tone": "good"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 82.0%（1 題編譯失敗，見附註）｜品質 A 1、B 3、C 4 題"
-                },
-                "solReview": {
-                  "text": "未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "text": "94.4%",
-                  "sub": "1 處資料抄錯欄位",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 重算後，比 SWE-2 Max 少過 1 題。品質 1 題 A、3 題 B、4 題 C，較長的題目得分偏低。測試方案與 SWE-2 共用免費用量上限，實測上下文上限為 262,144 token。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "SWE-2.1",
-                "note": "2026-11-25 列入榜單｜測試所用方案免費至 2026-12-08"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "43/50 次達標",
-                  "sub": "6 次逾時、1 次答錯"
-                },
-                "speed": {
-                  "text": "12.1 秒",
-                  "sub": "測速用通道預設推理設定"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 93.2%｜品質 A 1、B 4、C 0 題，3 題未評（見附註）"
-                },
-                "solReview": {
-                  "strong": "重算 3/7",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 95.0%｜1 題未計｜由 GPT-6.2 Sol 拆工"
-                },
-                "analysis": {
-                  "text": "91.7%"
-                },
-                "summary": {
-                  "text": "自己做與由 Sol 拆工都重算過 3 題，自己做比 SWE-2 Max 少過 1 題。評得到的 5 題品質 1 題 A、4 題 B，另 3 題因作答紀錄無法重放而未評。日常任務有 6 次逾時。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Muse Spark 1.3"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "50/50 次達標"
-                },
-                "speed": {
-                  "text": "39.8 秒",
-                  "tone": "warn"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 79.3%｜品質 A 1、B 4、C 2 題"
-                },
-                "solReview": {
-                  "strong": "重算 2/4",
-                  "text": "題",
-                  "sub": "原始過 1 題｜另 4 題重跑仍無回覆"
-                },
-                "analysis": {
-                  "text": "100%",
-                  "tone": "good"
-                },
-                "summary": {
-                  "text": "400 字寫作用了 39.8 秒。實作重考有 1 題沒交程式，另 1 題到時限才停下。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "SubQ Savant 1.4",
-                "note": "2026-12-03 列入榜單｜原廠預設推理設定"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "49/50 次達標"
-                },
-                "speed": {
-                  "text": "4.6 秒",
-                  "sub": "直連原廠 API 量測"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 93.1%｜品質 A 0、B 5、C 3 題"
-                },
-                "solReview": {
-                  "strong": "重算 4/7",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 96.0%｜1 題未計"
-                },
-                "analysis": {
-                  "text": "94.2%"
-                },
-                "summary": {
-                  "text": "日常任務 49/50 次達標，寫 400 字中位 4.6 秒，分析類 4 題平均 94.2%。自己做真實 PR 重算過 3/8 題，品質 5 題評 B、3 題評 C；評 C 的 3 題各有一處會寫壞資料的缺陷（寫回舊值、把 token 寫成空值、重複附加欄位）。"
-                }
-              }
-            }
-          ]
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27, 28],
+          "regressions": 1,
+          "lines": 103,
+          "time": "30.0"
         },
         {
-          "tier": {
-            "label": "T4",
-            "variant": "t4"
-          },
-          "rows": [
-            {
-              "model": {
-                "name": "WorkBuddy Hy4 Flash Free",
-                "note": "2026-11-17 列入榜單，分級暫定｜測試所用方案 2026-12-10 仍為限免"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "49/50 次達標"
-                },
-                "speed": {
-                  "text": "18.4 秒（含未寫完）",
-                  "sub": "上限 64,000 token｜完整寫作中位 59.2 秒"
-                },
-                "realPr": {
-                  "strong": "重算 2/8",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 89.6%｜品質 A 0、B 4、C 4 題"
-                },
-                "solReview": {
-                  "strong": "重算 3/5",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 93.7%｜3 題未計"
-                },
-                "analysis": {
-                  "text": "95.8%"
-                },
-                "summary": {
-                  "text": "日常任務 49/50 次達標，4 題查證都按時交件。容量探測送入約 95 萬 token 並成功收到回應，這批測試未扣月度付費點數。實作有 2 題把繁中欄位名稱改成簡體，因此評 C。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Nemotron 3.5 Super VL",
-                "note": "2026-10-21 列入榜單，分級暫定"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "45/50 次達標"
-                },
-                "speed": {
-                  "text": "31.0 秒",
-                  "sub": "日常題每次作答的中位耗時",
-                  "tone": "warn"
-                },
-                "realPr": {
-                  "strong": "重算 2/7",
-                  "text": "題",
-                  "sub": "原始過 2 題｜測試平均 84.3%｜品質 A 0、B 3、C 4 題"
-                },
-                "solReview": {
-                  "text": "通過 1/2 題",
-                  "sub": "預定 8 題｜5 題未計分、1 題未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "text": "78.9%",
-                  "sub": "2/4 題出現來源找不到的引文",
-                  "tone": "warn"
-                },
-                "summary": {
-                  "text": "自己做真實 PR 有 7 題評級，其中 0 題 A、3 題 B、4 題 C。資料查證有 2 題出現來源找不到的引文。"
-                }
-              }
-            },
-            {
-              "model": {
-                "name": "Particle-1",
-                "note": "2026-11-27 列入榜單｜推理設定 max"
-              },
-              "cells": {
-                "daily": {
-                  "strong": "48/50 次達標"
-                },
-                "speed": {
-                  "text": "未列耗時",
-                  "tone": "na"
-                },
-                "realPr": {
-                  "strong": "重算 3/8",
-                  "text": "題",
-                  "sub": "原始過 3 題｜測試平均 92.3%｜品質 A 0、B 1、C 7 題"
-                },
-                "solReview": {
-                  "text": "未測",
-                  "tone": "na"
-                },
-                "analysis": {
-                  "text": "90.0%"
-                },
-                "summary": {
-                  "text": "日常任務 48/50 次達標，自己做真實 PR 重算過 3/8 題、測試平均 92.3%。8 題實作品質有 7 題評 C、僅 1 題評 B，連通過隱藏測試的 2 題也有阻斷級缺陷。"
-                }
-              }
-            }
-          ]
+          "paper": "商務規則",
+          "hits": [1, 3, 6, 10, 11, 12],
+          "regressions": 0,
+          "lines": 506,
+          "time": "39.8"
+        },
+        {
+          "paper": "通知",
+          "hits": [1, 2, 3, 5, 6, 9, 10, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 163,
+          "time": "20.4"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 4, 5, 6, 9, 11, 12],
+          "regressions": 1,
+          "lines": 511,
+          "time": "21.7"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 4, 5, 6, 8, 9, 11, 13, 14],
+          "regressions": 0,
+          "lines": 113,
+          "time": "29.0"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [1, 2, 4, 7, 10, 12, 13],
+          "regressions": 7,
+          "lines": 117,
+          "time": "30.1"
         }
-      ],
-      "lead": "本表列出日常任務、短任務耗時、自己做真實 PR、由 Sol 拆工的實作，以及資料查證。日常任務要答對、按時交件並符合規則才算達標。短任務通常量寫完 400 字的耗時，例外標在各格。T1 到 T4 由高到低，同級內不細排。Argon 是對照列，Qwen4-Max 在前沿表列 B 級、在本表列 T1。"
-    }
-  ],
-  "notes": [
-    {
-      "label": "查證如何計分",
-      "text": "每題逐項核對答案的判定與引用的證據，兩者都正確才得分。表上取 4 題平均，捏造次數與逾時或未交件情況按各格註記。Maritaca 有 1 題在回覆裡寫了正確答案，但未交指定檔案，該題以 0 分計。"
+      ]
     },
     {
-      "label": "品質評級更新",
-      "text": "2026-11-19 補上部分缺漏的品質評級，也重評了一些作答。部分評級沿用舊判定。2026-12-10 又重評了 SubQ Savant 1.4、SWE-2.1、SWE-2 Flash 的品質評級。Gemini 3.8 Flash 有 1 題的測試成績與品質評級來自不同次作答。"
+      "name": "Astra 6.3",
+      "display": "GPT-6.3 Astra",
+      "tier": "S",
+      "review": "想知道自己還漏了什麼，我會先看它改了哪裡。交件快、能修的範圍也廣，只是接手後得留時間檢查原本能用的地方。",
+      "example": "報表分好幾段送出時，就算中間一段失敗，後面幾段還是會繼續送完。這類中斷例外有修到，但交付前仍要重跑原本流程，確認舊功能沒壞。",
+      "compound": 4,
+      "time": "2h 44m",
+      "median": "18.3 分",
+      "price": "US$87.61",
+      "input": "145.09M",
+      "cached": "142.93M",
+      "output": "0.33M",
+      "rateSource": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "rateNote": "採標準短上下文價。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 27, 28, 29, 31, 32, 33, 34, 38, 39],
+          "regressions": 1,
+          "lines": 844,
+          "time": "20.3"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 2, 3, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19, 23, 24, 26],
+          "regressions": 1,
+          "lines": 532,
+          "time": "19.0"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          "regressions": 4,
+          "lines": 603,
+          "time": "13.7"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 1,
+          "lines": 503,
+          "time": "24.1"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 8, 10, 11, 12, 13],
+          "regressions": 0,
+          "lines": 988,
+          "time": "23.1"
+        },
+        {
+          "paper": "通知",
+          "hits": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16],
+          "regressions": 7,
+          "lines": 595,
+          "time": "14.0"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [1, 3, 4, 5, 6, 7, 11],
+          "regressions": 3,
+          "lines": 380,
+          "time": "15.0"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 4, 5, 6, 8, 11, 13, 14],
+          "regressions": 2,
+          "lines": 366,
+          "time": "18.3"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [4, 5, 7, 8, 10, 13, 14],
+          "regressions": 4,
+          "lines": 251,
+          "time": "17.0"
+        }
+      ]
     },
     {
-      "label": "題目",
-      "text": "自己做真實 PR 和由 Sol 拆工時共用同一組題目。這組題目與突變測試取自我工作過的私有專案。突變測試共 3 題，依序稱第 1、2、3 題。抓真 bug 的 6 份考卷取自我的個人與工作專案。這些專案題目不公開。"
+      "name": "Hydrogen",
+      "display": "Gemini 4 Hydrogen",
+      "tier": "A",
+      "review": "需要邊改邊看結果時，它很順手，介面和服務串接都幫得上忙。但碰上資料彙整，交得快反而容易讓人低估還有多少問題沒處理。",
+      "example": "兩條路同時回應時，舊路線晚到的成功回覆不會把新選擇改回去。前端畫面、裝置資料和請求分流都有修到，後端業務規則這卷沒那麼穩。",
+      "compound": 2,
+      "time": "2h 49m",
+      "median": "19.2 分",
+      "price": "US$42.56",
+      "input": "220.55M",
+      "cached": "211.52M",
+      "output": "1.75M",
+      "rateSource": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
+      "rateNote": "採標準價與隱式快取費率。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 19, 22, 27, 29, 31, 33, 34, 38],
+          "regressions": 1,
+          "lines": 449,
+          "time": "30.9"
+        },
+        {
+          "paper": "後端",
+          "hits": [11, 13, 26],
+          "regressions": 0,
+          "lines": 71,
+          "time": "19.2"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 12, 13, 14],
+          "regressions": 2,
+          "lines": 200,
+          "time": "20.1"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [5, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 1,
+          "lines": 257,
+          "time": "25.8"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 0,
+          "lines": 352,
+          "time": "19.7"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 113,
+          "time": "13.3"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 6, 9, 11, 12],
+          "regressions": 0,
+          "lines": 277,
+          "time": "9.6"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13],
+          "regressions": 0,
+          "lines": 112,
+          "time": "13.3"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 10, 13],
+          "regressions": 3,
+          "lines": 117,
+          "time": "17.4"
+        }
+      ]
     },
     {
-      "label": "分級",
-      "text": "前沿表三項的切分：品質評級 8 題中 4 題以上 A 是前段，其餘沒有 C 是中段，有 C 是後段；突變測試綜合第 1～3 名是前段、第 4～6 名是中段、第 7～9 名是後段；抓真 bug 6 份卷合計 50 分以上是前段、49 分以下是後段，只分兩段，因為各模型總分只考過 1 次，而 50 和 46 之間是唯一明顯的落差，其他相鄰分數只差 1 分。三項都前段是 S，沒有後段是 A，有任一項後段是 B。Carbon 只交 5 份抓真 bug，同 5 份與 Opus 同分，算前段；Argon 沒考抓真 bug，但突變已在後段，不影響分級。抓真 bug 的線如果改畫在 52 分，GPT-6.2 Sol、Neon、Terra 會掉出前段，GPT-6.2 Sol 會落到 A，所以 S、A 的分界不牢。非前沿表分 T1 到 T4，查證正確率另列供參考，分級未採計這欄。"
+      "name": "Opus 5.5",
+      "display": "Claude Opus 5.5",
+      "tier": "A",
+      "review": "維護老系統，最怕修完還得回頭救火。它改得少、交得快，舊功能很少受影響。想把問題找齊，就別只靠它。",
+      "example": "前八卷都沒測出回歸錯誤，連時區換算和通知重試都有修到。不過整體命中數不算高。",
+      "compound": 0,
+      "time": "1h 57m",
+      "median": "12.0 分",
+      "price": "US$65.23",
+      "input": "144.25M",
+      "cached": "141.23M",
+      "output": "0.64M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "含一小時快取寫入費用。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [5, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 25, 27, 29, 33, 34, 38],
+          "regressions": 0,
+          "lines": 135,
+          "time": "24.2"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 3, 6, 7, 8, 12, 13, 14, 17, 26],
+          "regressions": 0,
+          "lines": 104,
+          "time": "8.0"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
+          "regressions": 0,
+          "lines": 72,
+          "time": "8.4"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 8, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 0,
+          "lines": 51,
+          "time": "9.0"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 0,
+          "lines": 54,
+          "time": "9.8"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 59,
+          "time": "12.0"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 9],
+          "regressions": 0,
+          "lines": 157,
+          "time": "17.5"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 5, 8, 9, 11, 13, 14],
+          "regressions": 0,
+          "lines": 30,
+          "time": "12.8"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 10, 13],
+          "regressions": 1,
+          "lines": 71,
+          "time": "15.2"
+        }
+      ]
     },
     {
-      "label": "抓真 bug",
-      "text": "考卷使用專案歷史中曾修好的錯誤。只檢查程式內部狀態、沒驗出可見異常的結果，審核後不計分。6 份考卷合計滿分 58 分，每份採計 1 次作答，用來分前段、後段，計入分級。Claude Opus 5.5 可連官方服務，其他受測模型經本機轉送請求，各自只能連到自己的模型通道。"
+      "name": "DeepSeek 1214",
+      "display": "DeepSeek V4.1 Flash（1214）",
+      "tier": "A",
+      "review": "處理多人協作工具時，我願意讓它在背景多跑一輪。它確實挖得出容易漏掉的毛病，就是別坐在螢幕前乾等它交件。",
+      "example": "在協作工具裡載入舊對話時，原本正在看的訊息位置不會跟著跳掉。這類介面細節處理得不錯，可惜在商務規則那卷，命中題數剛好被回歸錯誤抵光。",
+      "compound": 4,
+      "time": "19h 33m",
+      "median": "103.1 分",
+      "price": "US$19.41",
+      "input": "812.83M",
+      "cached": "789.85M",
+      "output": "6.48M",
+      "rateSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "rateNote": "採尖峰價。1214 為重測批次；後端、IoT 與商務規則使用 max，其餘六卷使用 high。兩個管道是否指向同一版本，未逐次確認。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [3, 5, 8, 9, 11, 13, 14, 15, 17, 22, 24, 25, 27, 28, 29, 31, 33, 34, 38],
+          "regressions": 1,
+          "lines": 310,
+          "time": "143.3"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 3, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 26],
+          "regressions": 0,
+          "lines": 251,
+          "time": "75.9"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          "regressions": 2,
+          "lines": 580,
+          "time": "53.1"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 6, 7, 11, 12, 14, 15, 16, 17, 18, 19, 23, 24, 26, 27],
+          "regressions": 1,
+          "lines": 305,
+          "time": "78.9"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 5,
+          "lines": 558,
+          "time": "103.1"
+        },
+        {
+          "paper": "通知",
+          "hits": [1, 2, 5, 6, 9, 10, 16],
+          "regressions": 5,
+          "lines": 686,
+          "time": "216.4"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 9, 12],
+          "regressions": 1,
+          "lines": 320,
+          "time": "46.5"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 9, 13],
+          "regressions": 0,
+          "lines": 89,
+          "time": "183.9"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7],
+          "regressions": 0,
+          "lines": 22,
+          "time": "272.5"
+        }
+      ]
     },
     {
-      "label": "GPT-6.2 重測與作答時間",
-      "text": "2026-11-21 重測 GPT-6.2 Astra 和 Sol，取代 GPT-6 Astra 和 GPT-6.1 Sol。兩款都重做實作、突變測試和抓真 bug，也重新評了實作品質。新版由本機程式輪流使用多個帳號，舊版實作和突變測試用個人帳號直連。兩代的作答時間不能直接比較。各次實作的設備、連線、同時開考場數和服務等待也會影響耗時。"
+      "name": "Sol 6.2",
+      "display": "GPT-6.2 Sol",
+      "tier": "B",
+      "review": "動手快，也能挖出不容易察覺的問題。只是它一次改得太多，我會把它的答案當成一批候選修法，拆開看，挑能驗證的留下。",
+      "example": "在資源排隊這卷，它揪出了「工作還沒啟動，就被當成就緒」的問題。只是這一卷的回歸錯誤比命中還多，整份改動沒辦法直接拿來用。",
+      "compound": 18,
+      "time": "2h 20m",
+      "median": "13.5 分",
+      "price": "US$16.41",
+      "input": "94.45M",
+      "cached": "92.67M",
+      "output": "0.36M",
+      "rateSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "rateNote": "採標準短上下文價。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [3, 10, 14, 15, 17, 23, 29, 31, 34, 38, 39],
+          "regressions": 2,
+          "lines": 1434,
+          "time": "19.8"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 2, 3, 6, 7, 13, 16, 19, 26],
+          "regressions": 1,
+          "lines": 1164,
+          "time": "17.2"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 12, 13],
+          "regressions": 4,
+          "lines": 711,
+          "time": "16.4"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [5, 10, 12, 14, 15, 16, 17, 27],
+          "regressions": 1,
+          "lines": 377,
+          "time": "13.5"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 11, 12, 13],
+          "regressions": 0,
+          "lines": 1416,
+          "time": "25.5"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16],
+          "regressions": 1,
+          "lines": 632,
+          "time": "12.9"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 4, 5, 6, 11, 12],
+          "regressions": 0,
+          "lines": 779,
+          "time": "11.7"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 4, 5, 6, 8, 9, 11, 13],
+          "regressions": 2,
+          "lines": 373,
+          "time": "9.6"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 5, 7, 8, 9, 10, 11, 13, 14],
+          "regressions": 22,
+          "lines": 494,
+          "time": "13.5"
+        }
+      ]
     },
     {
-      "text": "改程式、寫測試與查證的成績，每款模型每題採計 1 次有效作答。同級的小差距可能隨重測改變。日常欄彙整多次作答，短任務耗時依格內測法。"
+      "name": "MiniMax M3.1",
+      "display": "MiniMax M3.1 Flash",
+      "tier": "C",
+      "review": "它在多人協作工具上交回的修改值得一讀。換成整理介面就得先把工作切小，免得等半天，只換來一大包沒修到重點的改動。",
+      "example": "協作工具裡會先等訊息讀回來再換畫面。但到了前端卷，增刪一千多行只命中兩題，還帶出兩項回歸錯誤。這份改動太大，得拆小再交。",
+      "compound": 5,
+      "time": "6h 09m",
+      "median": "22.1 分",
+      "price": "US$6.32",
+      "input": "273.83M",
+      "cached": "265.38M",
+      "output": "1.79M",
+      "rateSource": "https://platform.minimax.io/docs/pricing/overview",
+      "rateNote": "按 M3.1 Flash 換算。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [34, 38],
+          "regressions": 2,
+          "lines": 1658,
+          "time": "45.0"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 3, 6, 8, 13, 14, 17, 26],
+          "regressions": 1,
+          "lines": 119,
+          "time": "86.9"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 6, 9, 12],
+          "regressions": 0,
+          "lines": 78,
+          "time": "72.3"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 7, 8, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 1,
+          "lines": 99,
+          "time": "64.3"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10],
+          "regressions": 0,
+          "lines": 36,
+          "time": "21.9"
+        },
+        {
+          "paper": "通知",
+          "hits": [5, 10],
+          "regressions": 0,
+          "lines": 25,
+          "time": "15.4"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 9],
+          "regressions": 0,
+          "lines": 58,
+          "time": "20.9"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 5, 8, 11, 13],
+          "regressions": 0,
+          "lines": 23,
+          "time": "19.7"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 7, 10],
+          "regressions": 5,
+          "lines": 19,
+          "time": "22.1"
+        }
+      ]
     },
     {
-      "label": "Carbon 的同卷比較",
-      "text": "Carbon 在抓真 bug 的 6 份考卷中交了 5 份，得 44/48 分。只比較這 5 份，Claude Opus 5.5 得 44/48 分，舊版 GPT-6 Astra 得 45/48 分，本表的 GPT-6.2 Astra 得 43/48 分。"
+      "name": "SWE-2.1",
+      "display": "SWE-2.1",
+      "tier": "C",
+      "review": "只看交回來的改動，很難想像它跑了這麼久。下手輕、很少波及舊功能，可惜前後端還有太多問題得自己接著查。",
+      "example": "讀不到資料該隔多久重試、連線狀態該顯示誰的時間，這些都有修到。改動集中在小地方，適合修局部問題，要巡完整個前後端成果就不多。",
+      "compound": 3,
+      "time": "14h 26m",
+      "median": "87.1 分",
+      "price": "US$66.20",
+      "input": "156.47M",
+      "cached": "144.05M",
+      "output": "1.25M",
+      "rateSource": "https://docs.devin.ai/desktop/models",
+      "rateNote": "採公告原價，不含限時優惠。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [8],
+          "regressions": 0,
+          "lines": 4,
+          "time": "127.7"
+        },
+        {
+          "paper": "後端",
+          "hits": [14],
+          "regressions": 0,
+          "lines": 53,
+          "time": "100.3"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 5, 6, 8, 9, 12],
+          "regressions": 1,
+          "lines": 85,
+          "time": "71.8"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 11, 12, 14, 15, 16, 17, 18],
+          "regressions": 0,
+          "lines": 37,
+          "time": "87.1"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 12],
+          "regressions": 3,
+          "lines": 58,
+          "time": "82.4"
+        },
+        {
+          "paper": "通知",
+          "hits": [5, 9, 10],
+          "regressions": 0,
+          "lines": 18,
+          "time": "59.1"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 9],
+          "regressions": 0,
+          "lines": 62,
+          "time": "76.2"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 5, 8, 9, 13],
+          "regressions": 0,
+          "lines": 51,
+          "time": "109.4"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7],
+          "regressions": 0,
+          "lines": 47,
+          "time": "152.0"
+        }
+      ]
     },
     {
-      "label": "前沿表的實作補充",
-      "text": "GPT-6.2 Sol 和 Claude Opus 5.5 各有 5 題品質 A，為前沿表最多。重算後，Sol 有 1 題仍差 6 項測試，Opus 未通過的 4 題各差 1 項，GPT-6.2 Astra 未通過的 3 題分別差 1、2、6 項。Neon 有 1 題原始未過 8 項測試，重算後仍差 2 項。Carbon 有 1 題超過單次 32,768 token 的輸出上限，未交程式，該題計 0 分。其餘 7 題的測試平均為 98.8%，品質皆為 B。"
+      "name": "Terra 6.1",
+      "display": "GPT-6.1 Terra",
+      "tier": "C",
+      "review": "還沒切到下一件事，就能拿到一份修改來試。這是我最喜歡它的地方。不過就算改得不多，我也不會省掉檢查舊功能這一步。",
+      "example": "雲端工作送出後如果回覆在半路斷掉，不會把同一份工作再跑一次。拿來快速巡一輪偶爾有收穫，但牽涉多人排隊時，原本的行為還得逐項複核。",
+      "compound": 15,
+      "time": "37m",
+      "median": "3.3 分",
+      "price": "US$2.23",
+      "input": "20.98M",
+      "cached": "20.18M",
+      "output": "0.08M",
+      "rateSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "rateNote": "採標準短上下文價。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [10, 14, 27, 33, 34, 38],
+          "regressions": 1,
+          "lines": 123,
+          "time": "5.4"
+        },
+        {
+          "paper": "後端",
+          "hits": [13],
+          "regressions": 2,
+          "lines": 42,
+          "time": "3.3"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
+          "regressions": 2,
+          "lines": 182,
+          "time": "5.2"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 10, 12, 14, 15, 16, 17, 23, 27],
+          "regressions": 1,
+          "lines": 116,
+          "time": "5.1"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 12],
+          "regressions": 0,
+          "lines": 218,
+          "time": "6.9"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 5, 6, 10, 14],
+          "regressions": 0,
+          "lines": 49,
+          "time": "2.4"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 5, 6, 7],
+          "regressions": 0,
+          "lines": 163,
+          "time": "2.9"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 5, 6, 8, 9, 11, 13],
+          "regressions": 1,
+          "lines": 108,
+          "time": "2.8"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 13],
+          "regressions": 16,
+          "lines": 61,
+          "time": "2.6"
+        }
+      ]
     },
     {
-      "label": "非前沿表的實作計分例外",
-      "text": "Maritaca 有 1 題因文字量超過上限而中斷，程式無法編譯，其餘 7 題測試平均 92.1%。SWE-2 Flash 有 1 題編譯失敗，其餘 7 題平均 93.8%。Muse Spark 1.3 有 1 題未交程式，測試計 0 分，品質只評了 7 題。Nemotron 有 1 題用完免費額度後作廢，計分與品質評級各涵蓋 7 題。SWE-2.1 有 3 題的評審工具無法重現作答過程，品質只評了 5 題。"
-    },
-    {
-      "label": "Sol 拆工的計分例外",
-      "text": "Gemini 3.8 Flash 有 1 題、MiniMax M3.1 Flash 有 2 題因 Sol 直接說明改法而未計分。Grok 有 1 題編譯失敗，該題計 0 分。SWE-2 Max 在這組分工測試曾做超出任務範圍的操作，審查後保留成績並註記。SWE-2.1 和 Meta Muse Ember 1.1 這兩組由 GPT-6.2 Sol 拆工，其餘模型由 GPT-6.1 Sol 拆工。SWE-2.1 有 1 題因工人讀取 Sol 的作答紀錄而未計分，8 題全算時測試平均是 95.1%。SubQ Savant 1.4 有 1 題、WorkBuddy Hy4 Flash Free 有 3 題、Meta Muse Ember 1.1 有 3 題因 Sol 說明了題目沒寫的成因而未計分；8 題全算時，測試平均分別是 93.4%、91.0% 和 95.5%。未計的題目都沒有通過測試，所以通過題數不受影響。2026-12-10 用同一套標準重判了這幾個模型的違規，SWE-2.1 原本未計的 3 題中有 2 題改為計分。"
-    },
-    {
-      "label": "短任務耗時怎麼量",
-      "text": "未另註的寫作耗時沿用 2026-09-27 的測量，各模型用當時的預設推理設定。MiniMax 和 Nemotron 量的是日常題每次作答的中位耗時，請各按自己的測法讀。token 是模型計量文字的單位，和字數不同。Qwen4-Max 在較高輸出上限下 3 次都寫完。WorkBuddy 的輸出上限設為 4,000 token 時，3 次有 2 次未寫完。給 64,000 token 時，3 次都寫完。兩組均取中位數。"
-    },
-    {
-      "label": "本次測試的文字量與用量限制",
-      "text": "Maritaca 的單次請求限制是已提交的歷史訊息加上預留輸出合計 256,000 token，每分鐘輸入另有 256,000 token 限制。SWE-2 Flash 的實測文字量上限約為 26.2 萬 token，測試時與 SWE-2 共用免費額度。WorkBuddy Hy4 Flash Free 實測可讀入約 95 萬 token，該批測試未扣付費點數。"
+      "name": "Grok 4.7",
+      "display": "Grok 4.7",
+      "tier": "C",
+      "review": "裝置串接和多人協作還有些修法值得看。但花時間看完一大堆改動，回頭還得收拾新冒出的問題，實在很難放心交給它。",
+      "example": "載入舊訊息時不會把閱讀位置拉回去，這點有修對。但通知那卷雖然修了重試和時區，重複推送的測試卻沒過，這份改動不能直接用。",
+      "compound": 3,
+      "time": "3h 57m",
+      "median": "24.5 分",
+      "price": "US$56.24",
+      "input": "89.30M",
+      "cached": "85.11M",
+      "output": "0.89M",
+      "rateSource": "https://docs.grok.com/developers/pricing",
+      "rateNote": "採標準短上下文價。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [5],
+          "regressions": 1,
+          "lines": 585,
+          "time": "18.5"
+        },
+        {
+          "paper": "後端",
+          "hits": [8, 13, 14],
+          "regressions": 1,
+          "lines": 180,
+          "time": "18.8"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 9, 12],
+          "regressions": 1,
+          "lines": 278,
+          "time": "15.6"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [5, 10, 12, 14, 15, 16, 17, 18, 27],
+          "regressions": 1,
+          "lines": 199,
+          "time": "28.4"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 11, 12],
+          "regressions": 0,
+          "lines": 168,
+          "time": "21.8"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 5, 9, 10, 13, 14, 16],
+          "regressions": 11,
+          "lines": 266,
+          "time": "24.5"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3],
+          "regressions": 1,
+          "lines": 352,
+          "time": "36.9"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 5, 8, 11, 13],
+          "regressions": 0,
+          "lines": 189,
+          "time": "33.3"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [1, 2, 4, 7, 13],
+          "regressions": 3,
+          "lines": 318,
+          "time": "39.1"
+        }
+      ]
     }
   ]
 }

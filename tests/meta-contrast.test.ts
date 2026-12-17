@@ -20,16 +20,16 @@ const files = [
     selector: /\.card-meta\s*\{([^}]+)\}/,
   },
   {
-    name: "src/pages/tier.astro",
-    selector: /\.tone-na \.cell-val\s*\{([^}]+)\}/,
+    name: "src/styles/tier.css",
+    selector: /\.cell-note \.cell-val\s*\{([^}]+)\}/,
   },
   {
-    name: "src/pages/tier.astro",
+    name: "src/styles/tier.css",
     selector: /\.note-footnote\s*\{([^}]+)\}/,
   },
   {
-    name: "src/pages/tier.astro",
-    selector: /\.cell-metric::before,\s*\.cell-note::before\s*\{([^}]+)\}/,
+    name: "src/styles/tier.css",
+    selector: /\.tier-wide \.mobile-term\s*\{([^}]+)\}/,
   },
 ] as const;
 

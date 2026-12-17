@@ -1,74 +1,87 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const raw = readFileSync(new URL("../src/data/tier-table.json", import.meta.url), "utf8");
-const data = JSON.parse(raw);
+import { buildScoreboard } from "../src/data/tier-compare.ts";
+import data from "../src/data/tier-table.json" with { type: "json" };
+import insights from "../src/data/tier-insights.json" with { type: "json" };
 
-// 頁面照欄位 key 取格子，key 打錯或漏一欄時畫面只會默默空一格
-test("every tier row has exactly one cell per column key", () => {
-  for (const table of data.tables) {
-    const keys = table.columns.map((column: { key: string }) => column.key).sort();
-    for (const group of table.groups) {
-      for (const row of group.rows) {
-        assert.deepEqual(Object.keys(row.cells).sort(), keys, `${table.id} / ${row.model.name}`);
-      }
-    }
+const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
+const styles = () => readFileSync(new URL("../src/styles/tier.css", import.meta.url), "utf8");
+
+test("all models take the same nine papers; net scores retain negative runs and approved tiers", () => {
+  const { ranking, topics, total } = buildScoreboard(data);
+  assert.equal(total, 177);
+  assert.equal(new Set(topics.map((p) => p.name)).size, 9);
+  assert.equal(new Set(ranking.map((m) => m.name)).size, 12);
+  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 75, 74, 72, 45, 31, 29, 26, 23]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABCCCC");
+  for (const m of ranking) {
+    assert.deepEqual(m.runs.map((r) => r.paper), topics.map((p) => p.name));
+    assert.ok(m.review && m.example && m.review !== m.example);
+    assert.equal(new URL(m.rateSource).protocol, "https:");
+    assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
+    assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
+  }
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 909);
+  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 156);
+  assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 13);
+  assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 37);
+});
+
+test("each cross-model story has its own anchor and accompanying evidence", () => {
+  assert.equal(insights.length, 11);
+  assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
+  for (const s of insights) {
+    assert.ok(s.title && s.paragraphs.length && s.caption);
+    assert.ok(s.paragraphs.every((p) => p.split("**").length % 2 === 1));
+    assert.ok(s.rows.length ? s.headers.length > 0 : s.entries.length > 0);
+    for (const row of s.rows) assert.equal(row.length, s.headers.length, s.id);
   }
 });
 
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字
 test("tier data stays free of private project identifiers", () => {
+  const raw = JSON.stringify([data, insights]).replace("https://docs.devin.ai/desktop/models", "");
   for (const word of ["Calyx", "watchdogs", "hv-clone", "akocommerce", "網友", "Devin", "M4"]) {
-    assert.equal(raw.includes(word), false, word);
+    assert.equal(raw.toLowerCase().includes(word.toLowerCase()), false, word);
   }
-  assert.doesNotMatch(raw, /#\d{3,}/);
+  assert.doesNotMatch(raw, /#\d{3,}|bh\d{2}-|\/Users\/|\/private\//i);
 });
 
-test("tier page guards narrow laptop scroll thresholds, mobile orphan cell, and print rules", () => {
-  const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
-  assert.match(page, /@media \(max-width: 1320px\) and \(min-width: 769px\)/);
-  assert.match(page, /@media \(max-width: 1340px\) and \(min-width: 769px\)/);
-  assert.match(page, /\.roster--non-frontier\s*\{[^}]*min-width:\s*1266px;/);
-  assert.match(page, /\.roster--frontier\s*\{[^}]*min-width:\s*1274px;/);
-  assert.match(page, /\.cols--non-frontier \.col-analysis\s*\{[^}]*grid-column:\s*1 \/ -1;/);
-  assert.match(page, /@media print\s*\{[\s\S]*break-inside:\s*avoid;/);
+test("narrow laptop reviews wrap under scores, mobile reviews span the full card", () => {
+  const css = styles();
+  assert.match(css, /@media \(min-width: 769px\) and \(max-width: 1179px\)[\s\S]*\.cols-total \.cell-note\s*\{[^}]*grid-column:\s*2 \/ -1;/);
+  assert.match(css, /@media \(max-width: 768px\)[\s\S]*\.cell-note\s*\{[^}]*grid-column:\s*1 \/ -1;/);
+  assert.match(css, /@media print\s*\{[\s\S]*break-inside:\s*avoid;/);
 });
 
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
-  const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
-  assert.match(page, /class=\{`rh-cols cols--\$\{table\.id\}`\}\s+role="none"/);
+  assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
   assert.match(page, /class="sr-tier-cell"\s+role="cell"/);
   assert.match(page, /class="cell-model"\s+role="rowheader"/);
-  assert.doesNotMatch(page, /class=\{`model-row[^`]*`\}\s+role="row"\s+tabindex="0"/);
+  assert.doesNotMatch(page, /<div[^>]*role="row"[^>]*tabindex="0"/);
   assert.match(page, /<time datetime=\{data\.updated\}>\{data\.updated\}<\/time>/);
 });
 
-test("tier page offers collapsible quick reading guide and bidirectional Argon bridge anchors", () => {
-  const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
-  assert.match(page, /<details class="reading-guide">/);
-  assert.match(page, /href="#argon-non-frontier"/);
-  assert.match(page, /href="#argon-frontier"/);
-  assert.match(page, /\.model-row:target/);
+test("tier page connects the guide, syllabus, stories and team picker to the ranking", () => {
+  assert.match(page, /<details class="reading-guide" id="guide">/);
+  for (const id of ["rank", "papers", "report", "teams"]) {
+    assert.ok(page.includes(`href="#${id}"`), id);
+  }
+  assert.match(page, /<label for="locked">一定要用的主力<\/label>/);
+  assert.match(page, /<header class="page-head">[\s\S]*<ThemeSwitcher \/>[\s\S]*<\/header>/);
 });
 
-test("tier page related methodology links resolve to existing published blog articles", () => {
-  const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
-  const slugs = Array.from(
-    page.matchAll(/\{\s*slug:\s*"([a-z0-9-]+)"/g),
-    (match) => match[1],
-  );
-  assert.ok(slugs.length >= 4, "expected at least 4 related methodology articles");
-  for (const slug of slugs) {
-    const fileUrl = new URL(`../src/content/blog/${slug}.md`, import.meta.url);
-    assert.equal(existsSync(fileUrl), true, `missing related blog article: ${slug}`);
-  }
+test("tier page keeps the cross-model analysis without the related blog section", () => {
+  assert.match(page, /<TierInsights \/>/);
+  assert.doesNotMatch(page, /related-reading|這張表背後的方法論與實戰文章/);
 });
 
 test("tier page enforces drawer CSS token scope, accessible accent ink, and ThemeSwitcher print hiding", () => {
-  const page = readFileSync(new URL("../src/pages/tier.astro", import.meta.url), "utf8");
-  assert.match(page, /\.tier-wide,\s*\.compare-drawer\s*\{[\s\S]*--accent-ink:/);
-  assert.match(page, /:global\(\.compare-table th\),\s*:global\(\.compare-table td\)\s*\{[\s\S]*text-transform:\s*none;/);
-  assert.match(page, /@media print\s*\{[\s\S]*:global\(\.ts-trigger\),\s*:global\(\.ts-panel\)/);
+  const css = styles();
+  assert.match(css, /\.tier-wide,\s*\.compare-drawer\s*\{[^}]*--accent-ink:/);
+  assert.match(css, /\.compare-table th,\s*\.compare-table td\s*\{[^}]*text-transform:\s*none;/);
+  assert.match(css, /@media print\s*\{[\s\S]*\.ts-trigger,\s*\.ts-panel\s*\{[^}]*display:\s*none/);
 });

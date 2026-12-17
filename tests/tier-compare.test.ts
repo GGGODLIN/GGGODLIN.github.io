@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import data from "../src/data/tier-table.json" with { type: "json" };
 import {
   MAX_PINNED_MODELS,
-  buildComparisonRows,
+  buildScoreboard,
+  createTeams,
   togglePinnedModel,
-  type CompareModelRecord,
 } from "../src/data/tier-compare.ts";
 
 test("togglePinnedModel enforces max 3 selection cap and removes on second click", () => {
@@ -23,40 +24,31 @@ test("togglePinnedModel enforces max 3 selection cap and removes on second click
   assert.deepEqual(pinned, ["m1", "m3"]);
 });
 
-test("buildComparisonRows places shared realPr and summary first when comparing across tables", () => {
-  const frontierModel: CompareModelRecord = {
-    id: "frontier:opus",
-    tableId: "frontier",
-    tableHeading: "前沿模型",
-    tierLabel: "S",
-    name: "Claude Opus 5.5",
-    metrics: [
-      { key: "realPr", label: "自己做真實 PR", value: "3（4） 題" },
-      { key: "mutation", label: "突變測試分數", value: "第一" },
-      { key: "summary", label: "一句話", value: "品質最好" },
-    ],
-  };
-  const nonFrontierModel: CompareModelRecord = {
-    id: "non-frontier:mimo",
-    tableId: "non-frontier",
-    tableHeading: "非前沿模型",
-    tierLabel: "T1",
-    name: "MiMo V2.6 Flash",
-    metrics: [
-      { key: "daily", label: "日常任務", value: "43–50" },
-      { key: "realPr", label: "自己做真實 PR", value: "5 題" },
-      { key: "summary", label: "一句話", value: "免費裡通過數最多" },
-    ],
-  };
-
-  const rows = buildComparisonRows([frontierModel, nonFrontierModel]);
-  assert.equal(rows[0].key, "realPr");
-  assert.equal(rows[0].shared, true);
-  assert.equal(rows[1].key, "summary");
-  assert.equal(rows[1].shared, true);
-
-  const mutationRow = rows.find((row) => row.key === "mutation");
-  assert.ok(mutationRow);
-  assert.equal(mutationRow.shared, false);
-  assert.equal(mutationRow.values[1].value, "—（不同考卷）");
+test("different papers never share question ids; team coverage ignores regressions", () => {
+  const { patterns } = buildScoreboard(data);
+  const { coverage, commonTo, additionsFor, bestFor } = createTeams(patterns, data.models.length);
+  const questions = data.models.map(({ runs }) =>
+    runs.flatMap(({ paper, hits }) => hits.map((id) => `${paper}:${id}`)),
+  );
+  for (let team = 1; team < coverage.length; team++) {
+    const picked = questions.filter((_, i) => team & (1 << i));
+    const counts = new Map<string, number>();
+    for (const key of picked.flat()) counts.set(key, (counts.get(key) ?? 0) + 1);
+    assert.equal(coverage[team], counts.size);
+    assert.equal(commonTo(team), [...counts.values()].filter((n) => n === picked.length).length);
+    for (const { bit, extra } of additionsFor(team)) {
+      assert.equal(team & bit, 0);
+      assert.equal(extra, questions[Math.log2(bit)].filter((id) => !counts.has(id)).length);
+    }
+  }
+  assert.equal(coverage[0], 0);
+  assert.equal(commonTo(0), 0);
+  assert.equal(coverage[7], 124);
+  assert.equal(coverage[9], 125);
+  const full = coverage.length - 1;
+  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, 140, 140, 140, 140, 140]);
+  assert.equal(bestFor(full, 0)[3].ties, 2);
+  assert.equal(bestFor(full, 2)[0].total, 101);
+  assert.ok(bestFor(full, 2).every(({ mask }) => mask & 2));
+  assert.deepEqual(bestFor(0, 0), []);
 });

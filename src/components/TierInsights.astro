@@ -1,0 +1,49 @@
+---
+import stories from "../data/tier-insights.json";
+---
+
+<section class="tier-section" id="report" aria-labelledby="review-heading">
+  <div class="section-head">
+    <h3 id="review-heading">跨模型解讀</h3>
+    <p class="lead">只選一款時，我會看扣掉回歸錯誤後還剩幾題；能多找一款幫忙，重點就變成第一款漏掉的題目，第二款補不補得起來。</p>
+  </div>
+  <details class="reading-guide story-menu">
+    <summary><span>挑一篇看（{stories.length} 篇）</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+    <nav aria-label="跨模型解讀目錄">
+      {stories.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+    </nav>
+  </details>
+  <div class="essay">
+    {stories.map((story) => (
+      <div class="story" id={story.id}>
+        <div class="reading-copy">
+          <h4>{story.title}</h4>
+          {story.paragraphs.map((paragraph) => (
+            <p>{paragraph.split("**").map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
+          ))}
+        </div>
+        <div class="evidence">
+          {story.rows.length ? (
+            <table class="compare-table">
+              <caption>{story.caption}</caption>
+              <thead><tr>{story.headers.map((label) => <th scope="col">{label}</th>)}</tr></thead>
+              <tbody>
+                {story.rows.map(([name, ...values]) => (
+                  <tr><th scope="row">{name}</th>{values.map((value) => <td>{value}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <>
+              <h5>{story.caption}</h5>
+              <dl class="missing">
+                {story.entries.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+              </dl>
+            </>
+          )}
+          {story.note && <p>{story.note}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
