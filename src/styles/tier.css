@@ -1546,6 +1546,11 @@ body:has(.compare-drawer:not([hidden])) main {
 :is(.tier-wide, .compare-drawer) .term-info:active {
   transform: none;
 }
+/* 句中的圖示貼緊前一個詞，後面的冒號和句號才不會被 24px 點擊範圍推開。 */
+.tier-wide :is([data-term], #team-summary) .term-info,
+.compare-drawer .compare-hint .term-info {
+  margin-inline: -2px -4px;
+}
 .tier-wide .profile .paper-table thead th {
   padding-inline: 3px;
 }

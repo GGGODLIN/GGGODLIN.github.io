@@ -70,6 +70,13 @@ test("model names and their bracketed notes stay together when narrow columns wr
   assert.match(styles(), /\.tier-wide \.name-keep\s*\{[^}]*white-space:\s*nowrap;/);
 });
 
+test("info icons inside sentences hug their term so following punctuation is not pushed away", () => {
+  assert.match(
+    styles(),
+    /\.tier-wide :is\(\[data-term\], #team-summary\) \.term-info,\s*\.compare-drawer \.compare-hint \.term-info\s*\{[^}]*margin-inline:\s*-2px -4px;/,
+  );
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
