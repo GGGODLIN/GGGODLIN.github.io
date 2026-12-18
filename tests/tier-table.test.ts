@@ -135,6 +135,12 @@ test("a profile table too wide for its frame scrolls on its own instead of the w
   assert.match(script, /headSize\.observe\(profile\.querySelector\("\.paper-table"\)\);/);
 });
 
+test("links that already draw a text underline drop the site-wide hover border so only one line shows", () => {
+  const css = styles();
+  assert.match(css, /\.story-menu nav a\s*\{[^}]*border-bottom:\s*0;/);
+  assert.match(css, /\.tier-wide \.profile \.explain a\s*\{[^}]*border-bottom:\s*0;/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
