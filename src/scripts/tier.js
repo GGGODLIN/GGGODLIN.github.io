@@ -146,8 +146,15 @@ function select(id) {
   redraw();
 }
 
+// 逐卷表頭黏在標題列下方；名稱較長時標題列會換行變高，所以跟著實際高度走。
+const headSize = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    target.parentElement.style.setProperty("--profile-head", `${target.offsetHeight}px`);
+  }
+});
 for (const button of document.querySelectorAll("[data-open]")) {
   const profile = get(button.dataset.open);
+  headSize.observe(profile.querySelector(".compare-head"));
   button.addEventListener("click", () => {
     profile.showModal();
     profile.scrollTop = 0;

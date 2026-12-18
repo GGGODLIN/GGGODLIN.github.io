@@ -97,6 +97,15 @@ test("the best-lineup disclosure uses the same bordered toggle as the other two"
   assert.doesNotMatch(styles(), /#best summary\s*\{/);
 });
 
+test("model profile keeps the paper table header pinned under the title bar while scrolling", () => {
+  const css = styles();
+  const script = readFileSync(new URL("../src/scripts/tier.js", import.meta.url), "utf8");
+  assert.match(css, /\.tier-wide \.profile \.paper-table thead th\s*\{[^}]*position:\s*sticky;[^}]*top:\s*var\(--profile-head, 0px\);/);
+  // 外框一旦自己橫向捲動，表頭只會黏在外框裡。
+  assert.doesNotMatch(css, /\.paper-scroll\s*\{[^}]*overflow/);
+  assert.match(script, /new ResizeObserver[\s\S]*--profile-head[\s\S]*headSize\.observe\(profile\.querySelector\("\.compare-head"\)\)/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
