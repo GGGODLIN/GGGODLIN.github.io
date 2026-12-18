@@ -1311,10 +1311,6 @@ body:has(.compare-drawer:not([hidden])) main {
 #team-summary strong {
   font-size: 16px;
 }
-#best summary {
-  cursor: pointer;
-  font-weight: 600;
-}
 #best label {
   margin: 12px 8px 0 0;
   display: inline-block;

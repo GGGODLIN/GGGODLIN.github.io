@@ -198,8 +198,8 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                 <button type="button" class="compare-chip" data-team="0">清空</button>
               </div>
               <div id="team-summary" role="status"></div>
-              <details id="best">
-                <summary>手上只挑幾款時，怎麼搭最好？</summary>
+              <details class="reading-guide" id="best">
+                <summary><span>手上只挑幾款時，怎麼搭最好？</span><span class="guide-toggle" aria-hidden="true"></span></summary>
                 <label for="locked">一定要用的主力</label>
                 <select id="locked"></select>
                 <div id="lineups"></div>

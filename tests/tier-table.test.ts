@@ -89,6 +89,14 @@ test("dark mode renders native checkboxes, selects and scrollbars dark inside th
   assert.match(styles(), /\[data-mode="dark"\] \.tier-wide,\s*\[data-mode="dark"\] \.compare-drawer\s*\{[^}]*color-scheme:\s*dark;/);
 });
 
+test("the best-lineup disclosure uses the same bordered toggle as the other two", () => {
+  assert.match(
+    page,
+    /<details class="reading-guide" id="best">\s*<summary><span>[^<]+<\/span><span class="guide-toggle" aria-hidden="true"><\/span><\/summary>/,
+  );
+  assert.doesNotMatch(styles(), /#best summary\s*\{/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
