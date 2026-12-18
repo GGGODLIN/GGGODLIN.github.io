@@ -13,9 +13,13 @@ test("all models take the same nine papers; net scores retain negative runs and 
   const { ranking, topics, total } = buildScoreboard(data);
   assert.equal(total, 177);
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
-  assert.equal(new Set(ranking.map((m) => m.name)).size, 12);
-  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 75, 74, 72, 45, 31, 29, 26, 23]);
-  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABCCCC");
+  assert.equal(new Set(ranking.map((m) => m.name)).size, 13);
+  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 75, 74, 72, 49, 45, 31, 29, 26, 23]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABBCCCC");
+  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Sonnet 5.5", "Sol 6.2"]);
+  const sonnet = ranking[7];
+  assert.deepEqual(sonnet.runs.map((r) => r.hits.length), [4, 4, 7, 10, 3, 7, 4, 7, 3]);
+  assert.deepEqual([sonnet.regressions, sonnet.lines, sonnet.unique], [0, 557, 0]);
   for (const m of ranking) {
     assert.deepEqual(m.runs.map((r) => r.paper), topics.map((p) => p.name));
     assert.ok(m.review && m.example && m.review !== m.example);
@@ -23,14 +27,14 @@ test("all models take the same nine papers; net scores retain negative runs and 
     assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
     assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
   }
-  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 909);
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 958);
   assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 156);
   assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 13);
   assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 37);
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 11);
+  assert.equal(insights.length, 12);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);

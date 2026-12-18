@@ -58,7 +58,11 @@ const resources = [
       </tfoot>
     </table>
   </div>
-  <p class="explain">九卷共增刪 {model.lines.toLocaleString("en-US")} 行。{model.regressions} 項回歸錯誤中，{model.compound} 項來自跨步驟測試。{model.compound > 0 && "若卡在同一個步驟，多項回歸錯誤可能源自同一個問題。"}</p>
+  <p class="explain">
+    九卷共增刪 {model.lines.toLocaleString("en-US")} 行。{model.regressions === 0
+      ? "這次沒有測出回歸錯誤。"
+      : `${model.regressions} 項回歸錯誤中，${model.compound} 項來自跨步驟測試。`}{model.compound > 0 && "若卡在同一個步驟，多項回歸錯誤可能源自同一個問題。"}
+  </p>
   <h4>九卷用量</h4>
   <dl class="costs">
     {resources.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}

@@ -99,8 +99,8 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
               <div><dt>一題值幾分？</dt><dd>每題等值。九卷命中總數減去回歸錯誤，就是淨題數，單卷扣完可能是負數。總分＝淨題 ÷ 177 × 100，滿分代表 177 題全中且零回歸錯誤。</dd></div>
               <div><dt>四條測試失敗，扣幾題？</dt><dd>看影響到幾種功能。例如同日、同月、跨月和跨年都顯示錯日期，這四條測試檢查的是同一個日期區間格式，這一卷就只扣一次；不同卷則分開計算。</dd></div>
               <div><dt>回歸錯誤是怎麼認定的？</dt><dd>原本正常的功能，修改後沒通過檢查，就按功能計一次。這批 156 項回歸錯誤裡有 61 項來自跨步驟測試；同一個問題可能連累好幾項功能，所以項數不等於獨立 bug 數。另有 7 項無法定位，沒有扣分。</dd></div>
-              <div><dt>獨家命中有加分嗎？</dt><dd>沒有。獨家指的是其他 11 款都沒命中的題目，已經算在命中數裡，不會多給分。短評、改動行數和使用量也不計分。</dd></div>
-              <div><dt>怎麼看分級和補考？</dt><dd>按淨題由多到少排列，在超過平均差距的位置取最大的三處切分等級。因中斷或限時補考時，採計正常交卷的那份作答，不挑高分。DeepSeek 採 1214 這批；Fable 的請求分流卷另跑過一次，仍採計原卷。</dd></div>
+              <div><dt>獨家命中有加分嗎？</dt><dd>沒有。獨家指的是只有一款模型命中的題目，已經算在命中數裡，不會多給分。短評、改動行數和使用量也不計分。</dd></div>
+              <div><dt>怎麼看分級和補考？</dt><dd>按淨題由多到少排列，在超過平均差距的位置取最大的三處切分等級。因中斷或限時補考時，採計正常交卷的那份作答，不挑高分。DeepSeek 採 1214 這批；Fable 的請求分流卷另跑過一次，仍採計原卷。Sonnet 九卷都採 xhigh，通知卷的 max 試考不計分。雲端執行卷收件時遺失了比對用的原始檔，我按同一次作答的寫檔紀錄重建改動再判分。</dd></div>
             </dl>
           </details>
           <div class="roster-intro">
@@ -154,7 +154,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
         <section class="tier-section" id="papers" aria-labelledby="papers-title">
           <div class="section-head">
             <h3 id="papers-title">九卷考什麼？</h3>
-            <p class="lead">一個專案就是一卷。這裡列出每卷的實際工作情境、淨題最高的模型，以及 12 款都沒命中的題數。</p>
+            <p class="lead">一個專案就是一卷。這裡列出每卷的實際工作情境、淨題最高的模型，以及 {ranking.length} 款都沒命中的題數。</p>
           </div>
           <table class="compare-table syllabus">
             <thead><tr>
@@ -213,7 +213,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
           <a class="bridge-link back" href="#rank">回總榜</a>
         </section>
         <footer class="tier-notes">
-          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷。Fable 已扣掉約 7 小時 21 分的額度等待，其餘採用原始時間；各款使用的工具與推理設定不盡相同。</p>
+          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷或卷間等待。Fable 已扣掉約 7 小時 21 分的額度等待，Sonnet 的後端卷有一段按作答紀錄估算。各款使用的工具與推理設定不盡相同。</p>
           <p class="note-entry"><strong>用量與牌價</strong>可在模型明細與對照表中查看。1M 代表 100 萬 token，總輸入包含快取讀取。金額按 2026 年 12 月 17 日公開牌價換算，不代表實際帳單。</p>
           <p class="note-entry note-footnote"><strong>改動範圍</strong>依判分器採計的程式碼新增與刪除行數加總。改動少不代表改得好，分數接近也不保證重測時名次不會變動。</p>
         </footer>

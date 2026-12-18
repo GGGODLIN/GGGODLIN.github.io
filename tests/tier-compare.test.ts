@@ -46,7 +46,13 @@ test("different papers never share question ids; team coverage ignores regressio
   assert.equal(coverage[7], 124);
   assert.equal(coverage[9], 125);
   const full = coverage.length - 1;
-  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, 140, 140, 140, 140, 140]);
+  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, 140, 140, 140, 140, 140, 140]);
+  const bit = (name: string) => 1 << data.models.findIndex((m) => m.name === name);
+  const sonnet = bit("Sonnet 5.5");
+  assert.equal(commonTo(full), 17);
+  assert.equal(coverage[sonnet | bit("Opus 5.5")], 78);
+  assert.equal(coverage[sonnet | bit("Fable 5.2")], 103);
+  assert.equal(coverage[sonnet | bit("Sol 6.2")], 90);
   assert.equal(bestFor(full, 0)[3].ties, 2);
   assert.equal(bestFor(full, 2)[0].total, 101);
   assert.ok(bestFor(full, 2).every(({ mask }) => mask & 2));
