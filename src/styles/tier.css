@@ -840,13 +840,16 @@ body:has(dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* 外框不能自己橫向捲動，否則表頭只會黏在外框裡，捲彈窗時照樣捲走；320px 實測表格也放得下。 */
+/* 外框平常不能自己橫向捲動，否則表頭只會黏在外框裡，捲彈窗時照樣捲走；表格放不下時由 tier.js 加上 is-wide 改回外框自己捲。 */
 .tier-wide .profile .paper-table thead th {
   position: sticky;
   top: var(--profile-head, 0px);
   z-index: 1;
   background: var(--bg-primary);
   box-shadow: inset 0 -1px var(--line-medium);
+}
+.tier-wide .profile .paper-scroll.is-wide {
+  overflow-x: auto;
 }
 .tier-wide .compare-table,
 .compare-drawer .compare-table {

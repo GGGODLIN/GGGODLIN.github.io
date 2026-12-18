@@ -160,12 +160,18 @@ function select(id) {
 // 逐卷表頭黏在標題列下方；名稱較長時標題列會換行變高，所以跟著實際高度走。
 const headSize = new ResizeObserver((entries) => {
   for (const { target } of entries) {
-    target.parentElement.style.setProperty("--profile-head", `${target.offsetHeight}px`);
+    const profile = target.closest("dialog");
+    profile.style.setProperty("--profile-head", `${profile.querySelector(".compare-head").offsetHeight}px`);
+    // 表格比外框寬時（約 280px 以下或系統字放大）改回只讓表格自己橫向捲動，
+    // 否則整個彈窗連同關閉鈕會一起橫捲；這時表頭不黏，跟原本一樣。
+    const wrap = profile.querySelector(".paper-scroll");
+    wrap.classList.toggle("is-wide", wrap.firstElementChild.offsetWidth > wrap.clientWidth);
   }
 });
 for (const button of document.querySelectorAll("[data-open]")) {
   const profile = get(button.dataset.open);
   headSize.observe(profile.querySelector(".compare-head"));
+  headSize.observe(profile.querySelector(".paper-table"));
   button.addEventListener("click", () => {
     profile.showModal();
     profile.scrollTop = 0;

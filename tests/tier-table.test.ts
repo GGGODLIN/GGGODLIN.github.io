@@ -128,6 +128,13 @@ test("on wide screens the site header's left edge lines up with the wide tier co
   assert.match(pageStyle, /\.header-row\s*\{\s*max-width:\s*var\(--content-width\);/);
 });
 
+test("a profile table too wide for its frame scrolls on its own instead of the whole dialog", () => {
+  const script = readFileSync(new URL("../src/scripts/tier.js", import.meta.url), "utf8");
+  assert.match(styles(), /\.tier-wide \.profile \.paper-scroll\.is-wide\s*\{\s*overflow-x:\s*auto;/);
+  assert.match(script, /wrap\.classList\.toggle\("is-wide", wrap\.firstElementChild\.offsetWidth > wrap\.clientWidth\);/);
+  assert.match(script, /headSize\.observe\(profile\.querySelector\("\.paper-table"\)\);/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
