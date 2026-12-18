@@ -1568,12 +1568,16 @@ body:has(.compare-drawer:not([hidden])) main {
 :is(.tier-wide, .compare-drawer) .compare-table tbody th > .term-info::before {
   content: none;
 }
-:is(.tier-wide, .compare-drawer) .compare-table th:has(> .term-info:is(:hover, .info-open)) {
+:is(.tier-wide, .compare-drawer) .compare-table tbody th:has(> .term-info:is(:hover, .info-open)) {
   color: var(--accent-ink);
 }
-:is(.tier-wide, .compare-drawer) .compare-table th:has(> .term-info:focus-visible) {
+/* 按鈕寬度是 0，焦點框改畫在整格上，按鈕自己的框只會剩一條細線。 */
+:is(.tier-wide, .compare-drawer) .compare-table tbody th:has(> .term-info:focus-visible) {
   outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
+}
+:is(.tier-wide, .compare-drawer) .compare-table tbody th > .term-info:focus-visible {
+  outline: none;
 }
 .tier-wide .profile .paper-table thead th {
   padding-inline: 3px;
@@ -1661,6 +1665,13 @@ body:has(.compare-drawer:not([hidden])) main {
   .tier-wide .profile .paper-table thead th > .term-info::before {
     content: none;
   }
+  .tier-wide .profile .paper-table thead th:has(> .term-info:focus-visible) {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -2px;
+  }
+  .tier-wide .profile .paper-table thead th > .term-info:focus-visible {
+    outline: none;
+  }
   .tier-wide .syllabus tr > td:last-child {
     align-self: start;
   }
@@ -1684,6 +1695,13 @@ body:has(.compare-drawer:not([hidden])) main {
   }
   .tier-wide .evidence .compare-table thead th > .term-info::before {
     content: none;
+  }
+  .tier-wide .evidence .compare-table thead th:has(> .term-info:focus-visible) {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -2px;
+  }
+  .tier-wide .evidence .compare-table thead th > .term-info:focus-visible {
+    outline: none;
   }
   .tier-wide .profile .paper-table tfoot td:last-child {
     white-space: normal;

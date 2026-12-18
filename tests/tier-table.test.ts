@@ -85,6 +85,13 @@ test("table row names and narrow table headers use a dotted underline instead of
   assert.doesNotMatch(css, /\.paper-table tbody th \.term-info\s*\{\s*display:\s*none;/);
 });
 
+test("keyboard focus on an underlined row name outlines the whole cell, not the zero-width button", () => {
+  const css = styles();
+  assert.match(css, /:is\(\.tier-wide, \.compare-drawer\) \.compare-table tbody th:has\(> \.term-info:focus-visible\)\s*\{[^}]*outline:\s*2px solid/);
+  assert.match(css, /:is\(\.tier-wide, \.compare-drawer\) \.compare-table tbody th > \.term-info:focus-visible\s*\{\s*outline:\s*none;/);
+  assert.doesNotMatch(css, /\.compare-table th:has\(> \.term-info:is\(:hover, \.info-open\)\)/);
+});
+
 test("dark mode renders native checkboxes, selects and scrollbars dark inside the tier page", () => {
   assert.match(styles(), /\[data-mode="dark"\] \.tier-wide,\s*\[data-mode="dark"\] \.compare-drawer\s*\{[^}]*color-scheme:\s*dark;/);
 });
