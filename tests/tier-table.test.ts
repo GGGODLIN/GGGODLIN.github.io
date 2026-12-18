@@ -64,6 +64,12 @@ test("mobile syllabus cards let the work context span the full card instead of t
   );
 });
 
+test("model names and their bracketed notes stay together when narrow columns wrap", () => {
+  assert.match(page, /<span class="name-keep">\{part\}<\/span>/);
+  assert.match(page, /<span class="name-keep">\{name\}\{i === topic\.leaders\.length - 1 && `（\$\{topic\.best\}）`\}<\/span>/);
+  assert.match(styles(), /\.tier-wide \.name-keep\s*\{[^}]*white-space:\s*nowrap;/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);

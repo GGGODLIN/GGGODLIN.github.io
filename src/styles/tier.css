@@ -1140,6 +1140,9 @@ body:has(.compare-drawer:not([hidden])) main {
 .syllabus tr > :nth-child(4) {
   width: 23%;
 }
+.tier-wide .name-keep {
+  white-space: nowrap;
+}
 .story,
 .team-layout {
   display: grid;

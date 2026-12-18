@@ -15,6 +15,8 @@ const { ranking, topics, patterns, total } = buildScoreboard(data);
 const tiers = [...new Set(ranking.map((m) => m.tier))];
 const topTier = ranking.filter((m) => m.tier === "S");
 const maskOf = (models: typeof ranking) => models.reduce((mask, m) => mask | m.bit, 0);
+// 括號附註黏住前一個字，窄欄換行時才不會只剩「（1214）」掉到下一行。
+const splitTail = (name: string) => name.match(/^(.*\s)(\S+（[^）]*）)$/)?.slice(1) ?? [name];
 type Model = (typeof ranking)[number];
 const columns: [string, string, (model: Model) => string | number][] = [
   ["net", "淨題", (m) => m.net],
@@ -132,7 +134,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                       <div class="model-row cols-total" id={`model-${m.id}`} data-model={m.name} role="row">
                         <span class="sr-tier-cell" role="cell">{tier}</span>
                         <div class="cell-model" role="rowheader">
-                          <button type="button" class="model-name" data-open={`profile-${m.id}`} aria-haspopup="dialog" aria-controls={`profile-${m.id}`}>{m.display}</button>
+                          <button type="button" class="model-name" data-open={`profile-${m.id}`} aria-haspopup="dialog" aria-controls={`profile-${m.id}`}>{splitTail(m.display).map((part, i) => (i ? <span class="name-keep">{part}</span> : part))}</button>
                           <button type="button" class="pin-btn" data-pin-model={m.id} aria-label={`對照 ${m.display}`} aria-pressed="false">＋ 對照</button>
                         </div>
                         {columns.map(([key, label, value]) => (
@@ -164,7 +166,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                   <th scope="row">{topic.name}<span>{topic.language}</span></th>
                   <td>{topic.size} 題</td>
                   <td>{topic.context}</td>
-                  <td>{topic.leaders.join("、")}（{topic.best}）</td>
+                  <td>{topic.leaders.map((name, i) => <>{i > 0 && "、"}<span class="name-keep">{name}{i === topic.leaders.length - 1 && `（${topic.best}）`}</span></>)}</td>
                   <td>{topic.missed} 題</td>
                 </tr>
               ))}
