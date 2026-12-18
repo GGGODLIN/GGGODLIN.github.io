@@ -56,6 +56,14 @@ test("narrow laptop reviews wrap under scores, mobile reviews span the full card
   assert.match(css, /@media print\s*\{[\s\S]*break-inside:\s*avoid;/);
 });
 
+test("mobile syllabus cards let the work context span the full card instead of the 920px column width", () => {
+  const css = styles();
+  assert.match(
+    css,
+    /@media \(max-width: 768px\)[\s\S]*\.tier-wide \.syllabus tr > :nth-child\(3\)\s*\{[^}]*grid-column:\s*1\/-1;[^}]*width:\s*auto;/,
+  );
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);

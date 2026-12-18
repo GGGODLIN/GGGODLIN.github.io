@@ -1396,8 +1396,10 @@ body:has(.compare-drawer:not([hidden])) main {
     display: inline;
     margin-left: 10px;
   }
-  .syllabus tr > :nth-child(3) {
+  /* 要壓過上面 920px 斷點的 40% 欄寬，否則情境說明只佔卡片四成寬。 */
+  .tier-wide .syllabus tr > :nth-child(3) {
     grid-column: 1/-1;
+    width: auto;
   }
   .syllabus tr > :nth-child(4)::before {
     content: "淨題最高：";
