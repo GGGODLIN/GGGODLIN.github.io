@@ -8,6 +8,17 @@ const members = [...document.querySelectorAll('[name="member"]')];
 const labels = members.map((el) => el.parentElement.textContent.trim());
 const bits = members.map((el) => Number(el.value));
 const namesFor = (mask) => labels.filter((_, i) => mask & bits[i]).join("、");
+// 名單裡每一項包成不換行的一段，窄螢幕只在「、」換行，不會把「Fable 5.2」拆成兩行。
+function keepTogether(items) {
+  const list = document.createDocumentFragment();
+  items.forEach((item, i) => {
+    const part = document.createElement("span");
+    part.className = "name-keep";
+    part.textContent = item;
+    list.append(...(i ? ["、", part] : [part]));
+  });
+  return list;
+}
 const { coverage, countBits, commonTo, bestFor, additionsFor } = createTeams(patterns, members.length);
 const lock = get("locked");
 const currentTeam = () =>
@@ -195,10 +206,9 @@ function showLineups() {
     const item = document.createElement("div");
     const extra = index ? `，多 ${group.total - best[index - 1].total} 題` : "";
     const ties = group.ties > 1 ? `（${group.ties} 組並列，列出一組）` : "";
-    item.append(
-      textNode("strong", `${index + 1} 款命中 ${group.total} 題${extra}`),
-      textNode("p", namesFor(group.mask) + ties),
-    );
+    const lineup = document.createElement("p");
+    lineup.append(keepTogether(labels.filter((_, i) => group.mask & bits[i])), ties);
+    item.append(textNode("strong", `${index + 1} 款命中 ${group.total} 題${extra}`), lineup);
     target.append(item);
   }
   target.append(
@@ -235,7 +245,7 @@ function drawTeam(team) {
       .filter((bit) => team & bit)
       .map((bit) => `${namesFor(bit)} ${coverage[team] - coverage[team ^ bit]} 題`);
     const own = annotate(textNode("p", "這組獨有命中"), "這組獨有命中");
-    own.append(`：${unique.join("、")}。`);
+    own.append("：", keepTogether(unique), "。");
     summary.append(own);
   }
   const options = additionsFor(team);

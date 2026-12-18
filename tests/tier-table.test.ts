@@ -70,6 +70,13 @@ test("model names and their bracketed notes stay together when narrow columns wr
   assert.match(styles(), /\.tier-wide \.name-keep\s*\{[^}]*white-space:\s*nowrap;/);
 });
 
+test("team summary and best-lineup lists wrap only between names, never inside one", () => {
+  const script = readFileSync(new URL("../src/scripts/tier.js", import.meta.url), "utf8");
+  assert.match(script, /function keepTogether\(items\)[\s\S]*part\.className = "name-keep";/);
+  assert.match(script, /own\.append\("：", keepTogether\(unique\), "。"\);/);
+  assert.match(script, /lineup\.append\(keepTogether\(labels\.filter\(\(_, i\) => group\.mask & bits\[i\]\)\), ties\);/);
+});
+
 test("info icons inside sentences hug their term so following punctuation is not pushed away", () => {
   assert.match(
     styles(),
