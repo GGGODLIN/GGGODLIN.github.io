@@ -85,6 +85,10 @@ test("table row names and narrow table headers use a dotted underline instead of
   assert.doesNotMatch(css, /\.paper-table tbody th \.term-info\s*\{\s*display:\s*none;/);
 });
 
+test("dark mode renders native checkboxes, selects and scrollbars dark inside the tier page", () => {
+  assert.match(styles(), /\[data-mode="dark"\] \.tier-wide,\s*\[data-mode="dark"\] \.compare-drawer\s*\{[^}]*color-scheme:\s*dark;/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);

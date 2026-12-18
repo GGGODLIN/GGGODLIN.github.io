@@ -19,6 +19,8 @@ html {
 
 [data-mode="dark"] .tier-wide,
 [data-mode="dark"] .compare-drawer {
+  /* 讓勾選框、下拉選單和捲軸跟著深色畫，不再是白色方塊。 */
+  color-scheme: dark;
   --line-subtle: color-mix(in srgb, var(--text-primary) 10%, transparent);
   --line-medium: color-mix(in srgb, var(--text-primary) 18%, transparent);
   --band-surface: color-mix(in srgb, var(--bg-secondary) 75%, var(--bg-primary));
