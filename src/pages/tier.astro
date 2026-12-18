@@ -246,9 +246,17 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
     <script src="../scripts/tier.js"></script>
 
     <style>
-      /* Site header untouched so nav position and width match all sibling pages */
+      /* 頁首左緣對齊下方的寬版內容；寬度仍是內容欄，站名和導覽的相對位置跟其他頁一樣。 */
       .site-header {
         margin-bottom: var(--section-gap);
+      }
+      @media (min-width: 769px) {
+        .site-header {
+          margin-inline: max(calc(50% - 660px), calc(50% - 50vw + 24px));
+        }
+        .header-row {
+          max-width: var(--content-width);
+        }
       }
       .header-row {
         display: flex;

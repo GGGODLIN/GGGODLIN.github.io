@@ -106,6 +106,14 @@ test("model profile keeps the paper table header pinned under the title bar whil
   assert.match(script, /new ResizeObserver[\s\S]*--profile-head[\s\S]*headSize\.observe\(profile\.querySelector\("\.compare-head"\)\)/);
 });
 
+test("on wide screens the site header's left edge lines up with the wide tier content", () => {
+  const breakout = "max(calc(50% - 660px), calc(50% - 50vw + 24px))";
+  assert.ok(styles().includes(`margin-inline: ${breakout};`));
+  const pageStyle = page.slice(page.indexOf("<style>"));
+  assert.match(pageStyle, /@media \(min-width: 769px\)\s*\{\s*\.site-header\s*\{\s*margin-inline:\s*max\(calc\(50% - 660px\), calc\(50% - 50vw \+ 24px\)\);/);
+  assert.match(pageStyle, /\.header-row\s*\{\s*max-width:\s*var\(--content-width\);/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);
