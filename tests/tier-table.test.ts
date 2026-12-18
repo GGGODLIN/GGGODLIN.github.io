@@ -77,6 +77,14 @@ test("info icons inside sentences hug their term so following punctuation is not
   );
 });
 
+test("table row names and narrow table headers use a dotted underline instead of a separate info icon", () => {
+  const css = styles();
+  assert.match(css, /:is\(\.tier-wide, \.compare-drawer\) \.compare-table tbody th > \.term-info::before\s*\{[^}]*content:\s*none;/);
+  assert.match(css, /@media \(max-width: 768px\)[\s\S]*\.tier-wide \.profile \.paper-table thead th > \.term-info::before\s*\{[^}]*content:\s*none;/);
+  assert.match(css, /@media \(max-width: 480px\)[\s\S]*\.tier-wide \.evidence \.compare-table thead th > \.term-info::before\s*\{[^}]*content:\s*none;/);
+  assert.doesNotMatch(css, /\.paper-table tbody th \.term-info\s*\{\s*display:\s*none;/);
+});
+
 test("tier page preserves valid ARIA table structure, rowheader cells, time tag, and avoids static tabindex traps", () => {
   assert.match(page, /class="rh-cols cols-total"\s+role="none"/);
   assert.match(page, /class="tier-pillar"\s+aria-hidden="true"/);

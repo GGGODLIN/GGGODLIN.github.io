@@ -1551,6 +1551,27 @@ body:has(.compare-drawer:not([hidden])) main {
 .compare-drawer .compare-hint .term-info {
   margin-inline: -2px -4px;
 }
+/* 列名不再各掛一個圓形圖示：名稱本身畫虛線底線，整格照樣點得到說明。 */
+:is(.tier-wide, .compare-drawer) .compare-table tbody th:has(> .term-info) {
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  cursor: help;
+}
+:is(.tier-wide, .compare-drawer) .compare-table tbody th > .term-info {
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+}
+:is(.tier-wide, .compare-drawer) .compare-table tbody th > .term-info::before {
+  content: none;
+}
+:is(.tier-wide, .compare-drawer) .compare-table th:has(> .term-info:is(:hover, .info-open)) {
+  color: var(--accent-ink);
+}
+:is(.tier-wide, .compare-drawer) .compare-table th:has(> .term-info:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
 .tier-wide .profile .paper-table thead th {
   padding-inline: 3px;
 }
@@ -1624,15 +1645,18 @@ body:has(.compare-drawer:not([hidden])) main {
     padding-inline: 2px;
     vertical-align: bottom;
   }
-  .tier-wide .profile .paper-table thead th .term-info {
-    display: grid;
-    margin-left: auto;
+  /* 窄版欄名放不下圖示，改跟列名一樣畫底線，免得圖示被擠到下一行。 */
+  .tier-wide .profile .paper-table thead th:has(> .term-info) {
+    text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 4px;
   }
-  .tier-wide .profile .paper-table thead th:first-child .term-info {
-    margin-inline: 0 auto;
+  .tier-wide .profile .paper-table thead th > .term-info {
+    width: 0;
+    height: 1em;
+    vertical-align: baseline;
   }
-  .tier-wide .profile .paper-table tbody th .term-info {
-    display: none;
+  .tier-wide .profile .paper-table thead th > .term-info::before {
+    content: none;
   }
   .tier-wide .syllabus tr > td:last-child {
     align-self: start;
@@ -1646,15 +1670,17 @@ body:has(.compare-drawer:not([hidden])) main {
   .tier-wide .evidence .compare-table thead th {
     vertical-align: top;
   }
-  .tier-wide .evidence .compare-table thead th .term-info {
-    display: grid;
-    margin-left: auto;
+  .tier-wide .evidence .compare-table thead th:has(> .term-info) {
+    text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 4px;
   }
-  .tier-wide .evidence .compare-table thead th:first-child .term-info {
-    margin-inline: 0 auto;
+  .tier-wide .evidence .compare-table thead th > .term-info {
+    width: 0;
+    height: 1em;
+    vertical-align: baseline;
   }
-  .tier-wide .profile .paper-table tbody th .term-info {
-    display: none;
+  .tier-wide .evidence .compare-table thead th > .term-info::before {
+    content: none;
   }
   .tier-wide .profile .paper-table tfoot td:last-child {
     white-space: normal;
