@@ -46,10 +46,11 @@ test("different papers never share question ids; team coverage ignores regressio
   assert.equal(coverage[7], 124);
   assert.equal(coverage[9], 125);
   const full = coverage.length - 1;
-  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, 140, 140, 140, 140, 140, 140]);
+  // 新加入的四款沒有補到前 13 款以外的題目，8 款以上的最佳聯集都停在 140。
+  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, ...Array(11).fill(140)]);
   const bit = (name: string) => 1 << data.models.findIndex((m) => m.name === name);
   const sonnet = bit("Sonnet 5.5");
-  assert.equal(commonTo(full), 17);
+  assert.equal(commonTo(full), 10);
   assert.equal(coverage[sonnet | bit("Opus 5.5")], 78);
   assert.equal(coverage[sonnet | bit("Fable 5.2")], 103);
   assert.equal(coverage[sonnet | bit("Sol 6.2")], 90);

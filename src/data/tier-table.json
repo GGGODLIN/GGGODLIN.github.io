@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "papers": [
     {
       "name": "前端",
@@ -626,6 +626,87 @@
       ]
     },
     {
+      "name": "Helium",
+      "display": "Gemini Helium",
+      "tier": "B",
+      "review": "交件很快，改動也收得住，很適合先拿來巡一輪。碰到範圍大的畫面專案時，它找到的問題明顯偏少，收尾前我會再找人看一遍。",
+      "example": "讀者往上捲動、舊訊息還在載入時，新的提問送到也不會把畫面拉回去；輪詢沒有回應時，重試間隔會逐步拉長，但不超過原本的週期。只是前端卷 40 題裡，有 29 題它沒修到。",
+      "compound": 0,
+      "time": "1h 20m",
+      "median": "8.7 分",
+      "price": "US$23.18",
+      "input": "100.89M",
+      "cached": "96.02M",
+      "output": "1.16M",
+      "rateSource": "https://aistudio.google.com/docs/whats-new-gemini-helium#pricing",
+      "rateNote": "採 12 月 18 日公布的標準價與隱式快取費率。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [3, 4, 5, 6, 8, 9, 11, 14, 16, 33, 38],
+          "regressions": 1,
+          "lines": 168,
+          "time": "11.4"
+        },
+        {
+          "paper": "後端",
+          "hits": [11, 13, 26],
+          "regressions": 0,
+          "lines": 57,
+          "time": "9.8"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12],
+          "regressions": 1,
+          "lines": 130,
+          "time": "6.7"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 1,
+          "lines": 48,
+          "time": "8.1"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 10, 11, 12],
+          "regressions": 0,
+          "lines": 551,
+          "time": "8.7"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 12, 14, 16],
+          "regressions": 0,
+          "lines": 60,
+          "time": "10.6"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 4, 9],
+          "regressions": 0,
+          "lines": 252,
+          "time": "7.2"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13],
+          "regressions": 0,
+          "lines": 83,
+          "time": "9.6"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [4, 7, 10, 13],
+          "regressions": 1,
+          "lines": 50,
+          "time": "7.8"
+        }
+      ]
+    },
+    {
       "name": "Sonnet 5.5",
       "display": "Claude Sonnet 5.5",
       "tier": "B",
@@ -788,9 +869,90 @@
       ]
     },
     {
+      "name": "Haiku 5.5",
+      "display": "Claude Haiku 5.5",
+      "tier": "B",
+      "review": "下手很輕，原本能用的功能幾乎都保得住，花費也省。只是找得不夠深，範圍大的專案常沒什麼收穫，適合交給它目標明確的小修。",
+      "example": "串流的最後一則訊息就算沒有空行收尾，也不會被吞掉；讀值裡混進不是數字的重量，會被剔除並記下筆數。只是前端卷 40 題，它只修到 1 題。",
+      "compound": 0,
+      "time": "3h 14m",
+      "median": "18.8 分",
+      "price": "US$4.01",
+      "input": "166.76M",
+      "cached": "161.49M",
+      "output": "2.69M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "採 10 萬 token 以下的標準價，含快取寫入費用。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [13],
+          "regressions": 0,
+          "lines": 19,
+          "time": "29.6"
+        },
+        {
+          "paper": "後端",
+          "hits": [8, 13, 14],
+          "regressions": 0,
+          "lines": 48,
+          "time": "18.0"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
+          "regressions": 1,
+          "lines": 153,
+          "time": "18.8"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 11, 12, 15, 16, 17, 27],
+          "regressions": 0,
+          "lines": 31,
+          "time": "17.4"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 10, 11],
+          "regressions": 0,
+          "lines": 87,
+          "time": "27.1"
+        },
+        {
+          "paper": "通知",
+          "hits": [5, 9, 10, 16],
+          "regressions": 0,
+          "lines": 51,
+          "time": "18.6"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [],
+          "regressions": 0,
+          "lines": 75,
+          "time": "15.7"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 5, 8, 11, 13],
+          "regressions": 0,
+          "lines": 22,
+          "time": "25.9"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [1, 2, 4, 7],
+          "regressions": 0,
+          "lines": 41,
+          "time": "23.3"
+        }
+      ]
+    },
+    {
       "name": "MiniMax M3.1",
       "display": "MiniMax M3.1 Flash",
-      "tier": "C",
+      "tier": "B",
       "review": "它在多人協作工具上交回的修改值得一讀。換成整理介面就得先把工作切小，免得等半天，只換來一大包沒修到重點的改動。",
       "example": "協作工具裡會先等訊息讀回來再換畫面。但到了前端卷，增刪一千多行只命中兩題，還帶出兩項回歸錯誤。這份改動太大，得拆小再交。",
       "compound": 5,
@@ -869,9 +1031,90 @@
       ]
     },
     {
+      "name": "MiMo V2.6 Pro",
+      "display": "Xiaomi MiMo V2.6 Pro",
+      "tier": "B",
+      "review": "改動精簡，很少波及舊功能，花費也低，適合放在背景多試幾輪。只是能修到的範圍有限，範圍大的專案還得自己接著查。",
+      "example": "量測週期已經結束、時間卻仍落在週期內的讀值，照樣會寫進當天的統計；遠端連線意外中斷時，也會轉去救援流程。不過通知卷 16 題，它只修到 1 題。",
+      "compound": 0,
+      "time": "4h 49m",
+      "median": "29.8 分",
+      "price": "US$2.96",
+      "input": "165.77M",
+      "cached": "162.54M",
+      "output": "1.11M",
+      "rateSource": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
+      "rateNote": "按 OpenRouter 公告價換算。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [5, 13, 33],
+          "regressions": 0,
+          "lines": 74,
+          "time": "35.2"
+        },
+        {
+          "paper": "後端",
+          "hits": [13, 14, 26],
+          "regressions": 0,
+          "lines": 28,
+          "time": "34.6"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 2, 3, 5, 6, 9, 12],
+          "regressions": 0,
+          "lines": 169,
+          "time": "43.6"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 12, 14, 17, 18],
+          "regressions": 1,
+          "lines": 32,
+          "time": "23.6"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 11, 12],
+          "regressions": 0,
+          "lines": 24,
+          "time": "25.9"
+        },
+        {
+          "paper": "通知",
+          "hits": [5],
+          "regressions": 0,
+          "lines": 20,
+          "time": "29.8"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3],
+          "regressions": 1,
+          "lines": 58,
+          "time": "22.8"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 5, 6, 8, 11, 13],
+          "regressions": 0,
+          "lines": 29,
+          "time": "25.6"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7],
+          "regressions": 0,
+          "lines": 16,
+          "time": "48.3"
+        }
+      ]
+    },
+    {
       "name": "SWE-2.1",
       "display": "SWE-2.1",
-      "tier": "C",
+      "tier": "B",
       "review": "只看交回來的改動，很難想像它跑了這麼久。下手輕、很少波及舊功能，可惜前後端還有太多問題得自己接著查。",
       "example": "讀不到資料該隔多久重試、連線狀態該顯示誰的時間，這些都有修到。改動集中在小地方，適合修局部問題，要巡完整個前後端成果就不多。",
       "compound": 3,
@@ -952,7 +1195,7 @@
     {
       "name": "Terra 6.1",
       "display": "GPT-6.1 Terra",
-      "tier": "C",
+      "tier": "B",
       "review": "還沒切到下一件事，就能拿到一份修改來試。這是我最喜歡它的地方。不過就算改得不多，我也不會省掉檢查舊功能這一步。",
       "example": "雲端工作送出後如果回覆在半路斷掉，不會把同一份工作再跑一次。拿來快速巡一輪偶爾有收穫，但牽涉多人排隊時，原本的行為還得逐項複核。",
       "compound": 15,
@@ -1033,7 +1276,7 @@
     {
       "name": "Grok 4.7",
       "display": "Grok 4.7",
-      "tier": "C",
+      "tier": "B",
       "review": "裝置串接和多人協作還有些修法值得看。但花時間看完一大堆改動，回頭還得收拾新冒出的問題，實在很難放心交給它。",
       "example": "載入舊訊息時不會把閱讀位置拉回去，這點有修對。但通知那卷雖然修了重試和時區，重複推送的測試卻沒過，這份改動不能直接用。",
       "compound": 3,
@@ -1108,6 +1351,87 @@
           "regressions": 3,
           "lines": 318,
           "time": "39.1"
+        }
+      ]
+    },
+    {
+      "name": "Luna 6",
+      "display": "GPT-6 Luna",
+      "tier": "C",
+      "review": "願意花很長的時間大範圍改寫，但改得越多，原本能用的功能也跟著壞得越多。它交回來的修改我會當成線索參考，不會直接合進去。",
+      "example": "服務限流、回覆又經過壓縮時，仍會改走備用路線；改寫請求資料時，大整數也不會失去精度。但商務規則卷新增的程式連編譯都過不了，資源排隊卷則改壞了 16 項原有功能。",
+      "compound": 3,
+      "time": "9h 39m",
+      "median": "48.4 分",
+      "price": "US$3.87",
+      "input": "261.88M",
+      "cached": "255.90M",
+      "output": "1.43M",
+      "rateSource": "https://developers.openai.com/api/docs/pricing/",
+      "rateNote": "採標準短上下文價。後端卷缺交卷收據，耗時按容器啟動到結束計算。",
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [33],
+          "regressions": 0,
+          "lines": 1632,
+          "time": "150.0"
+        },
+        {
+          "paper": "後端",
+          "hits": [13],
+          "regressions": 9,
+          "lines": 404,
+          "time": "48.4"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
+          "regressions": 3,
+          "lines": 227,
+          "time": "36.0"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [5, 12, 14, 17, 27],
+          "regressions": 0,
+          "lines": 62,
+          "time": "25.1"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [],
+          "regressions": 1,
+          "lines": 1096,
+          "time": "110.3"
+        },
+        {
+          "paper": "通知",
+          "hits": [1, 2, 5, 6, 9, 10, 16],
+          "regressions": 3,
+          "lines": 520,
+          "time": "91.8"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 4, 5, 11],
+          "regressions": 0,
+          "lines": 569,
+          "time": "33.9"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 5, 8, 9, 13],
+          "regressions": 0,
+          "lines": 141,
+          "time": "31.8"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 13],
+          "regressions": 16,
+          "lines": 199,
+          "time": "51.4"
         }
       ]
     }

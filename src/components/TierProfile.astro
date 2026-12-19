@@ -67,5 +67,5 @@ const resources = [
   <dl class="costs">
     {resources.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
-  <p class="explain">1M＝100 萬 token。按 2026-12-17 <a rel="noreferrer" href={model.rateSource}>公開牌價</a>換算，非實際帳單。{model.rateNote}</p>
+  <p class="explain">1M＝100 萬 token。按<a rel="noreferrer" href={model.rateSource}>公開牌價</a>換算，非實際帳單。{model.rateNote}</p>
 </dialog>
