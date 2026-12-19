@@ -15,8 +15,9 @@ test("all models take the same nine papers; net scores retain negative runs and 
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
   assert.equal(new Set(ranking.map((m) => m.name)).size, 17);
   assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 75, 74, 72, 59, 49, 45, 34, 31, 31, 29, 26, 23, 4]);
-  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABBBBBBBBBC");
-  assert.deepEqual(ranking.filter((m) => m.tier === "C").map((m) => m.name), ["Luna 6"]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABBBCCCCCCD");
+  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Helium", "Sonnet 5.5", "Sol 6.2"]);
+  assert.deepEqual(ranking.filter((m) => m.tier === "D").map((m) => m.name), ["Luna 6"]);
   // 淨題同為 31 時，命中多的排前面。
   assert.deepEqual(ranking.slice(11, 13).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 33]]);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;

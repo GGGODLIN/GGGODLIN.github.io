@@ -446,7 +446,8 @@ html {
   background: color-mix(in srgb, var(--text-primary) 3%, var(--bg-primary));
 }
 .band-b .pillar-label,
-.band-c .pillar-label {
+.band-c .pillar-label,
+.band-d .pillar-label {
   color: var(--text-secondary);
 }
 .band-rows {
