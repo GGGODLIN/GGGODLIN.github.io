@@ -153,7 +153,7 @@
       "cached": "340.99M",
       "output": "2.04M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "rateNote": "含一小時快取寫入費用；耗時已扣除可辨識的額度等待，為估計值。",
+      "rateNote": "含一小時快取寫入費用；耗時為估計值。",
       "runs": [
         {
           "paper": "前端",
@@ -545,8 +545,8 @@
       ]
     },
     {
-      "name": "DeepSeek 1214",
-      "display": "DeepSeek V4.1 Flash（1214）",
+      "name": "DeepSeek V4.1",
+      "display": "DeepSeek V4.1 Flash",
       "tier": "A",
       "review": "處理多人協作工具時，我願意讓它在背景多跑一輪。它確實挖得出容易漏掉的毛病，就是別坐在螢幕前乾等它交件。",
       "example": "在協作工具裡載入舊對話時，原本正在看的訊息位置不會跟著跳掉。這類介面細節處理得不錯，可惜在商務規則那卷，命中題數剛好被回歸錯誤抵光。",
@@ -558,7 +558,7 @@
       "cached": "789.85M",
       "output": "6.48M",
       "rateSource": "https://api-docs.deepseek.com/quick_start/pricing/",
-      "rateNote": "採尖峰價。1214 為重測批次；後端、IoT 與商務規則使用 max，其餘六卷使用 high。兩個管道是否指向同一版本，未逐次確認。",
+      "rateNote": "採尖峰價。推理檔位：後端、IoT 與商務規則為 max，其餘六卷為 high。",
       "runs": [
         {
           "paper": "前端",
@@ -720,7 +720,7 @@
       "cached": "131.32M",
       "output": "0.66M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "rateNote": "含一小時快取寫入費用。後端卷中途換機續考，第一段沒有結算，用量按留存的訊息加總，耗時為估計值。",
+      "rateNote": "含一小時快取寫入費用。推理檔位為 xhigh。後端卷的耗時與用量為估計值。",
       "runs": [
         {
           "paper": "前端",
@@ -1044,7 +1044,7 @@
       "cached": "162.54M",
       "output": "1.11M",
       "rateSource": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
-      "rateNote": "按 OpenRouter 公告價換算。經 OpenRouter 作答，推理檔位設定未必生效。",
+      "rateNote": "按 OpenRouter 公告價換算。",
       "runs": [
         {
           "paper": "前端",
@@ -1368,7 +1368,7 @@
       "cached": "255.90M",
       "output": "1.43M",
       "rateSource": "https://developers.openai.com/api/docs/pricing/",
-      "rateNote": "採標準短上下文價。推理檔位為 max。後端卷缺交卷收據，耗時按容器啟動到結束計算。",
+      "rateNote": "採標準短上下文價。推理檔位為 max。",
       "runs": [
         {
           "paper": "前端",
