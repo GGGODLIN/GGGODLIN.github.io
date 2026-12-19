@@ -639,7 +639,7 @@
       "cached": "96.02M",
       "output": "1.16M",
       "rateSource": "https://aistudio.google.com/docs/whats-new-gemini-helium#pricing",
-      "rateNote": "採 12 月 18 日公布的標準價與隱式快取費率。",
+      "rateNote": "採標準價與隱式快取費率。推理檔位為 xhigh。",
       "runs": [
         {
           "paper": "前端",
@@ -882,7 +882,7 @@
       "cached": "161.49M",
       "output": "2.69M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "rateNote": "採 10 萬 token 以下的標準價，含快取寫入費用。",
+      "rateNote": "採 10 萬 token 以下的標準價，含快取寫入費用。推理檔位為 max。",
       "runs": [
         {
           "paper": "前端",
@@ -1044,7 +1044,7 @@
       "cached": "162.54M",
       "output": "1.11M",
       "rateSource": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
-      "rateNote": "按 OpenRouter 公告價換算。",
+      "rateNote": "按 OpenRouter 公告價換算。經 OpenRouter 作答，推理檔位設定未必生效。",
       "runs": [
         {
           "paper": "前端",
@@ -1368,7 +1368,7 @@
       "cached": "255.90M",
       "output": "1.43M",
       "rateSource": "https://developers.openai.com/api/docs/pricing/",
-      "rateNote": "採標準短上下文價。後端卷缺交卷收據，耗時按容器啟動到結束計算。",
+      "rateNote": "採標準短上下文價。推理檔位為 max。後端卷缺交卷收據，耗時按容器啟動到結束計算。",
       "runs": [
         {
           "paper": "前端",

@@ -42,7 +42,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 16);
+  assert.equal(insights.length, 15);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
