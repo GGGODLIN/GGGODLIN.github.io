@@ -29,6 +29,7 @@ const resources = [
     <strong>{model.tier} 級，換算<span data-term="百分制">百分制</span>為 {(model.net * 100 / total).toFixed(1)} 分。</strong>{model.example}
   </p>
   <p class="explain">{where ? `這次只有它命中的題目：${where}。` : "它命中的每一題，至少還有另一款模型也修對。"}</p>
+  <p class="explain">作答設定：{model.setup.tool}｜推理 {model.setup.effort}｜{model.setup.runtime}</p>
   <div class="paper-scroll">
     <table class="compare-table paper-table" aria-label={`${model.display} 各卷成績`}>
       <thead>

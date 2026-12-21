@@ -52,6 +52,21 @@ test("each cross-model story has its own anchor and accompanying evidence", () =
   }
 });
 
+test("every model lists the tool, reasoning effort and runtime it answered with", () => {
+  const { ranking } = buildScoreboard(data);
+  const vendorTool = { Claude: "Claude Code", GPT: "Codex CLI", Gemini: "Antigravity CLI" };
+  for (const m of ranking) {
+    const family = Object.keys(vendorTool).find((v) => m.display.startsWith(v));
+    assert.equal(m.setup.tool, family ? vendorTool[family as keyof typeof vendorTool] : "Claude Code", m.name);
+    assert.match(m.setup.effort, /^(high|xhigh|max)/, m.name);
+    assert.equal(m.setup.runtime, m.setup.tool === "Antigravity CLI" ? "macOS 沙盒" : "Linux 容器", m.name);
+  }
+  const profile = readFileSync(new URL("../src/components/TierProfile.astro", import.meta.url), "utf8");
+  assert.match(profile, /model\.setup\.tool[\s\S]*model\.setup\.effort[\s\S]*model\.setup\.runtime/);
+  assert.match(page, /<strong>作答設定<\/strong>[^<]*不開子代理[^<]*斷網的容器/);
+  assert.doesNotMatch(page, /工具與推理設定不盡相同/);
+});
+
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字
 test("tier data stays free of private project identifiers", () => {
   const raw = JSON.stringify([data, insights]).replace("https://docs.devin.ai/desktop/models", "");

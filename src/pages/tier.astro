@@ -213,7 +213,8 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
           <a class="bridge-link back" href="#rank">回總榜</a>
         </section>
         <footer class="tier-notes">
-          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷或卷間等待。各款使用的工具與推理設定不盡相同。</p>
+          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷或卷間等待。</p>
+          <p class="note-entry"><strong>作答設定</strong>每款模型都獨自作答，不開子代理。Claude、GPT、Gemini 各用自家的工具（Claude Code、Codex CLI、Antigravity CLI），其他模型接在 Claude Code 上作答；各款的推理檔位與作答環境列在模型明細。作答結束只取程式改動，放進斷網的容器跑隱藏測試，所有模型共用同一套判卷環境。</p>
           <p class="note-entry"><strong>用量與牌價</strong>可在模型明細與對照表中查看。1M 代表 100 萬 token，總輸入包含快取讀取。金額按 2026 年 12 月 17 日至 19 日查到的公開牌價換算，不代表實際帳單。</p>
           <p class="note-entry note-footnote"><strong>改動範圍</strong>依判分器採計的程式碼新增與刪除行數加總。改動少不代表改得好，分數接近也不保證重測時名次不會變動。</p>
         </footer>
