@@ -13,17 +13,22 @@ test("all models take the same nine papers; net scores retain negative runs and 
   const { ranking, topics, total } = buildScoreboard(data);
   assert.equal(total, 177);
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
-  assert.equal(new Set(ranking.map((m) => m.name)).size, 17);
-  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 75, 74, 72, 59, 49, 45, 34, 31, 31, 29, 26, 23, 4]);
-  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAABBBCCCCCCD");
-  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Helium", "Sonnet 5.5", "Sol 6.2"]);
+  assert.equal(new Set(ranking.map((m) => m.name)).size, 19);
+  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 76, 75, 74, 72, 63, 59, 49, 45, 34, 31, 31, 29, 26, 23, 4]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAAAAABBCCCCCCD");
+  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Sonnet 5.5", "Sol 6.2"]);
   assert.deepEqual(ranking.filter((m) => m.tier === "D").map((m) => m.name), ["Luna 6"]);
   // 淨題同為 31 時，命中多的排前面。
-  assert.deepEqual(ranking.slice(11, 13).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 33]]);
+  assert.deepEqual(ranking.slice(13, 15).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 33]]);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
   const sonnet = byName("Sonnet 5.5");
   assert.deepEqual(sonnet.runs.map((r) => r.hits.length), [4, 4, 7, 10, 3, 7, 4, 7, 3]);
   assert.deepEqual([sonnet.regressions, sonnet.lines, sonnet.unique], [0, 557, 0]);
+  for (const [name, hits, regressions, lines] of [["Opus 5.6", [17, 10, 8, 14, 4, 9, 5, 9, 4], 4, 1684], ["Sonnet 5.6", [8, 7, 10, 13, 4, 7, 4, 10, 4], 4, 1271]] as const) {
+    const model = byName(name);
+    assert.deepEqual(model.runs.map((r) => r.hits.length), hits);
+    assert.deepEqual([model.regressions, model.lines, model.unique], [regressions, lines, 0]);
+  }
   // Luna 商務規則卷整包編譯失敗：命中記 0，編譯失敗算 1 項回歸錯誤。
   const luna = byName("Luna 6").runs.find((r) => r.paper === "商務規則")!;
   assert.deepEqual([luna.hits.length, luna.regressions], [0, 1]);
@@ -35,14 +40,14 @@ test("all models take the same nine papers; net scores retain negative runs and 
     assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
     assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
   }
-  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1125);
-  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 195);
-  assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 12);
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1272);
+  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 203);
+  assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 11);
   assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 37);
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 16);
+  assert.equal(insights.length, 17);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);

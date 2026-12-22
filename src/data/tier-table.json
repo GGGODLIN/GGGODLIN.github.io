@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "papers": [
     {
       "name": "前端",
@@ -387,6 +387,88 @@
       ]
     },
     {
+      "name": "Opus 5.6",
+      "display": "Claude Opus 5.6",
+      "tier": "A",
+      "review": "大一點的專案我會先派它，畫面、報表到雲端都看得進去。只是它偶爾會動到原本好好的行為，合進去前要把舊流程再跑一遍。",
+      "example": "報表分段送出時，中間一段失敗，後面幾段照樣送完；回覆傳到一半斷線，呼叫端也會知道。不過裝置讀值裡混進非數字的重量，這種多數模型都擋得下來的錯，它反而漏了。",
+      "compound": 0,
+      "time": "2h 10m",
+      "median": "14.6 分",
+      "price": "US$83.26",
+      "input": "104.84M",
+      "cached": "98.93M",
+      "output": "0.81M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "含一小時快取寫入費用。",
+      "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [3, 4, 5, 6, 8, 11, 13, 14, 15, 16, 17, 18, 19, 30, 32, 33, 38],
+          "regressions": 1,
+          "lines": 379,
+          "time": "21.2"
+        },
+        {
+          "paper": "後端",
+          "hits": [2, 6, 11, 12, 13, 14, 17, 23, 24, 26],
+          "regressions": 1,
+          "lines": 215,
+          "time": "21.4"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 6, 7, 8, 9, 11, 12],
+          "regressions": 1,
+          "lines": 203,
+          "time": "10.2"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 28],
+          "regressions": 1,
+          "lines": 214,
+          "time": "19.9"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 10, 11, 12],
+          "regressions": 0,
+          "lines": 218,
+          "time": "14.6"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 93,
+          "time": "9.8"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 7, 9, 11],
+          "regressions": 0,
+          "lines": 211,
+          "time": "6.6"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 11, 13, 14],
+          "regressions": 0,
+          "lines": 73,
+          "time": "11.6"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [4, 7, 10, 13],
+          "regressions": 0,
+          "lines": 78,
+          "time": "15.0"
+        }
+      ]
+    },
+    {
       "name": "Hydrogen",
       "display": "Gemini 4 Hydrogen",
       "tier": "A",
@@ -633,9 +715,91 @@
       ]
     },
     {
+      "name": "Sonnet 5.6",
+      "display": "Claude Sonnet 5.6",
+      "tier": "A",
+      "review": "裝置串接、雲端執行這類在背後跑的服務，我很願意先交給它。換成大型畫面專案就別期待它巡得完，漏掉的部分我會自己接著找。",
+      "example": "雲端執行這卷 14 題修到 10 題，遠端連線意外中斷時會轉進救援流程，改走備用連線也不會拿錯金鑰。前端卷就落差很大，40 題只修到 8 題。",
+      "compound": 0,
+      "time": "2h 23m",
+      "median": "15.8 分",
+      "price": "US$46.45",
+      "input": "150.22M",
+      "cached": "145.25M",
+      "output": "1.21M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "含一小時快取寫入費用。",
+      "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [5, 6, 11, 13, 14, 16, 19, 33],
+          "regressions": 1,
+          "lines": 170,
+          "time": "21.7"
+        },
+        {
+          "paper": "後端",
+          "hits": [2, 6, 8, 12, 13, 24, 26],
+          "regressions": 1,
+          "lines": 115,
+          "time": "24.3"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13],
+          "regressions": 1,
+          "lines": 168,
+          "time": "11.7"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "regressions": 1,
+          "lines": 120,
+          "time": "12.3"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 10, 11, 12],
+          "regressions": 0,
+          "lines": 298,
+          "time": "20.3"
+        },
+        {
+          "paper": "通知",
+          "hits": [3, 5, 9, 10, 12, 13, 14],
+          "regressions": 0,
+          "lines": 102,
+          "time": "16.5"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 7, 11],
+          "regressions": 0,
+          "lines": 169,
+          "time": "8.2"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14],
+          "regressions": 0,
+          "lines": 85,
+          "time": "11.9"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 13],
+          "regressions": 0,
+          "lines": 44,
+          "time": "15.8"
+        }
+      ]
+    },
+    {
       "name": "Helium",
       "display": "Gemini Helium",
-      "tier": "B",
+      "tier": "A",
       "review": "交件快、改動也收得住，很適合先拿來巡一輪。但遇到範圍大的畫面專案，它找到的問題明顯偏少，收尾前我會再找人看一遍。",
       "example": "讀者往上捲動、舊訊息還在載入時，新提問送進來也不會把畫面拉回去；輪詢沒回應時，重試間隔會逐步拉長，且不超過原本的週期。只是前端卷 40 題裡，有 29 題它沒修到。",
       "compound": 0,
