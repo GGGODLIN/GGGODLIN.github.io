@@ -109,6 +109,16 @@ test("effort variants keep the ranking on the default effort and match the effor
   assert.deepEqual([hard.length, hard.filter((id) => low.has(id)).length, hard.filter((id) => max.has(id)).length], [30, 0, 4]);
 });
 
+test("one effort picker drives the ranking row and the model details with native radios", () => {
+  const picker = readFileSync(new URL("../src/components/EffortPicker.astro", import.meta.url), "utf8");
+  const profile = readFileSync(new URL("../src/components/TierProfile.astro", import.meta.url), "utf8");
+  const script = readFileSync(new URL("../src/scripts/tier.js", import.meta.url), "utf8");
+  assert.match(picker, /type="radio"[\s\S]*aria-label=\{`\$\{v\.effort\}，淨題/);
+  assert.match(page, /popover="auto">\s*<EffortPicker model=\{m\} place="row" \/>/);
+  assert.match(profile, /<EffortPicker model=\{model\} place="profile" \/>/);
+  assert.match(script, /data-effort-picker="\$\{id\}"\] input/);
+});
+
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字
 test("tier data stays free of private project identifiers", () => {
   const raw = JSON.stringify([data, insights]).replace("https://docs.devin.ai/desktop/models", "");

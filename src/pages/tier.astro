@@ -8,9 +8,10 @@ import SocialImage from "../components/SocialImage.astro";
 import "../styles/tier.css";
 import TierTabs from "../components/TierTabs.astro";
 import TierInsights from "../components/TierInsights.astro";
+import EffortPicker from "../components/EffortPicker.astro";
 import TierProfile from "../components/TierProfile.astro";
 import data from "../data/tier-table.json";
-import { buildScoreboard, MAX_PINNED_MODELS } from "../data/tier-compare";
+import { buildScoreboard, EFFORT_ORDER, MAX_PINNED_MODELS } from "../data/tier-compare";
 
 const { ranking, topics, patterns, comparePatterns, total } = buildScoreboard(data);
 const tiers = [...new Set(ranking.map((m) => m.tier))];
@@ -107,7 +108,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
             </dl>
           </details>
           <div class="roster-intro">
-            <span><strong>淨題＝命中－回歸錯誤</strong><span class="hint">滑過或點欄名看說明，點模型看各卷成績與用量。有推理選單的，可以切換檔位看成績。</span></span>
+            <span><strong>淨題＝命中－回歸錯誤</strong><span class="hint">滑過或點欄名看說明，點模型看各卷成績與用量。名稱旁有長條圖示的，可以換推理檔位。</span></span>
             <nav aria-label="榜單導讀">
               <a class="bridge-link" href="#papers">九卷考什麼</a>
               <a class="bridge-link" href="#report">跨模型解讀</a>
@@ -142,22 +143,28 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                           <div class="cell-actions">
                             <button type="button" class="pin-btn" data-pin-model={m.id} aria-label={`對照 ${m.display}`} aria-pressed="false">＋ 對照</button>
                             {m.variants.length > 1 && (
-                              <select
-                                class="effort-select"
+                              <button
+                                type="button"
+                                class="effort-btn"
+                                popovertarget={`effort-pop-${m.id}`}
                                 data-effort-model={m.id}
-                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, bit: v.bit, cells: cellsOf(v) })))}
-                                aria-label={`${m.display} 的推理檔位`}
-                                autocomplete="off"
+                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, bit: v.bit, level: EFFORT_ORDER.indexOf(v.effort) + 1, cells: cellsOf(v) })))}
                               >
-                                {m.variants.map((v) => <option value={v.effort} selected={v.main}>推理 {v.effort}</option>)}
-                              </select>
+                                <span class="effort-gauge" data-level={EFFORT_ORDER.indexOf(m.setup.effort) + 1} aria-hidden="true">{EFFORT_ORDER.map(() => <i></i>)}</span>
+                                <span class="sr-only-text">{m.display} 推理檔位：</span><span class="effort-now">{m.setup.effort}</span>
+                              </button>
                             )}
                           </div>
-                          {m.variants.length > 1 && <span class="effort-note" hidden>名次按 {m.setup.effort} 排</span>}
+                          {m.variants.length > 1 && (
+                            <div class="effort-pop" id={`effort-pop-${m.id}`} popover="auto">
+                              <EffortPicker model={m} place="row" />
+                            </div>
+                          )}
                         </div>
                         {columns.map(([key, label, value]) => (
                           <div class={`cell-metric ${key}`} role="cell" data-label={label}>
                             <span class="cell-val">{value(m.variants.find((v) => v.main)!)}</span>
+                            {key === "net" && m.variants.length > 1 && <span class="rank-net" hidden>排名算 {m.net}</span>}
                           </div>
                         ))}
                         <div class="cell-note note" role="cell" data-label="我的觀察">

@@ -770,28 +770,237 @@ html {
 .tier-wide .cell-actions .pin-btn {
   margin-top: 0;
 }
-.tier-wide .effort-select {
-  font: 500 12px/18px var(--font-body);
-  height: 24px;
-  padding: 0 4px;
+.tier-wide .effort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
   border: 1px solid var(--line-medium);
-  border-radius: var(--radius-inner);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 500 12px/18px var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-fluid),
+    border-color 150ms var(--ease-fluid),
+    color 150ms var(--ease-fluid);
+}
+.tier-wide .effort-btn:is(:hover, :has(+ .effort-pop:popover-open)) {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.tier-wide .effort-btn.is-changed {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-ink);
+}
+.effort-btn::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin: -2px 1px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: rotate(45deg);
+}
+.effort-gauge {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.effort-gauge i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.effort-gauge i:nth-child(1) { height: 3px; }
+.effort-gauge i:nth-child(2) { height: 5px; }
+.effort-gauge i:nth-child(3) { height: 7px; }
+.effort-gauge i:nth-child(4) { height: 9px; }
+.effort-gauge i:nth-child(5) { height: 11px; }
+.effort-gauge[data-level="1"] i:nth-child(-n + 1),
+.effort-gauge[data-level="2"] i:nth-child(-n + 2),
+.effort-gauge[data-level="3"] i:nth-child(-n + 3),
+.effort-gauge[data-level="4"] i:nth-child(-n + 4),
+.effort-gauge[data-level="5"] i {
+  opacity: 1;
+}
+.sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* 名次說明浮在數字下方，切換時整列不會跳動。 */
+.tier-wide .cell-metric.net {
+  position: relative;
+}
+.tier-wide .rank-net {
+  position: absolute;
+  inset: 100% 0 auto;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.effort-pop {
+  position: fixed;
+  inset: auto;
+  width: min(392px, calc(100vw - 16px));
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-band);
   background: var(--bg-primary);
   color: var(--text-primary);
+  box-shadow: 0 12px 32px rgba(22, 19, 16, 0.14);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .effort-pop:popover-open {
+    animation: effort-pop-in 160ms var(--ease-fluid);
+  }
+  @keyframes effort-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+.effort-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.effort-picker legend {
+  padding: 0;
+  font: 600 13px/1.4 var(--font-body);
+  color: var(--text-primary);
+}
+.effort-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--efforts), minmax(0, 1fr));
+  margin-top: 8px;
+}
+.effort-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-fluid);
+}
+.effort-col input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
-.tier-wide .effort-select:hover {
-  border-color: var(--accent);
+.effort-net {
+  font: 500 17px/22px var(--font-mono);
+  letter-spacing: -0.04em;
+  color: var(--text-secondary);
 }
-.tier-wide .effort-note {
-  display: block;
-  margin-top: 4px;
+.effort-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 64px;
+  margin: 4px 0 8px;
+  border-bottom: 1px solid var(--line-medium);
+}
+.effort-bars i {
+  width: 13px;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+}
+.effort-bars i:first-child {
+  height: calc(var(--net) * 100%);
+  background: color-mix(in srgb, var(--accent) 45%, var(--bg-primary));
+}
+.effort-bars i:last-child {
+  height: calc(var(--price) * 100%);
+  background: color-mix(in srgb, var(--text-primary) 24%, var(--bg-primary));
+}
+.effort-name {
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 500 12px/18px var(--font-body);
+  color: var(--text-primary);
+}
+.effort-cost {
+  font: 400 11px/16px var(--font-mono);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.effort-col:hover {
+  background: var(--row-hover);
+}
+.effort-col:has(:checked) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-primary));
+}
+.effort-col:has(:checked) .effort-net {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.effort-col:has(:checked) .effort-bars i:first-child {
+  background: var(--accent);
+}
+.effort-col:has(:checked) .effort-bars i:last-child {
+  background: color-mix(in srgb, var(--text-primary) 52%, var(--bg-primary));
+}
+.effort-col:has(:checked) .effort-name {
+  background: var(--pillar-lead-bg);
+  color: var(--pillar-lead-fg);
+}
+.effort-col:has(:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -1px;
+}
+.profile .effort-bars {
+  height: 84px;
+}
+.profile .effort-bars i {
+  width: clamp(14px, 4vw, 26px);
+}
+.effort-pop .effort-key,
+.tier-wide .profile .effort-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 10px 0 0;
   font-size: 12px;
   line-height: 18px;
   color: var(--text-secondary);
 }
-.tier-wide .effort-note[hidden] {
-  display: none;
+.effort-key :is(.key-net, .key-price)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.effort-key .key-price::before {
+  background: color-mix(in srgb, var(--text-primary) 45%, var(--bg-primary));
+}
+.effort-key span:last-child {
+  margin-left: auto;
 }
 .tier-wide .cell-metric .cell-val {
   font-family: var(--font-mono);
@@ -883,24 +1092,14 @@ body:has(dialog[open]) {
   background: var(--bg-primary);
   box-shadow: inset 0 -1px var(--line-medium);
 }
-/* 檔位表只有幾列，不必黏在標題下。用 relative 不用 static：欄名的點擊範圍靠它框在自己這格，否則會蓋住下面的檔位按鈕。 */
-.tier-wide .profile .effort-table thead th {
-  position: relative;
-  top: 0;
+.tier-wide .profile .effort-hint {
+  margin-top: 4px;
+  font-size: 12px;
 }
-.tier-wide .effort-table tbody :is(th, td) {
-  vertical-align: middle;
-}
-.tier-wide .effort-table .is-current > * {
-  background: var(--band-surface);
-}
-.tier-wide .effort-table .compare-chip[aria-pressed="true"] {
-  background: var(--pillar-lead-bg);
-  border-color: transparent;
-  color: var(--pillar-lead-fg);
-}
-.tier-wide .profile .explain ~ [data-effort-panel] {
-  margin-top: 16px;
+.tier-wide .profile .effort-hint ~ [data-effort-panel] {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-subtle);
 }
 .tier-wide .profile .paper-scroll.is-wide {
   overflow-x: auto;
@@ -1001,6 +1200,11 @@ body:has(.compare-drawer:not([hidden])) main {
   padding-bottom: min(60dvh, 520px);
 }
 @media (min-width: 769px) and (max-width: 1179px) {
+  /* 這個寬度短評就在數字正下方，小字改放數字左邊。 */
+  .tier-wide .rank-net {
+    inset: 50% calc(50% + 20px) auto auto;
+    transform: translateY(-50%);
+  }
   .tier-wide .roster-head-row,
   .tier-wide .tier-band {
     grid-template-columns: 58px minmax(0, 1fr);
@@ -1071,8 +1275,11 @@ body:has(.compare-drawer:not([hidden])) main {
   .tier-wide .pin-btn {
     padding: 4px 10px;
   }
-  .tier-wide .effort-select {
-    height: 28px;
+  .tier-wide .effort-btn {
+    padding: 4px 11px;
+  }
+  .tier-wide .rank-net {
+    inset: auto calc(50% + 20px) 5px auto;
   }
   .tier-wide .cell-metric.net {
     grid-column: 3;

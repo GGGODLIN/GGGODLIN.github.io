@@ -1,0 +1,37 @@
+---
+import type { buildScoreboard } from "../data/tier-compare";
+
+interface Props {
+  model: ReturnType<typeof buildScoreboard>["ranking"][number];
+  place: "row" | "profile";
+}
+
+const { model, place } = Astro.props;
+const priceOf = (text: string) => Number(text.replace(/[^\d.]/g, ""));
+const topNet = Math.max(...model.variants.map((v) => v.net));
+const topPrice = Math.max(...model.variants.map((v) => priceOf(v.price)));
+---
+
+<fieldset class="effort-picker" data-effort-picker={model.id}>
+  <legend>推理檔位</legend>
+  <div class="effort-cols" style={`--efforts: ${model.variants.length}`}>
+    {model.variants.map((v) => (
+      <label class="effort-col">
+        <input
+          type="radio"
+          name={`effort-${place}-${model.id}`}
+          value={v.effort}
+          checked={v.main}
+          autocomplete="off"
+          aria-label={`${v.effort}，淨題 ${v.net}，作答 ${v.time}，參考牌價 ${v.price}`}
+        />
+        <span class="effort-net">{v.net}</span>
+        <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(priceOf(v.price) / topPrice).toFixed(3)}`}><i></i><i></i></span>
+        <span class="effort-name">{v.effort}</span>
+        <span class="effort-cost">US${Math.round(priceOf(v.price))}</span>
+        <span class="effort-cost">{v.time}</span>
+      </label>
+    ))}
+  </div>
+  <p class="effort-key"><span class="key-net">淨題</span><span class="key-price">參考牌價</span><span>名次按 {model.setup.effort} 排</span></p>
+</fieldset>

@@ -19,7 +19,7 @@ export function togglePinnedModel(
 type Pattern = [owners: number, count: number];
 type Patterns = Record<string, Pattern[]>;
 
-const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max"];
+export const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max"];
 
 export function buildScoreboard({ papers, models }: typeof tierData) {
   const patterns: Patterns = {};

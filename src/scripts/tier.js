@@ -198,33 +198,56 @@ for (const button of document.querySelectorAll("[data-open]")) {
   });
 }
 // 總榜、詳情和對照欄共用同一個檔位，三處不會各看各的。
-function setEffort(picker, name) {
-  const id = picker.dataset.effortModel;
-  const effort = JSON.parse(picker.dataset.efforts).find((item) => item.effort === name);
+function setEffort(opener, name) {
+  const id = opener.dataset.effortModel;
+  const effort = JSON.parse(opener.dataset.efforts).find((item) => item.effort === name);
   const row = get(`model-${id}`);
-  const profile = get(`profile-${id}`);
   efforts.set(id, effort);
-  picker.value = name;
-  for (const [key, value] of Object.entries(effort.cells))
-    row.querySelector(`.cell-metric.${key} .cell-val`).textContent = value;
-  row.querySelector(".effort-note").hidden = effort.main;
-  for (const panel of profile.querySelectorAll("[data-effort-panel]"))
-    panel.hidden = panel.dataset.effortPanel !== name;
-  for (const button of profile.querySelectorAll("[data-effort-pick]")) {
-    const current = button.dataset.effortPick === name;
-    button.setAttribute("aria-pressed", String(current));
-    button.closest("tr").classList.toggle("is-current", current);
+  opener.querySelector(".effort-now").textContent = name;
+  opener.querySelector(".effort-gauge").dataset.level = effort.level;
+  opener.classList.toggle("is-changed", !effort.main);
+  for (const [key, value] of Object.entries(effort.cells)) {
+    const cell = row.querySelector(`.cell-metric.${key} .cell-val`);
+    if (cell.textContent === value) continue;
+    cell.textContent = value;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      cell.animate({ opacity: [0.2, 1], transform: ["translateY(4px)", "none"] }, { duration: 220, easing: "ease-out" });
   }
+  row.querySelector(".rank-net").hidden = effort.main;
+  for (const panel of get(`profile-${id}`).querySelectorAll("[data-effort-panel]"))
+    panel.hidden = panel.dataset.effortPanel !== name;
+  for (const input of document.querySelectorAll(`[data-effort-picker="${id}"] input`))
+    input.checked = input.value === name;
   if (selected.includes(id)) redraw();
 }
-for (const picker of document.querySelectorAll("[data-effort-model]")) {
-  const profile = get(`profile-${picker.dataset.effortModel}`);
-  picker.addEventListener("change", () => setEffort(picker, picker.value));
-  for (const button of profile.querySelectorAll("[data-effort-pick]"))
-    button.addEventListener("click", () => setEffort(picker, button.dataset.effortPick));
+function placePop(opener, pop) {
+  const box = opener.getBoundingClientRect();
+  // 讓出淨題下方那行小字，切換時看得到排名用的是幾題。
+  const score = opener.closest(".model-row").querySelector(".cell-metric.net").getBoundingClientRect();
+  const bottom = Math.max(box.bottom, score.bottom + 14) + 6;
+  const { width, height } = pop.getBoundingClientRect();
+  // 優先開在下方，右邊正在變的數字才看得到。
+  const below = bottom + height <= innerHeight || box.top < height + 8;
+  pop.style.left = `${Math.max(8, Math.min(box.left, document.documentElement.clientWidth - width - 8))}px`;
+  pop.style.top = `${below ? bottom : box.top - height - 8}px`;
+}
+for (const opener of document.querySelectorAll("[data-effort-model]")) {
+  const id = opener.dataset.effortModel;
+  const pop = get(`effort-pop-${id}`);
+  const follow = () => placePop(opener, pop);
+  pop.addEventListener("toggle", (event) => {
+    const open = event.newState === "open";
+    const change = open ? "addEventListener" : "removeEventListener";
+    window[change]("scroll", follow, { passive: true });
+    window[change]("resize", follow);
+    if (!open) return;
+    follow();
+    pop.querySelector("input:checked").focus({ preventScroll: true });
+  });
+  for (const input of document.querySelectorAll(`[data-effort-picker="${id}"] input`))
+    input.addEventListener("change", () => setEffort(opener, input.value));
+  const profile = get(`profile-${id}`);
   profile.querySelector('a[href="#effort"]').addEventListener("click", () => profile.close());
-  // 瀏覽器回上一頁時可能還原選單，但不會還原旁邊的數字。
-  setEffort(picker, picker.value);
 }
 for (const pin of pins) pin.addEventListener("click", () => select(pin.dataset.pinModel));
 toggle.addEventListener("click", () => collapse(!body.hidden));

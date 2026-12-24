@@ -1,5 +1,6 @@
 ---
 import type { buildScoreboard } from "../data/tier-compare";
+import EffortPicker from "./EffortPicker.astro";
 
 type Board = ReturnType<typeof buildScoreboard>;
 interface Props {
@@ -29,27 +30,8 @@ const resourcesOf = (score: Score) => [
   </div>
   {multiple && (
     <>
-      <div class="paper-scroll">
-        <table class="compare-table paper-table effort-table" aria-label={`${model.display} 各推理檔位成績`}>
-          <thead>
-            <tr>
-              {["推理檔位", "命中", "回歸錯誤", "淨題", "作答時間", "參考牌價"].map((title) => <th scope="col">{title}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {model.variants.map((score) => (
-              <tr class:list={{ "is-current": score.main }}>
-                <th scope="row">
-                  <button type="button" class="compare-chip" data-effort-pick={score.effort} aria-pressed={String(score.main) as "true" | "false"}>{score.effort}</button>
-                </th>
-                <td>{score.hits}</td><td>{score.regressions}</td><td class="net">{score.net}</td>
-                <td>{score.time}</td><td>{score.price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="explain">點檔位，下面的各卷成績和用量會跟著換。名次按 {model.setup.effort} 排；每檔只採計一份作答，幾題的差距可能只是運氣。<a href="#effort">看檔位差在哪</a></p>
+      <EffortPicker model={model} place="profile" />
+      <p class="explain effort-hint">長條各以最高那檔為滿格。每檔只採計一份作答，差幾題可能只是運氣。<a href="#effort">看檔位差在哪</a></p>
     </>
   )}
   {model.variants.map((score) => (
