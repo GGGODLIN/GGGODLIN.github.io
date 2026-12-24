@@ -54,7 +54,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 17);
+  assert.equal(insights.length, 18);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -74,9 +74,39 @@ test("every model lists the tool, reasoning effort and runtime it answered with"
     assert.equal(m.setup.runtime, m.setup.tool === "Antigravity CLI" ? "macOS 沙盒" : "Linux 容器", m.name);
   }
   const profile = readFileSync(new URL("../src/components/TierProfile.astro", import.meta.url), "utf8");
-  assert.match(profile, /model\.setup\.tool[\s\S]*model\.setup\.effort[\s\S]*model\.setup\.runtime/);
+  assert.match(profile, /model\.setup\.tool[\s\S]*score\.effort[\s\S]*model\.setup\.runtime/);
   assert.match(page, /<strong>作答設定<\/strong>[^<]*不開子代理[^<]*斷網的容器/);
   assert.doesNotMatch(page, /工具與推理設定不盡相同/);
+});
+
+test("effort variants keep the ranking on the default effort and match the effort story", () => {
+  const { ranking } = buildScoreboard(data);
+  for (const m of ranking) {
+    const main = m.variants.filter((v) => v.main);
+    assert.equal(main.length, 1, m.name);
+    assert.deepEqual([main[0].effort, main[0].net, main[0].unique], [m.setup.effort, m.net, m.unique], m.name);
+  }
+  const { variants } = ranking.find((m) => m.name === "Opus 5.6")!;
+  assert.deepEqual(variants.map((v) => v.effort), ["low", "medium", "high", "xhigh", "max"]);
+  assert.deepEqual(variants.map((v) => v.net), [70, 69, 73, 76, 82]);
+  const story = insights.find((s) => s.id === "effort")!;
+  assert.deepEqual(story.rows, variants.map((v) =>
+    [v.effort, v.net, v.time, v.price.replace("US$", "")].map(String)));
+
+  const solved = variants.map((v) => new Set(v.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`))));
+  const [low, , , xhigh, max] = solved;
+  const shared = (a: Set<string>, b: Set<string>) => [...a].filter((id) => b.has(id)).length;
+  assert.deepEqual([shared(low, max), max.size - shared(low, max)], [74, 15]);
+  assert.deepEqual([variants[4].gained, variants[4].lost], [max.size - shared(xhigh, max), xhigh.size - shared(xhigh, max)]);
+  assert.equal([...low].filter((id) => solved.every((s) => s.has(id))).length, 61);
+
+  // 難題：榜上最多三款修到。
+  const owners = new Map<string, number>();
+  for (const m of ranking) for (const r of m.runs) for (const id of r.hits) {
+    owners.set(`${r.paper}:${id}`, (owners.get(`${r.paper}:${id}`) ?? 0) + 1);
+  }
+  const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
+  assert.deepEqual([hard.length, hard.filter((id) => low.has(id)).length, hard.filter((id) => max.has(id)).length], [30, 0, 4]);
 });
 
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字
@@ -171,7 +201,7 @@ test("a profile table too wide for its frame scrolls on its own instead of the w
   const script = readFileSync(new URL("../src/scripts/tier.js", import.meta.url), "utf8");
   assert.match(styles(), /\.tier-wide \.profile \.paper-scroll\.is-wide\s*\{\s*overflow-x:\s*auto;/);
   assert.match(script, /wrap\.classList\.toggle\("is-wide", wrap\.firstElementChild\.offsetWidth > wrap\.clientWidth\);/);
-  assert.match(script, /headSize\.observe\(profile\.querySelector\("\.paper-table"\)\);/);
+  assert.match(script, /for \(const table of profile\.querySelectorAll\("\.paper-table"\)\) headSize\.observe\(table\);/);
 });
 
 test("links that already draw a text underline drop the site-wide hover border so only one line shows", () => {

@@ -760,6 +760,39 @@ html {
   font-size: 12px;
   white-space: nowrap;
 }
+.tier-wide .cell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+.tier-wide .cell-actions .pin-btn {
+  margin-top: 0;
+}
+.tier-wide .effort-select {
+  font: 500 12px/18px var(--font-body);
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-inner);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.tier-wide .effort-select:hover {
+  border-color: var(--accent);
+}
+.tier-wide .effort-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.tier-wide .effort-note[hidden] {
+  display: none;
+}
 .tier-wide .cell-metric .cell-val {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -849,6 +882,25 @@ body:has(dialog[open]) {
   z-index: 1;
   background: var(--bg-primary);
   box-shadow: inset 0 -1px var(--line-medium);
+}
+/* 檔位表只有幾列，不必黏在標題下。用 relative 不用 static：欄名的點擊範圍靠它框在自己這格，否則會蓋住下面的檔位按鈕。 */
+.tier-wide .profile .effort-table thead th {
+  position: relative;
+  top: 0;
+}
+.tier-wide .effort-table tbody :is(th, td) {
+  vertical-align: middle;
+}
+.tier-wide .effort-table .is-current > * {
+  background: var(--band-surface);
+}
+.tier-wide .effort-table .compare-chip[aria-pressed="true"] {
+  background: var(--pillar-lead-bg);
+  border-color: transparent;
+  color: var(--pillar-lead-fg);
+}
+.tier-wide .profile .explain ~ [data-effort-panel] {
+  margin-top: 16px;
 }
 .tier-wide .profile .paper-scroll.is-wide {
   overflow-x: auto;
@@ -1017,8 +1069,10 @@ body:has(.compare-drawer:not([hidden])) main {
     font-size: 15px;
   }
   .tier-wide .pin-btn {
-    margin-top: 6px;
     padding: 4px 10px;
+  }
+  .tier-wide .effort-select {
+    height: 28px;
   }
   .tier-wide .cell-metric.net {
     grid-column: 3;

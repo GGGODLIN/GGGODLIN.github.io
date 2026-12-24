@@ -4,6 +4,8 @@ import data from "../src/data/tier-table.json" with { type: "json" };
 import {
   MAX_PINNED_MODELS,
   buildScoreboard,
+  commonOf,
+  coverageOf,
   createTeams,
   togglePinnedModel,
 } from "../src/data/tier-compare.ts";
@@ -58,4 +60,17 @@ test("different papers never share question ids; team coverage ignores regressio
   assert.equal(bestFor(full, 2)[0].total, 101);
   assert.ok(bestFor(full, 2).every(({ mask }) => mask & 2));
   assert.deepEqual(bestFor(0, 0), []);
+});
+
+test("compare patterns score each effort on its own and agree with the team table at default effort", () => {
+  const { ranking, patterns, comparePatterns, total } = buildScoreboard(data);
+  const { coverage, commonTo } = createTeams(patterns, data.models.length);
+  assert.equal(comparePatterns.reduce((sum, [, count]) => sum + count, 0), total);
+  for (const m of ranking) for (const v of m.variants) {
+    assert.equal(coverageOf(v.bit, comparePatterns), v.hits, `${m.name} ${v.effort}`);
+  }
+  for (const team of [7, 9, 0b10011, 0b110000]) {
+    assert.equal(coverageOf(team, comparePatterns), coverage[team]);
+    assert.equal(commonOf(team, comparePatterns), commonTo(team));
+  }
 });

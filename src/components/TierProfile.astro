@@ -9,14 +9,16 @@ interface Props {
 }
 
 const { model, topics, total } = Astro.props;
-const where = model.exclusive.map(({ name, count }) => `${name} ${count} 題`).join("、");
-const resources = [
-  ["作答時間", model.time],
-  ["單卷中位數", model.median],
-  ["參考牌價", model.price],
-  ["總輸入", model.input],
-  ["其中讀快取", model.cached],
-  ["輸出", model.output],
+const multiple = model.variants.length > 1;
+type Score = Props["model"]["variants"][number];
+const whereOf = (score: Score) => score.exclusive.map(({ name, count }) => `${name} ${count} 題`).join("、");
+const resourcesOf = (score: Score) => [
+  ["作答時間", score.time],
+  ["單卷中位數", score.median],
+  ["參考牌價", score.price],
+  ["總輸入", score.input],
+  ["其中讀快取", score.cached],
+  ["輸出", score.output],
 ];
 ---
 
@@ -25,48 +27,79 @@ const resources = [
     <h3 id={`title-${model.id}`}>{model.display}</h3>
     <form method="dialog"><button class="compare-chip" autofocus>關閉</button></form>
   </div>
-  <p class="headline">
-    <strong>{model.tier} 級，換算<span data-term="百分制">百分制</span>為 {(model.net * 100 / total).toFixed(1)} 分。</strong>{model.example}
-  </p>
-  <p class="explain">{where ? `這次只有它命中的題目：${where}。` : "它命中的每一題，至少還有另一款模型也修對。"}</p>
-  <p class="explain">作答設定：{model.setup.tool}｜推理 {model.setup.effort}｜{model.setup.runtime}</p>
-  <div class="paper-scroll">
-    <table class="compare-table paper-table" aria-label={`${model.display} 各卷成績`}>
-      <thead>
-        <tr>
-          <th scope="col">考卷</th><th scope="col">題數</th><th scope="col">命中</th>
-          <th scope="col">回歸錯誤</th><th scope="col">淨題</th>
-          <th scope="col" class="lines">增刪行數</th><th scope="col">耗時</th>
-        </tr>
-      </thead>
-      <tbody>
-        {model.runs.map((run, i) => (
-          <tr data-paper={run.paper}>
-            <th scope="row">{run.paper}</th>
-            <td>{topics[i].size}</td><td>{run.hits.length}</td><td>{run.regressions}</td>
-            <td class="net">{run.hits.length - run.regressions}</td>
-            <td class="lines">{run.lines.toLocaleString("en-US")}</td><td>{run.time ? `${run.time} 分` : "未列"}</td>
-          </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">合計</th>
-          <td>{total}</td><td>{model.hits}</td><td>{model.regressions}</td>
-          <td class="net">{model.net}</td>
-          <td class="lines">{model.lines.toLocaleString("en-US")}</td><td>{model.time}</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-  <p class="explain">
-    九卷共增刪 {model.lines.toLocaleString("en-US")} 行。{model.regressions === 0
-      ? "這次沒有測出回歸錯誤。"
-      : `${model.regressions} 項回歸錯誤中，${model.compound} 項來自跨步驟測試。`}{model.compound > 0 && "若卡在同一個步驟，多項回歸錯誤可能源自同一個問題。"}
-  </p>
-  <h4>九卷用量</h4>
-  <dl class="costs">
-    {resources.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-  </dl>
+  {multiple && (
+    <>
+      <div class="paper-scroll">
+        <table class="compare-table paper-table effort-table" aria-label={`${model.display} 各推理檔位成績`}>
+          <thead>
+            <tr>
+              {["推理檔位", "命中", "回歸錯誤", "淨題", "作答時間", "參考牌價"].map((title) => <th scope="col">{title}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {model.variants.map((score) => (
+              <tr class:list={{ "is-current": score.main }}>
+                <th scope="row">
+                  <button type="button" class="compare-chip" data-effort-pick={score.effort} aria-pressed={String(score.main) as "true" | "false"}>{score.effort}</button>
+                </th>
+                <td>{score.hits}</td><td>{score.regressions}</td><td class="net">{score.net}</td>
+                <td>{score.time}</td><td>{score.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="explain">點檔位，下面的各卷成績和用量會跟著換。名次按 {model.setup.effort} 排；每檔只採計一份作答，幾題的差距可能只是運氣。<a href="#effort">看檔位差在哪</a></p>
+    </>
+  )}
+  {model.variants.map((score) => (
+    <div data-effort-panel={score.effort} hidden={!score.main}>
+      <p class="headline">
+        <strong>{score.main ? `${model.tier} 級` : `推理 ${score.effort}`}，換算<span data-term="百分制">百分制</span>為 {(score.net * 100 / total).toFixed(1)} 分。</strong>{score.main
+          ? model.example
+          : `跟排名採計的 ${model.setup.effort} 相比，多修到 ${score.gained} 題，少修到 ${score.lost} 題。`}
+      </p>
+      <p class="explain">{score.unique ? `這次只有它命中的題目：${whereOf(score)}。` : "它命中的每一題，至少還有另一款模型也修對。"}</p>
+      <p class="explain">作答設定：{model.setup.tool}｜推理 {score.effort}｜{model.setup.runtime}</p>
+      <div class="paper-scroll">
+        <table class="compare-table paper-table" aria-label={`${model.display}${multiple ? ` 推理 ${score.effort}` : ""} 各卷成績`}>
+          <thead>
+            <tr>
+              <th scope="col">考卷</th><th scope="col">題數</th><th scope="col">命中</th>
+              <th scope="col">回歸錯誤</th><th scope="col">淨題</th>
+              <th scope="col" class="lines">增刪行數</th><th scope="col">耗時</th>
+            </tr>
+          </thead>
+          <tbody>
+            {score.runs.map((run, i) => (
+              <tr data-paper={run.paper}>
+                <th scope="row">{run.paper}</th>
+                <td>{topics[i].size}</td><td>{run.hits.length}</td><td>{run.regressions}</td>
+                <td class="net">{run.hits.length - run.regressions}</td>
+                <td class="lines">{run.lines.toLocaleString("en-US")}</td><td>{run.time ? `${run.time} 分` : "未列"}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">合計</th>
+              <td>{total}</td><td>{score.hits}</td><td>{score.regressions}</td>
+              <td class="net">{score.net}</td>
+              <td class="lines">{score.lines.toLocaleString("en-US")}</td><td>{score.time}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="explain">
+        九卷共增刪 {score.lines.toLocaleString("en-US")} 行。{score.regressions === 0
+          ? "這次沒有測出回歸錯誤。"
+          : `${score.regressions} 項回歸錯誤中，${score.compound} 項來自跨步驟測試。`}{score.compound > 0 && "若卡在同一個步驟，多項回歸錯誤可能源自同一個問題。"}
+      </p>
+      <h4>九卷用量</h4>
+      <dl class="costs">
+        {resourcesOf(score).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  ))}
   <p class="explain">1M＝100 萬 token。按<a rel="noreferrer" href={model.rateSource}>公開牌價</a>換算，非實際帳單。{model.rateNote}</p>
 </dialog>

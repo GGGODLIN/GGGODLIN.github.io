@@ -12,22 +12,23 @@ import TierProfile from "../components/TierProfile.astro";
 import data from "../data/tier-table.json";
 import { buildScoreboard, MAX_PINNED_MODELS } from "../data/tier-compare";
 
-const { ranking, topics, patterns, total } = buildScoreboard(data);
+const { ranking, topics, patterns, comparePatterns, total } = buildScoreboard(data);
 const tiers = [...new Set(ranking.map((m) => m.tier))];
 const topTier = ranking.filter((m) => m.tier === "S");
 const maskOf = (models: typeof ranking) => models.reduce((mask, m) => mask | m.bit, 0);
 // 括號附註黏住前一個字，窄欄換行時才不會只剩「（1214）」掉到下一行。
 const splitTail = (name: string) => name.match(/^(.*\s)(\S+（[^）]*）)$/)?.slice(1) ?? [name];
 type Model = (typeof ranking)[number];
-const columns: [string, string, (model: Model) => string | number][] = [
+type Score = Model["variants"][number];
+const columns: [string, string, (score: Score) => string | number][] = [
   ["net", "淨題", (m) => m.net],
   ["hit", "命中", (m) => m.hits],
   ["alert", "回歸錯誤", (m) => m.regressions],
   ["only", "獨家", (m) => m.unique],
   ["diff", "增刪行數", (m) => m.lines.toLocaleString("en-US")],
   ["time", "九卷耗時", (m) => m.time],
-  ["note", "我的觀察", (m) => m.review],
 ];
+const cellsOf = (score: Score) => Object.fromEntries(columns.map(([key, , value]) => [key, String(value(score))]));
 
 const pageTitle = `${data.title} — gggodlin`;
 const pageDescription = `這輪測試把 ${total} 個歷史 bug 放進 ${topics.length} 個真實專案，讓 ${ranking.length} 款模型自己找、自己修，最後按扣除回歸錯誤後的淨題數分級。`;
@@ -97,7 +98,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
           <details class="reading-guide" id="guide">
             <summary><span>這張表怎麼讀</span><span class="guide-toggle" aria-hidden="true"></span></summary>
             <dl class="guide-grid">
-              <div><dt>模型拿到什麼？</dt><dd>每個專案是一卷。模型只知道該查的範圍，不知道錯在哪裡；交卷後才跑隱藏測試，該題要求的測試全過才算命中。每款每卷只採計一份作答。</dd></div>
+              <div><dt>模型拿到什麼？</dt><dd>每個專案是一卷。模型只知道該查的範圍，不知道錯在哪裡；交卷後才跑隱藏測試，該題要求的測試全過才算命中。每款每卷只採計一份作答；能切換推理檔位的模型，每個檔位各採計一份，名次和其他統計都用預設檔位。</dd></div>
               <div><dt>一題值幾分？</dt><dd>每題等值。九卷命中總數減去回歸錯誤，就是淨題數，單卷扣完可能是負數。總分＝淨題 ÷ 177 × 100，滿分代表 177 題全中且零回歸錯誤。</dd></div>
               <div><dt>四條測試失敗，扣幾題？</dt><dd>看影響到幾種功能。例如同日、同月、跨月和跨年都顯示錯日期，這四條測試檢查的是同一個日期區間格式，這一卷就只扣一次；不同卷則分開計算。</dd></div>
               <div><dt>回歸錯誤是怎麼認定的？</dt><dd>原本正常的功能，修改後沒通過檢查，就按功能計一次。這批 214 項回歸錯誤裡有 67 項來自跨步驟測試；同一個問題可能連累好幾項功能，所以項數不等於獨立 bug 數。另有 8 項無法定位，沒有扣分。</dd></div>
@@ -106,7 +107,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
             </dl>
           </details>
           <div class="roster-intro">
-            <span><strong>淨題＝命中－回歸錯誤</strong><span class="hint">滑過或點欄名看說明，點模型看各卷成績與用量。</span></span>
+            <span><strong>淨題＝命中－回歸錯誤</strong><span class="hint">滑過或點欄名看說明，點模型看各卷成績與用量。有推理選單的，可以切換檔位看成績。</span></span>
             <nav aria-label="榜單導讀">
               <a class="bridge-link" href="#papers">九卷考什麼</a>
               <a class="bridge-link" href="#report">跨模型解讀</a>
@@ -120,6 +121,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                 <div class="rh-cols cols-total" role="none">
                   <div class="rh-col model" role="columnheader">模型</div>
                   {columns.map(([key, label]) => <div class={`rh-col ${key}`} role="columnheader">{label}</div>)}
+                  <div class="rh-col note" role="columnheader">我的觀察</div>
                 </div>
               </div>
             </div>
@@ -133,17 +135,34 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                   <div class="tier-pillar" aria-hidden="true"><span class="pillar-label">{tier}</span></div>
                   <div class="band-rows" role="none">
                     {ranking.filter((m) => m.tier === tier).map((m) => (
-                      <div class="model-row cols-total" id={`model-${m.id}`} data-model={m.name} role="row">
+                      <div class="model-row cols-total" id={`model-${m.id}`} data-model={m.name} data-rank-effort={m.setup.effort} role="row">
                         <span class="sr-tier-cell" role="cell">{tier}</span>
                         <div class="cell-model" role="rowheader">
                           <button type="button" class="model-name" data-open={`profile-${m.id}`} aria-haspopup="dialog" aria-controls={`profile-${m.id}`}>{splitTail(m.display).map((part, i) => (i ? <span class="name-keep">{part}</span> : part))}</button>
-                          <button type="button" class="pin-btn" data-pin-model={m.id} aria-label={`對照 ${m.display}`} aria-pressed="false">＋ 對照</button>
+                          <div class="cell-actions">
+                            <button type="button" class="pin-btn" data-pin-model={m.id} aria-label={`對照 ${m.display}`} aria-pressed="false">＋ 對照</button>
+                            {m.variants.length > 1 && (
+                              <select
+                                class="effort-select"
+                                data-effort-model={m.id}
+                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, bit: v.bit, cells: cellsOf(v) })))}
+                                aria-label={`${m.display} 的推理檔位`}
+                                autocomplete="off"
+                              >
+                                {m.variants.map((v) => <option value={v.effort} selected={v.main}>推理 {v.effort}</option>)}
+                              </select>
+                            )}
+                          </div>
+                          {m.variants.length > 1 && <span class="effort-note" hidden>名次按 {m.setup.effort} 排</span>}
                         </div>
                         {columns.map(([key, label, value]) => (
-                          <div class={`${key === "note" ? "cell-note" : "cell-metric"} ${key}`} role="cell" data-label={label}>
-                            <span class="cell-val">{value(m)}</span>
+                          <div class={`cell-metric ${key}`} role="cell" data-label={label}>
+                            <span class="cell-val">{value(m.variants.find((v) => v.main)!)}</span>
                           </div>
                         ))}
+                        <div class="cell-note note" role="cell" data-label="我的觀察">
+                          <span class="cell-val">{m.review}</span>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -178,7 +197,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
 
         <TierInsights />
 
-        <section class="tier-section" id="teams" aria-labelledby="team-title" data-patterns={JSON.stringify(patterns)} data-total={total}>
+        <section class="tier-section" id="teams" aria-labelledby="team-title" data-patterns={JSON.stringify(patterns)} data-compare-patterns={JSON.stringify(comparePatterns)} data-total={total}>
           <div class="section-head">
             <h3 id="team-title">手上已經有這幾款，再加誰能補回最多題？</h3>
             <p class="lead">勾選你目前在用的模型，看還有誰能補到漏掉的題目。同一題只算一次，這裡只計命中數，不扣回歸錯誤，也不假設程式碼能直接合併。</p>

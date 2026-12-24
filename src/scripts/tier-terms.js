@@ -1,6 +1,7 @@
 const glossary = {
   Tier: "這批模型的相對分級，由 S 到 C 排列。同級內依淨題由多到少排序，並非固定的及格標準。",
   模型: "本輪參賽的模型與版本。點選總榜裡的名稱，就能查看它每一卷的成績與用量。",
+  推理檔位: "模型作答時可以想多久的設定，由 low 到 max 依序調高。檔位越高，通常花的時間和用量越多，成績不一定跟著變好。",
   淨題: "命中題數減去回歸錯誤項數，扣完可能是負數。例如命中 10 題、測出 2 項回歸錯誤，淨題就是 8。",
   命中: "一道題要求的隱藏測試全部通過才算命中一次。這個數字尚未扣除回歸錯誤。",
   回歸錯誤:
@@ -46,6 +47,7 @@ glossary["全場獨家命中"] = glossary["獨家"];
 glossary["作答時間"] = glossary["九卷耗時"];
 glossary["牌價 USD"] = glossary["參考牌價"];
 glossary["合計"] = glossary["合計命中"];
+glossary["檔位"] = glossary["推理檔位"];
 for (const row of document.querySelectorAll("[data-topic]")) {
   const name = row.dataset.topic;
   const topic = `${row.cells[0].querySelector("span").textContent}，${row.cells[1].textContent}。${row.cells[2].textContent}`;

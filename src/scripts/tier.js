@@ -1,8 +1,9 @@
-import { createTeams, coverageOf, MAX_PINNED_MODELS, togglePinnedModel } from "../data/tier-compare";
+import { commonOf, createTeams, coverageOf, MAX_PINNED_MODELS, togglePinnedModel } from "../data/tier-compare";
 import { annotate } from "./tier-terms.js";
 
 const get = (id) => document.getElementById(id);
 const patterns = JSON.parse(get("teams").dataset.patterns);
+const comparePatterns = JSON.parse(get("teams").dataset.comparePatterns);
 const questionCount = Number(get("teams").dataset.total);
 const members = [...document.querySelectorAll('[name="member"]')];
 const labels = members.map((el) => el.parentElement.textContent.trim());
@@ -31,6 +32,10 @@ const toggle = get("compare-toggle");
 const pins = [...document.querySelectorAll("[data-pin-model]")];
 let selected = [];
 
+// 每款目前看的檔位；沒有選單的模型不在裡面，一律用預設成績。
+const efforts = new Map();
+const compareBit = (id) => efforts.get(id)?.bit ?? bits[Number(id) - 1];
+
 // 對照欄直接讀取總榜和逐卷表，避免三處各自保留不同批次的成績。
 function readColumn(id) {
   const row = get(`model-${id}`);
@@ -39,19 +44,22 @@ function readColumn(id) {
     cell.classList.contains("only") ? "全場獨家命中" : cell.dataset.label,
     cell.querySelector(".cell-val").textContent,
   ]);
-  const resources = [...detail.querySelectorAll(".costs div")].map((item) => [
+  const panel = detail.querySelector("[data-effort-panel]:not([hidden])");
+  const effort = efforts.get(id);
+  const tier = row.querySelector(".sr-tier-cell").textContent;
+  const resources = [...panel.querySelectorAll(".costs div")].map((item) => [
     item.querySelector("dt").textContent,
     item.querySelector("dd").textContent,
   ]);
-  const papers = [...detail.querySelectorAll("[data-paper]")].map((item) => [
+  const papers = [...panel.querySelectorAll("[data-paper]")].map((item) => [
     `${item.dataset.paper}淨題`,
     item.querySelector(".net").textContent,
   ]);
   return {
     id,
-    name: row.dataset.model,
+    name: effort ? `${row.dataset.model}（${effort.effort}）` : row.dataset.model,
     values: [
-      ["Tier", row.querySelector(".sr-tier-cell").textContent],
+      ["Tier", effort && !effort.main ? `${tier}（按 ${row.dataset.rankEffort}）` : tier],
       ...fields,
       ...resources,
       ...papers,
@@ -123,14 +131,15 @@ function redraw() {
   } else {
     const legend = document.createElement("p");
     legend.className = "compare-hint";
-    const team = selectedBits(selected);
+    const team = selected.reduce((mask, id) => mask | compareBit(id), 0);
+    const hitsOf = (mask) => coverageOf(mask, comparePatterns);
     legend.append(
-      annotate(textNode("span", `這 ${selected.length} 款合計命中 ${coverage[team]} 題`), "合計命中"),
-      annotate(textNode("span", `，其中 ${commonTo(team)} 題每款都命中`), "共同命中"),
+      annotate(textNode("span", `這 ${selected.length} 款合計命中 ${hitsOf(team)} 題`), "合計命中"),
+      annotate(textNode("span", `，其中 ${commonOf(team, comparePatterns)} 題每款都命中`), "共同命中"),
       "。只合計不同題目，未扣回歸錯誤，也未合併程式碼。",
     );
     for (const column of columns) {
-      const own = coverage[team] - coverage[team ^ bits[Number(column.id) - 1]];
+      const own = hitsOf(team) - hitsOf(team ^ compareBit(column.id));
       column.values.splice(6, 0, ["這組獨有命中", String(own)]);
     }
     body.append(legend, compare(columns), textNode("p", "1M＝100 萬 token。參考牌價不代表實際帳單。"));
@@ -164,14 +173,14 @@ const headSize = new ResizeObserver((entries) => {
     profile.style.setProperty("--profile-head", `${profile.querySelector(".compare-head").offsetHeight}px`);
     // 表格比外框寬時（約 280px 以下或系統字放大）改回只讓表格自己橫向捲動，
     // 否則整個彈窗連同關閉鈕會一起橫捲；這時表頭不黏，跟原本一樣。
-    const wrap = profile.querySelector(".paper-scroll");
-    wrap.classList.toggle("is-wide", wrap.firstElementChild.offsetWidth > wrap.clientWidth);
+    for (const wrap of profile.querySelectorAll(".paper-scroll"))
+      wrap.classList.toggle("is-wide", wrap.firstElementChild.offsetWidth > wrap.clientWidth);
   }
 });
 for (const button of document.querySelectorAll("[data-open]")) {
   const profile = get(button.dataset.open);
   headSize.observe(profile.querySelector(".compare-head"));
-  headSize.observe(profile.querySelector(".paper-table"));
+  for (const table of profile.querySelectorAll(".paper-table")) headSize.observe(table);
   button.addEventListener("click", () => {
     profile.showModal();
     profile.scrollTop = 0;
@@ -187,6 +196,35 @@ for (const button of document.querySelectorAll("[data-open]")) {
     )
       profile.close();
   });
+}
+// 總榜、詳情和對照欄共用同一個檔位，三處不會各看各的。
+function setEffort(picker, name) {
+  const id = picker.dataset.effortModel;
+  const effort = JSON.parse(picker.dataset.efforts).find((item) => item.effort === name);
+  const row = get(`model-${id}`);
+  const profile = get(`profile-${id}`);
+  efforts.set(id, effort);
+  picker.value = name;
+  for (const [key, value] of Object.entries(effort.cells))
+    row.querySelector(`.cell-metric.${key} .cell-val`).textContent = value;
+  row.querySelector(".effort-note").hidden = effort.main;
+  for (const panel of profile.querySelectorAll("[data-effort-panel]"))
+    panel.hidden = panel.dataset.effortPanel !== name;
+  for (const button of profile.querySelectorAll("[data-effort-pick]")) {
+    const current = button.dataset.effortPick === name;
+    button.setAttribute("aria-pressed", String(current));
+    button.closest("tr").classList.toggle("is-current", current);
+  }
+  if (selected.includes(id)) redraw();
+}
+for (const picker of document.querySelectorAll("[data-effort-model]")) {
+  const profile = get(`profile-${picker.dataset.effortModel}`);
+  picker.addEventListener("change", () => setEffort(picker, picker.value));
+  for (const button of profile.querySelectorAll("[data-effort-pick]"))
+    button.addEventListener("click", () => setEffort(picker, button.dataset.effortPick));
+  profile.querySelector('a[href="#effort"]').addEventListener("click", () => profile.close());
+  // 瀏覽器回上一頁時可能還原選單，但不會還原旁邊的數字。
+  setEffort(picker, picker.value);
 }
 for (const pin of pins) pin.addEventListener("click", () => select(pin.dataset.pinModel));
 toggle.addEventListener("click", () => collapse(!body.hidden));
