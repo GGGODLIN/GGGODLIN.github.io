@@ -1,0 +1,328 @@
+---
+import "../../styles/global.css";
+import "../../styles/tier.css";
+import ThemeBoot from "../../components/ThemeBoot.astro";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
+import Nav from "../../components/Nav.astro";
+import TierTabs from "../../components/TierTabs.astro";
+import Analytics from "../../components/Analytics.astro";
+import SocialImage from "../../components/SocialImage.astro";
+import data from "../../data/tier-pr-review.json";
+import hunt from "../../data/tier-table.json";
+import { buildScoreboard } from "../../data/tier-compare";
+
+const { ranking, total } = buildScoreboard(hunt);
+const rows = data.models.map((model, i) => ({
+  ...model,
+  rank: i + 1,
+  percent: (100 * model.hits / data.issues).toFixed(1),
+  hunt: ranking.find((entry) => entry.name === model.name),
+}));
+const pageTitle = `PR Review｜${hunt.title} — gggodlin`;
+const pageDescription = `我讓 ${rows.length} 款模型審查同一批 ${data.prs} 份 PR，看它們能從程式改動中找出幾個會影響使用者的問題。`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const rssURL = new URL("rss.xml", Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-Hant" data-theme="anthropic-warm" data-mode="light" data-user-mode="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="gggodlin" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <SocialImage />
+    <link rel="alternate" type="application/rss+xml" title="gggodlin" href={rssURL} />
+    <ThemeBoot />
+  </head>
+  <body>
+    <main class="container">
+      <div class="tier-wide">
+        <header class="masthead">
+          <h1><a href="/">GGGODLIN</a></h1>
+          <Nav />
+        </header>
+        <header class="page-head">
+          <h2>{hunt.title}</h2>
+          <TierTabs />
+          <span class="meta">更新於 <time datetime={data.updated}>{data.updated}</time></span>
+          <ThemeSwitcher />
+        </header>
+
+        <section class="tier-section" id="rank" aria-labelledby="heading">
+          <div class="section-head">
+            <h3 id="heading">PR Review 總榜</h3>
+            <p class="lead">我把同樣的 {data.prs} 份真實 PR 交給 {rows.length} 款模型。合併之後，原本能用的功能有哪些會出錯？我只要它們指出問題，不用動手修。</p>
+          </div>
+          <details class="reading-guide" id="guide">
+            <summary><span>這張表怎麼讀</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+            <dl class="guide-grid">
+              <div><dt>為什麼同一份 PR 要審兩次？</dt><dd>我把原版和修正版分開交給模型審查，只算原版找到的問題。如果修正版已經修好，模型卻還報同一個錯，就取消這次命中。只修了一部分或問題仍在，重報不扣分。</dd></div>
+              <div><dt>怎樣算抓到一個問題？</dt><dd>模型得講清楚什麼情況會出錯、會造成什麼後果，而且問題得是這次改動引入或加重的。同一個根因就算拆成三條，也只算一次。證據不足的意見先擱著，不算誤報。</dd></div>
+              <div><dt>79 個問題從哪裡來？</dt><dd>我把歷次審查抓到的問題逐一核實，再合併重複的項目。這批模型合計抓到 75 個，還有 4 個這次沒有任何一款命中。往後如果找到其他經得起核對的問題，分母也會跟著增加。</dd></div>
+              <div><dt>為什麼只比 16 份？</dt><dd>整套題庫有 18 份 PR、92 個已知問題，其中 2 份有模型缺卷。排名只採計每款都交齊原版和修正版答案的 16 份。其中一份目前沒有已知問題，所以最多能在 15 份 PR 命中。</dd></div>
+              <div><dt>獨家和實務分會影響名次嗎？</dt><dd>排名只看命中數。只有一款抓到的問題算「獨家」，不額外加分。實務分另外算：一般問題給 1 分，影響輕微的給 0.5 分。這張表看模型找到多少問題，沒有計算審查意見的準確率。</dd></div>
+              <div><dt>誰判斷報得對不對？</dt><dd>我先把答卷匿名，交給 GPT-6.2 Sol（xhigh）判讀，再對照程式碼複核。Opus 5.5 和 Helium 沿用各自的判定。DeepSeek 1214 只列初判，沒有實務分。評審的判斷會影響結果，跟 Bug Hunt 直接跑隱藏測試不同。</dd></div>
+            </dl>
+          </details>
+          <div class="roster-intro">
+            <strong>按命中數排名，共 {data.issues} 個已知問題</strong>
+            <nav aria-label="榜單導讀">
+              <a class="bridge-link" href="#report">跨模型解讀</a>
+              <a class="bridge-link" href="#both">兩榜對照</a>
+            </nav>
+          </div>
+          <div class="scores" role="table" aria-labelledby="heading">
+            <div class="score labels" role="row">
+              {['名次', '模型與作答設定', `命中 / ${data.issues}`, '實務分', '獨家', '有命中的 PR', '我的觀察'].map((label) => <span role="columnheader">{label}</span>)}
+            </div>
+            {rows.map((model) => (
+              <div class="score result" role="row" data-model={model.name}>
+                <span class="place" role="cell">{model.rank}</span>
+                <div class="model" role="rowheader">
+                  <strong>{model.hunt?.display ?? model.name}</strong>
+                  <small>{model.setup}</small>
+                </div>
+                <div class="hits" role="cell" title={`${model.name} 命中 ${model.hits} / ${data.issues}（${model.percent}%）`}>
+                  <strong>{model.hits}</strong>
+                  <span class="track" aria-hidden="true"><span style={{ width: `${100 * model.hits / data.issues}%` }}></span></span>
+                  <small>{model.percent}%</small>
+                </div>
+                <span class="points" role="cell"><span class="mobile" aria-hidden="true">實務分 </span>{model.points ?? '初判'}</span>
+                <span class="unique" role="cell"><span class="mobile" aria-hidden="true">獨家 </span>{model.unique}</span>
+                <span class="coverage" role="cell"><span class="mobile" aria-hidden="true">命中 PR </span>{model.covered} / {data.prs}</span>
+                <span class="review" role="cell">{model.review}</span>
+              </div>
+            ))}
+          </div>
+          <p class="notes">這 16 份 PR 裡，Neon 有 15 份用命令列（xhigh），1 份用 Gemini 桌面版。桌面版審查原版和修正版都沒報問題。這一份只能確認選單顯示 Neon，無法核實後端型號、推理強度和每次讀了哪些檔案。</p>
+        </section>
+
+        <section class="tier-section" id="report" aria-labelledby="report-heading">
+          <div class="section-head">
+            <h3 id="report-heading">跨模型解讀</h3>
+            <p class="lead">我把審查意見按問題排在一起。兩款模型同樣抓到 6 個，講的是同一批錯嗎？如果把兩份都讀完，還漏了什麼？</p>
+          </div>
+          <details class="reading-guide story-menu">
+            <summary><span>挑一篇看（6 篇）</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+            <nav aria-label="跨模型解讀目錄">
+              <a href="#same-pr">同一份 PR，各抓到 6 個，重疊幾個？</a>
+              <a href="#gap">第一名多抓的 32 個問題，差在哪裡？</a>
+              <a href="#overlap">讀過 Astra，第二份該看誰？</a>
+              <a href="#sensitivity">第三和第四名，少算一份就會對調嗎？</a>
+              <a href="#missed">11 款模型都漏了什麼？</a>
+              <a href="#both">會修程式，也看得出別人改錯哪裡嗎？</a>
+            </nav>
+          </details>
+          <div class="essay">
+            <div class="story" id="same-pr">
+              <div class="reading-copy">
+                <h4>同一份 PR，各抓到 6 個，只有 3 個相同</h4>
+                <p>有份 PR 一共有 11 個已知問題。Astra 6.3 和 Sonnet 5.6 各抓到 6 個。兩款都發現，明明已經存好檔，離開頁面時卻還是被攔下來。</p>
+                <p>接著兩份意見就分岔了。Astra 發現關掉用量卡，連超額警告也一起消失。Sonnet 則看到方案降級後，同一個功能既顯示已啟用，又叫人去啟用。</p>
+                <p><strong>兩份都讀，能看到 9 個不同的問題。</strong>還漏了哪 2 個？一個是原本能按的升級入口失效，只有 SWE-2.1 抓到。另一個是瀏覽器不讓網頁存取儲存空間時，首頁會出錯。這一個，11 款都沒抓到。</p>
+              </div>
+              <div class="evidence">
+                <table class="compare-table">
+                  <caption>這份 PR 的 11 個問題</caption>
+                  <thead><tr><th scope="col">比對 Astra 和 Sonnet 5.6</th><th scope="col">問題數</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">兩款都抓到</th><td>3</td></tr>
+                    <tr><th scope="row">只有 Astra 抓到</th><td>3</td></tr>
+                    <tr><th scope="row">只有 Sonnet 5.6 抓到</th><td>3</td></tr>
+                    <tr><th scope="row">兩款都漏了</th><td>2</td></tr>
+                  </tbody>
+                </table>
+                <p>這裡的「只有」是兩份答卷互比。總榜的「獨家」則要跟另外 10 款比。</p>
+              </div>
+            </div>
+            <div class="story" id="gap">
+              <div class="reading-copy">
+                <h4>第一名多抓的 32 個問題，差在哪裡？</h4>
+                <p>Astra 6.3 抓到 62 個問題，第二名 Opus 5.6 抓到 30 個。如果只看至少有兩款模型抓到的問題，兩者是 38 比 29，差 9 個。剩下的 <strong>23 個差距，來自獨家命中的 24 比 1</strong>。</p>
+                <p>Astra 獨家抓到的 24 個裡，16 個算一般問題，8 個影響輕微。我會特別看那些得等一陣子才看得出來的錯。像是裝置早就不再回報資料，過了該判定離線的時間，畫面卻還顯示在線。</p>
+              </div>
+              <div class="evidence">
+                <table class="compare-table">
+                  <caption>把前兩名的命中數拆開看</caption>
+                  <thead><tr><th scope="col">命中類型</th><th scope="col">Astra 6.3</th><th scope="col">Opus 5.6</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">至少兩款找到</th><td>38</td><td>29</td></tr>
+                    <tr><th scope="row">獨家</th><td>24</td><td>1</td></tr>
+                    <tr><th scope="row">合計</th><td>62</td><td>30</td></tr>
+                  </tbody>
+                </table>
+                <p>各款找到的問題經核實後都能納入題庫。獨家也只算一次，不另外加分。</p>
+              </div>
+            </div>
+            <div class="story" id="overlap">
+              <div class="reading-copy">
+                <h4>讀過 Astra，第二份該看誰？</h4>
+                <p>Astra 漏了 17 個。翻開第二名 Opus 5.6 的答卷，30 個命中裡有 25 個跟 Astra 重疊，能多看到 5 個。換成 <strong>Neon 或 Sonnet 5.6，各能多看到 7 個</strong>。這兩組各 7 個裡，有 4 個相同，另外各有 3 個不同。</p>
+                <p>就這批 PR 來說，想查切換資料後數值還對不對，我會翻 Neon。改動牽涉方案降級後還能做哪些操作，我會看 Sonnet。兩份各能補 7 個，但我想查的不是同一件事。</p>
+              </div>
+              <div class="evidence">
+                <table class="compare-table">
+                  <caption>對照各自獨立寫的審查意見</caption>
+                  <thead><tr><th scope="col">模型</th><th scope="col">與 Astra 重疊</th><th scope="col">多找到</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Neon</th><td>21</td><td>7</td></tr>
+                    <tr><th scope="row">Sonnet 5.6</th><td>20</td><td>7</td></tr>
+                    <tr><th scope="row">Opus 5.6</th><td>25</td><td>5</td></tr>
+                  </tbody>
+                </table>
+                <p>各款模型獨立審查，沒讀過彼此的意見。這裡比的是多讀一份答卷能看到什麼，沒有測它們一起工作的效果。</p>
+              </div>
+            </div>
+            <div class="story" id="sensitivity">
+              <div class="reading-copy">
+                <h4>第三和第四名，少算一份就會對調嗎？</h4>
+                <p>Neon 命中 28 個，Sonnet 5.6 命中 27 個。總數只差 1 個，<strong>兩份意見卻有 13 個地方不同</strong>。除了共同找到的 21 個，Neon 另外找到 7 個，Sonnet 另外找到 6 個。</p>
+                <p>我輪流拿掉一份 PR，用剩下的 15 份重算。16 次裡，Neon 領先 12 次、打平 3 次，還有 1 次換 Sonnet 領先。那次拿掉的 PR，Neon 抓到 2 個，Sonnet 一個都沒抓到。少算這份，兩款就從 28 比 27 變成 26 比 27。</p>
+              </div>
+              <div class="evidence">
+                <table class="compare-table">
+                  <caption>每次少算一份 PR，共 16 次</caption>
+                  <thead><tr><th scope="col">剩下 15 份的結果</th><th scope="col">次數</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Neon 領先</th><td>12</td></tr>
+                    <tr><th scope="row">平手</th><td>3</td></tr>
+                    <tr><th scope="row">Sonnet 5.6 領先</th><td>1</td></tr>
+                  </tbody>
+                </table>
+                <p>這裡只改題目組合，沒有讓模型重考。Astra 在 16 次重算裡都排第一，最少還領先第二名 25 個。</p>
+              </div>
+            </div>
+            <div class="story" id="missed">
+              <div class="reading-copy">
+                <h4>11 款模型都漏了什麼？</h4>
+                <p>79 個已知問題，11 款模型合起來抓到 75 個。<strong>漏掉的 4 個，有 3 個集中在同一份 PR。</strong>那份 PR 有 6 個已知問題，Astra 抓到 3 個，讀完另外 10 款的意見，還是只有這 3 個。</p>
+                <p>這 3 個裡有 2 個跟日期有關。換我接手，除了拿一組正常的日期試算，還會多問兩個問題。當地時鐘在午夜跳時，那一天還算得對嗎？如果連起始日期都沒有，系統該開始比較了嗎？</p>
+                <p>模型沒報錯，跟這兩種情況都試過了，是兩回事。</p>
+              </div>
+              <div class="evidence">
+                <h5>這批模型共同漏掉的 4 個問題</h5>
+                <dl class="missing">
+                  <div><dt>同一份 PR 裡的 3 個</dt><dd>午夜跳時，歷史紀錄算錯天數。缺少起始日期，系統提早開始比較。資料移到另一組後，圖表選錯了比較基準。</dd></div>
+                  <div><dt>另一份 PR 裡的 1 個</dt><dd>瀏覽器拒絕網頁存取儲存空間時，首頁載入出錯。</dd></div>
+                </dl>
+                <p>這 4 個問題在歷次審查中已經核實，所以即使這批模型都沒命中，仍算在分母裡。</p>
+              </div>
+            </div>
+            <div class="story" id="both">
+              <div class="reading-copy">
+                <h4>會修程式，也看得出別人改錯哪裡嗎？</h4>
+                <p>在 <a class="bridge-link" href="/tier/">Bug Hunt</a>，Fable 5.2 扣掉回歸錯誤後還有 98 題，排第二。Terra 6.1 是 26 題，排第十七。換成審 PR，Terra 抓到 25 個問題，反而比 Fable 的 22 個多了 3 個。</p>
+                <p>兩款共同抓到 16 個。Terra 另外找到 9 個，像是跨時區時把資料算到錯的日期。Fable 也有 6 個是 Terra 沒看到的，例如重新安裝後，原本存好的設定不見了。</p>
+                <p><strong>要交一份修好的程式碼，我會看 Bug Hunt 的淨題數。要查合併後可能弄壞什麼，我會先讀審查實例。</strong>兩榜的題目、參賽模型和評分方法都不同。表裡各自保留原榜名次，點模型名稱可以回到 Bug Hunt 看對應的那一列。</p>
+              </div>
+              <div class="evidence">
+                <table class="compare-table">
+                  <caption>兩榜都有的模型，依 PR Review 排列</caption>
+                  <thead><tr><th scope="col">模型</th><th scope="col">審 PR</th><th scope="col">修 bug</th></tr></thead>
+                  <tbody>
+                    {rows.map((model) => model.hunt && (
+                      <tr>
+                        <th scope="row"><a class="bridge-link" href={`/tier/#model-${model.hunt.id}`}>{model.name}</a></th>
+                        <td>第 {model.rank} 名</td><td>第 {model.hunt.id} 名</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>PR Review：{rows.length} 款，依 {data.issues} 個問題的命中數排名，DeepSeek 為初判。Bug Hunt：{ranking.length} 款，依 {total} 題的淨題數排名。</p>
+              </div>
+            </div>
+          </div>
+          <a class="bridge-link back" href="#rank">回到總榜 ↑</a>
+        </section>
+      </div>
+    </main>
+    {import.meta.env.PROD && <Analytics />}
+  </body>
+</html>
+
+<style>
+  .masthead {
+    display: flex;
+    max-width: var(--content-width);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--baseline) * 2);
+    flex-wrap: wrap;
+    margin-bottom: var(--section-gap);
+  }
+  .masthead h1 { margin: 0; }
+  .masthead a { color: inherit; border: 0; }
+  .masthead a:hover { color: var(--accent); }
+  .scores {
+    border: 1px solid var(--line-medium);
+    border-radius: var(--radius-band);
+    font: 14px/1.6 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .score {
+    display: grid;
+    grid-template-columns: 52px minmax(190px, 1fr) minmax(196px, 1.4fr) 70px 46px 96px minmax(290px, 2.2fr);
+    gap: 0 16px;
+    align-items: center;
+    text-align: center;
+    padding-right: 16px;
+  }
+  .score > :is(:nth-child(2), :nth-child(3), :last-child) { text-align: left; }
+  .labels { background: var(--band-surface); padding-block: 9px; font-size: 13px; font-weight: 500; }
+  .result { border-top: 1px solid var(--line-subtle); padding-block: 12px; }
+  .result:nth-child(2) { background: var(--band-lead-surface); }
+  .result:hover { background: var(--row-hover); }
+  .place { color: var(--text-secondary); font: 500 15px var(--font-mono); }
+  .result:nth-child(2) .place { color: var(--accent-ink); font-weight: 700; }
+  .score strong { font-weight: 600; }
+  .score small { display: block; color: var(--text-secondary); font-size: 12px; }
+  .hits { display: grid; align-items: center; grid-template-columns: 2ch 1fr 5.8ch; gap: 12px; }
+  .hits strong { font-size: 17px; }
+  .hits small { text-align: right; }
+  .track { background: var(--line-subtle); }
+  .track span { display: block; height: 8px; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .review, .notes, .mobile { color: var(--text-secondary); }
+  .review { text-wrap: pretty; }
+  .notes { font-size: 13px; max-width: 90ch; margin: 14px 0 0; }
+  .mobile { display: none; }
+  .tier-wide .evidence table { margin: 0; }
+  .tier-wide .evidence a { font: inherit; }
+  @media (min-width: 769px) and (max-width: 1099px) {
+    .score { grid-template-columns: 42px 196px 1fr 66px 42px 85px; gap: 5px 12px; }
+    .labels :last-child { position: absolute; clip-path: inset(50%); }
+    .review { grid-column: 2 / -1; }
+  }
+  @media (max-width: 768px) {
+    .labels { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .result { grid-template-columns: auto 1fr auto; padding: 14px 16px; gap: 8px; text-align: left; }
+    .result:nth-child(2) { border: none; }
+    .place { grid-row: 1; grid-column: 3; place-self: start end; }
+    .place::before { content: "#"; }
+    .model { grid-row: 1; grid-column: 1 / 3; }
+    .model strong { font-size: 15px; }
+    .hits, .review { grid-column: 1 / -1; }
+    .mobile { display: inline; }
+    .points, .coverage, .unique { font-size: 13px; }
+    .unique { text-align: center; }
+    .tier-wide .evidence { padding: 14px; }
+  }
+  @media (max-width: 380px) {
+    .result { padding: 12px; }
+    .points, .coverage, .unique { font-size: 12px; }
+    .tier-wide .evidence .compare-table :is(th, td) { white-space: normal; font-size: 13px; }
+  }
+  @media print {
+    .result, .story { break-inside: avoid; }
+  }
+</style>

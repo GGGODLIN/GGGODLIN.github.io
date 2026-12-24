@@ -1,0 +1,73 @@
+{
+  "updated": "2026-12-24",
+  "prs": 16,
+  "issues": 79,
+  "models": [
+    {
+      "name": "Astra 6.3",
+      "setup": "Codex CLI · xhigh",
+      "hits": 62, "points": 53.5, "unique": 24, "covered": 15,
+      "review": "第一筆存成功，清單還沒更新就改第二筆，結果把第一筆改回去了。這種只改一次就看不出來的錯，11 款裡只有它抓到。操作順序會影響結果的 PR，我會先看它的意見。"
+    },
+    {
+      "name": "Opus 5.6",
+      "setup": "Claude Code · xhigh",
+      "hits": 30, "points": 26.5, "unique": 1, "covered": 11,
+      "review": "關掉卡片後，鍵盤焦點沒跟著移到下一張。兩個不同的入口，文字截短後又撞名。這兩處它都看到了，但換到一份有 10 個已知問題的儀表板 PR，它只抓到重複計數。"
+    },
+    {
+      "name": "Neon",
+      "setup": "Antigravity CLI ＋ 桌面版",
+      "hits": 28, "points": 25.5, "unique": 1, "covered": 11,
+      "review": "同一頁切換兩組資料，兩邊都讀到快取時，圖上可能還留著上一組的基準線。這點只有它提出來。我對過修正前後的程式碼，還沒在畫面上重現。"
+    },
+    {
+      "name": "Sonnet 5.6",
+      "setup": "Claude Code · xhigh",
+      "hits": 27, "points": 23, "unique": 2, "covered": 12,
+      "review": "同一個功能，一邊寫「已啟用」，旁邊又叫你去啟用。另一張圖說好一個對象一格，同一個對象卻占了兩格。這兩處畫面自己打架的地方，只有它指出來。"
+    },
+    {
+      "name": "Terra 6.1",
+      "setup": "Codex CLI · xhigh",
+      "hits": 25, "points": 22.5, "unique": 1, "covered": 12,
+      "review": "兩地時差讓資料算到錯的那一天，數值更新了 API 卻還在用舊的預測，這兩處它都沒放過。換成重新抓資料失敗，連開著的視窗也跟著消失，它反而漏了。"
+    },
+    {
+      "name": "Fable 5.2",
+      "setup": "Claude Code · xhigh",
+      "hits": 22, "points": 20, "unique": 0, "covered": 11,
+      "review": "有 11 個問題，至少 9 款模型都抓到了，它一個也沒漏。反過來看，它命中的 22 個問題，每個都至少還有 3 款也看到。要找少有人注意的錯，我不會只看這份。"
+    },
+    {
+      "name": "Opus 5.5",
+      "setup": "Claude Code",
+      "hits": 21, "points": 19.5, "unique": 0, "covered": 10,
+      "review": "重新安裝後設定不見了，方案降級後想取消原來的設定卻取消不了。它注意到設定存下來之後的事，反倒漏了編輯當下，存檔失敗卻把草稿清掉的問題。"
+    },
+    {
+      "name": "SWE-2 Max",
+      "setup": "Claude Code · max",
+      "hits": 19, "points": 16, "unique": 0, "covered": 8,
+      "review": "有份改卡片的 PR，它抓到的 4 個問題，3 個跟鍵盤或螢幕閱讀器有關。只盯著畫面很容易忘了問：光聽按鈕名稱，分得出來關掉的是哪張卡片嗎？"
+    },
+    {
+      "name": "DeepSeek 1214",
+      "setup": "Claude Code · high",
+      "hits": 17, "points": null, "unique": 0, "covered": 9,
+      "review": "初判有兩個發現值得分開看。第一次沒拿到設定，程式沒再補抓；已經開了視窗，再抓一次資料失敗，視窗卻消失了。它兩個都報了，這批答卷還沒經過同一套盲判。"
+    },
+    {
+      "name": "SWE-2.1",
+      "setup": "Claude Code · xhigh",
+      "hits": 14, "points": 12, "unique": 1, "covered": 8,
+      "review": "升級功能還在，頁首的入口卻換成一顆按不動的「啟用」。從橫幅還能升級，只試這條路就會漏掉頁首的問題。11 款裡只有它抓到。"
+    },
+    {
+      "name": "Helium",
+      "setup": "Antigravity CLI",
+      "hits": 13, "points": 11.5, "unique": 0, "covered": 7,
+      "review": "「查詢失敗」不等於「查到零筆」，「只抓了 20 筆」也不等於「總共 20 筆」。這兩處它都抓到了。同一頁換成把連結開在新分頁，結果仍停在原頁，它就漏了。"
+    }
+  ]
+}

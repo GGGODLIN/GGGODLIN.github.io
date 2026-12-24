@@ -6,6 +6,7 @@ import Nav from "../components/Nav.astro";
 import Analytics from "../components/Analytics.astro";
 import SocialImage from "../components/SocialImage.astro";
 import "../styles/tier.css";
+import TierTabs from "../components/TierTabs.astro";
 import TierInsights from "../components/TierInsights.astro";
 import TierProfile from "../components/TierProfile.astro";
 import data from "../data/tier-table.json";
@@ -83,6 +84,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
       <div class="tier-wide">
         <header class="page-head">
           <h2>{data.title}</h2>
+          <TierTabs />
           <span class="meta">更新於 <time datetime={data.updated}>{data.updated}</time></span>
           <ThemeSwitcher />
         </header>
@@ -242,7 +244,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
       </div>
       <div id="compare-body" class="compare-body"></div>
     </aside>
-    <Analytics />
+    {import.meta.env.PROD && <Analytics />}
 
     <script src="../scripts/tier.js"></script>
 

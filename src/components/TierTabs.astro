@@ -1,0 +1,49 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, "");
+const boards = [
+  { path: "/tier", label: "Bug Hunt" },
+  { path: "/tier/pr-review", label: "PR Review" },
+];
+---
+
+<nav aria-label="評測類型" class="tier-tabs">
+  {boards.map((board) => (
+    <a href={`${board.path}/`} aria-current={path === board.path ? "page" : undefined}>{board.label}</a>
+  ))}
+</nav>
+
+<style>
+  .tier-tabs {
+    display: flex;
+    padding: 3px;
+    gap: 3px;
+    border-radius: var(--radius-band);
+    background: var(--band-surface);
+    border: 1px solid var(--line-medium);
+  }
+  .tier-tabs a {
+    flex: 1 0 auto;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: var(--radius-inner);
+    text-align: center;
+    color: var(--text-secondary);
+    font: 500 14px/1.5 var(--font-body);
+  }
+  .tier-tabs a:hover {
+    color: var(--text-primary);
+    background: var(--row-hover);
+  }
+  .tier-tabs a[aria-current] {
+    background: var(--pillar-lead-bg);
+    color: var(--pillar-lead-fg);
+    font-weight: 600;
+  }
+  @media (max-width: 768px) {
+    .tier-tabs { order: 2; width: 100%; }
+    .tier-tabs a { padding-block: 9px; }
+  }
+  @media print {
+    .tier-tabs { display: none; }
+  }
+</style>
