@@ -45,7 +45,7 @@ const resources = [
             <th scope="row">{run.paper}</th>
             <td>{topics[i].size}</td><td>{run.hits.length}</td><td>{run.regressions}</td>
             <td class="net">{run.hits.length - run.regressions}</td>
-            <td class="lines">{run.lines.toLocaleString("en-US")}</td><td>{run.time} 分</td>
+            <td class="lines">{run.lines.toLocaleString("en-US")}</td><td>{run.time ? `${run.time} 分` : "未列"}</td>
           </tr>
         ))}
       </tbody>

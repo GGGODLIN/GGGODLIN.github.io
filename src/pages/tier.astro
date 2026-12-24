@@ -100,9 +100,9 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
               <div><dt>模型拿到什麼？</dt><dd>每個專案是一卷。模型只知道該查的範圍，不知道錯在哪裡；交卷後才跑隱藏測試，該題要求的測試全過才算命中。每款每卷只採計一份作答。</dd></div>
               <div><dt>一題值幾分？</dt><dd>每題等值。九卷命中總數減去回歸錯誤，就是淨題數，單卷扣完可能是負數。總分＝淨題 ÷ 177 × 100，滿分代表 177 題全中且零回歸錯誤。</dd></div>
               <div><dt>四條測試失敗，扣幾題？</dt><dd>看影響到幾種功能。例如同日、同月、跨月和跨年都顯示錯日期，這四條測試檢查的是同一個日期區間格式，這一卷就只扣一次；不同卷則分開計算。</dd></div>
-              <div><dt>回歸錯誤是怎麼認定的？</dt><dd>原本正常的功能，修改後沒通過檢查，就按功能計一次。這批 203 項回歸錯誤裡有 64 項來自跨步驟測試；同一個問題可能連累好幾項功能，所以項數不等於獨立 bug 數。另有 8 項無法定位，沒有扣分。</dd></div>
+              <div><dt>回歸錯誤是怎麼認定的？</dt><dd>原本正常的功能，修改後沒通過檢查，就按功能計一次。這批 214 項回歸錯誤裡有 67 項來自跨步驟測試；同一個問題可能連累好幾項功能，所以項數不等於獨立 bug 數。另有 8 項無法定位，沒有扣分。</dd></div>
               <div><dt>獨家命中有加分嗎？</dt><dd>沒有。獨家指的是只有一款模型命中的題目，已經算在命中數裡，不會多給分。短評、改動行數和使用量也不計分。</dd></div>
-              <div><dt>怎麼看分級？</dt><dd>依淨題由多到少排列，在超過平均差距的位置切開最大的四處，分成 S 到 D 五級。淨題相同時，命中多的排前面；同一級裡的先後也代表名次。</dd></div>
+              <div><dt>怎麼看分級？</dt><dd>看淨題落在哪一段：80 題以上是 S，55 題以上是 A，40 題以上是 B，20 題以上是 C，其餘是 D。淨題相同時，命中多的排前面；同一級裡的先後也代表名次。</dd></div>
             </dl>
           </details>
           <div class="roster-intro">
@@ -215,9 +215,9 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
           <a class="bridge-link back" href="#rank">回總榜</a>
         </section>
         <footer class="tier-notes">
-          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷或卷間等待。</p>
+          <p class="note-entry"><strong>作答時間</strong>包含工具執行與重試時間，不含判卷或卷間等待。Kimi 使用的服務限制每分鐘用量，作答時常要排隊等候，時間不能反映模型快慢，所以不列。</p>
           <p class="note-entry"><strong>作答設定</strong>每款模型都獨自作答，不開子代理。Claude、GPT、Gemini 各用自家的工具（Claude Code、Codex CLI、Antigravity CLI），其他模型接在 Claude Code 上作答；各款的推理檔位與作答環境列在模型明細。作答結束只取程式改動，放進斷網的容器跑隱藏測試，所有模型共用同一套判卷環境。</p>
-          <p class="note-entry"><strong>用量與牌價</strong>可在模型明細與對照表中查看。1M 代表 100 萬 token，總輸入包含快取讀取。金額按 2026 年 12 月 17 日至 22 日查到的公開牌價換算，不代表實際帳單。</p>
+          <p class="note-entry"><strong>用量與牌價</strong>可在模型明細與對照表中查看。1M 代表 100 萬 token，總輸入包含快取讀取。金額按 2026 年 12 月 17 日至 24 日查到的公開牌價換算，不代表實際帳單。</p>
           <p class="note-entry note-footnote"><strong>改動範圍</strong>依判分器採計的程式碼新增與刪除行數加總。改動少不代表改得好，分數接近也不保證重測時名次不會變動。</p>
         </footer>
 

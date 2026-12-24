@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "papers": [
     {
       "name": "前端",
@@ -1039,6 +1039,88 @@
           "regressions": 22,
           "lines": 494,
           "time": "13.5"
+        }
+      ]
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "display": "Kimi K3.1 Pro",
+      "tier": "C",
+      "review": "範圍清楚的服務端和連線問題，它交回來的改動精簡又管用。換成大型畫面或報表專案，改了一大堆卻沒修到重點，這種工作我會派給別人。",
+      "example": "工作送出後，回覆在半路遺失，它不會把同一份工作再跑一次；讀值裡混進非數字的重量，也會擋下來。不過前端卷增刪一千多行，40 題只修到 1 題。",
+      "compound": 3,
+      "time": "未列",
+      "median": "未列",
+      "price": "US$44.92",
+      "input": "182.05M",
+      "cached": "179.88M",
+      "output": "0.46M",
+      "rateSource": "https://platform.kimi.ai/docs/pricing/chat",
+      "rateNote": "推理檔位為 max。",
+      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [33],
+          "regressions": 0,
+          "lines": 1368,
+          "time": ""
+        },
+        {
+          "paper": "後端",
+          "hits": [11, 13, 26],
+          "regressions": 3,
+          "lines": 930,
+          "time": ""
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12],
+          "regressions": 1,
+          "lines": 280,
+          "time": ""
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 11, 12, 14, 15, 16, 17, 18, 27],
+          "regressions": 1,
+          "lines": 93,
+          "time": ""
+        },
+        {
+          "paper": "商務規則",
+          "hits": [10, 11, 12],
+          "regressions": 4,
+          "lines": 184,
+          "time": ""
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 10, 14, 16],
+          "regressions": 1,
+          "lines": 61,
+          "time": ""
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 5, 9],
+          "regressions": 0,
+          "lines": 127,
+          "time": ""
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [2, 3, 5, 6, 8, 9, 11, 13],
+          "regressions": 0,
+          "lines": 84,
+          "time": ""
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 10, 13],
+          "regressions": 1,
+          "lines": 32,
+          "time": ""
         }
       ]
     },

@@ -47,7 +47,7 @@ test("different papers never share question ids; team coverage ignores regressio
   assert.equal(coverage[9], 125);
   const full = coverage.length - 1;
   // 七款就湊滿全部被修到過的 140 題，再加人也不會增加。
-  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, ...Array(13).fill(140)]);
+  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, ...Array(14).fill(140)]);
   const bit = (name: string) => 1 << data.models.findIndex((m) => m.name === name);
   const sonnet = bit("Sonnet 5.5");
   assert.equal(commonTo(full), 10);
