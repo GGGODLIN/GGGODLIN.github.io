@@ -18,6 +18,7 @@ export function togglePinnedModel(
 
 type Pattern = [owners: number, count: number];
 type Patterns = Record<string, Pattern[]>;
+type SlotPattern = [owners: string, count: number];
 
 export const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max"];
 
@@ -61,16 +62,16 @@ export function buildScoreboard({ papers, models }: typeof tierData) {
     return { hits, regressions, net: hits - regressions, lines, exclusive, unique };
   };
 
-  // 其他檔位的位元排在所有模型後面，只給並排對照用；總榜、搭檔與無人命中都只看預設檔位。
-  let nextBit = models.length;
-  const compareOwners = papers.map(({ name }) => [...ownersOf[name]]);
+  // 並排對照要分得出每個檔位，總數超過 32 個，所以另外用 BigInt；總榜、搭檔與無人命中都只看預設檔位。
+  let slots = models.length;
+  const compareOwners = papers.map(({ name }) => ownersOf[name].map((mask) => BigInt(mask)));
   const ranking = models.map((model, i) => {
     const bit = 1 << i;
     const questions = (runs: typeof model.runs) => new Set(runs.flatMap(({ paper, hits }) => hits.map((id) => `${paper}:${id}`)));
     const mainQuestions = questions(model.runs);
     const others = (model.efforts ?? []).map((item) => {
-      const effortBit = 1 << nextBit++;
-      if (nextBit > 31) throw new Error("too many effort variants for a 32-bit mask");
+      const slot = slots++;
+      const effortBit = 1n << BigInt(slot);
       item.runs.forEach((run, index) => {
         const { name, size } = papers[index];
         if (run.paper !== name) throw new Error(`${model.name} ${item.effort}: missing ${name}`);
@@ -86,7 +87,7 @@ export function buildScoreboard({ papers, models }: typeof tierData) {
         ...item,
         ...summarize(item.runs, bit),
         main: false,
-        bit: effortBit,
+        slot,
         gained: [...own].filter((id) => !mainQuestions.has(id)).length,
         lost: [...mainQuestions].filter((id) => !own.has(id)).length,
       };
@@ -95,13 +96,13 @@ export function buildScoreboard({ papers, models }: typeof tierData) {
     const score = summarize(runs, bit);
     const main = {
       effort: model.setup.effort, time, median, price, input, cached, output, compound, runs,
-      ...score, main: true, bit, gained: 0, lost: 0,
+      ...score, main: true, slot: i, gained: 0, lost: 0,
     };
     const variants = [main, ...others].sort((a, b) => EFFORT_ORDER.indexOf(a.effort) - EFFORT_ORDER.indexOf(b.effort));
     return { ...model, id: i + 1, bit, ...score, variants };
   });
-  const comparePatterns: Pattern[] = [...compareOwners.flat().reduce(
-    (counts, mask) => counts.set(mask, (counts.get(mask) ?? 0) + 1), new Map<number, number>(),
+  const comparePatterns: SlotPattern[] = [...compareOwners.flat().reduce(
+    (counts, mask) => counts.set(String(mask), (counts.get(String(mask)) ?? 0) + 1), new Map<string, number>(),
   )];
   return { ranking, topics, patterns, comparePatterns, total };
 }
@@ -110,8 +111,20 @@ export function coverageOf(team: number, patterns: Pattern[]) {
   return patterns.reduce((sum, [owners, count]) => sum + (owners & team ? count : 0), 0);
 }
 
-export function commonOf(team: number, patterns: Pattern[]) {
-  return patterns.reduce((sum, [owners, count]) => sum + ((owners & team) === team ? count : 0), 0);
+export function createComparison(patterns: SlotPattern[]) {
+  const items = patterns.map(([owners, count]) => [BigInt(owners), count] as const);
+  const maskOf = (slots: number[]) => slots.reduce((mask, slot) => mask | (1n << BigInt(slot)), 0n);
+  const count = (test: (owners: bigint) => boolean) => items.reduce((sum, [owners, n]) => sum + (test(owners) ? n : 0), 0);
+  return {
+    hitsOf(slots: number[]) {
+      const team = maskOf(slots);
+      return count((owners) => (owners & team) !== 0n);
+    },
+    commonOf(slots: number[]) {
+      const team = maskOf(slots);
+      return count((owners) => (owners & team) === team);
+    },
+  };
 }
 
 export function createTeams(patterns: Patterns, size: number) {

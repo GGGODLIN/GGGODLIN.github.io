@@ -1202,7 +1202,7 @@ body:has(.compare-drawer:not([hidden])) main {
 @media (min-width: 769px) and (max-width: 1179px) {
   /* 這個寬度短評就在數字正下方，小字改放數字左邊。 */
   .tier-wide .rank-net {
-    inset: 50% calc(50% + 20px) auto auto;
+    inset: 50% calc(50% + 25px) auto auto;
     transform: translateY(-50%);
   }
   .tier-wide .roster-head-row,
@@ -1279,7 +1279,7 @@ body:has(.compare-drawer:not([hidden])) main {
     padding: 4px 11px;
   }
   .tier-wide .rank-net {
-    inset: auto calc(50% + 20px) 5px auto;
+    inset: auto calc(50% + 25px) 5px auto;
   }
   .tier-wide .cell-metric.net {
     grid-column: 3;

@@ -148,7 +148,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                                 class="effort-btn"
                                 popovertarget={`effort-pop-${m.id}`}
                                 data-effort-model={m.id}
-                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, bit: v.bit, level: EFFORT_ORDER.indexOf(v.effort) + 1, cells: cellsOf(v) })))}
+                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, slot: v.slot, level: EFFORT_ORDER.indexOf(v.effort) + 1, cells: cellsOf(v) })))}
                               >
                                 <span class="effort-gauge" data-level={EFFORT_ORDER.indexOf(m.setup.effort) + 1} aria-hidden="true">{EFFORT_ORDER.map(() => <i></i>)}</span>
                                 <span class="sr-only-text">{m.display} 推理檔位：</span><span class="effort-now">{m.setup.effort}</span>

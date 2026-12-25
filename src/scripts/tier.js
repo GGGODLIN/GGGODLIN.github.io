@@ -1,9 +1,9 @@
-import { commonOf, createTeams, coverageOf, MAX_PINNED_MODELS, togglePinnedModel } from "../data/tier-compare";
+import { createComparison, createTeams, coverageOf, MAX_PINNED_MODELS, togglePinnedModel } from "../data/tier-compare";
 import { annotate } from "./tier-terms.js";
 
 const get = (id) => document.getElementById(id);
 const patterns = JSON.parse(get("teams").dataset.patterns);
-const comparePatterns = JSON.parse(get("teams").dataset.comparePatterns);
+const { hitsOf, commonOf } = createComparison(JSON.parse(get("teams").dataset.comparePatterns));
 const questionCount = Number(get("teams").dataset.total);
 const members = [...document.querySelectorAll('[name="member"]')];
 const labels = members.map((el) => el.parentElement.textContent.trim());
@@ -34,7 +34,7 @@ let selected = [];
 
 // 每款目前看的檔位；沒有選單的模型不在裡面，一律用預設成績。
 const efforts = new Map();
-const compareBit = (id) => efforts.get(id)?.bit ?? bits[Number(id) - 1];
+const slotOf = (id) => efforts.get(id)?.slot ?? Number(id) - 1;
 
 // 對照欄直接讀取總榜和逐卷表，避免三處各自保留不同批次的成績。
 function readColumn(id) {
@@ -131,15 +131,14 @@ function redraw() {
   } else {
     const legend = document.createElement("p");
     legend.className = "compare-hint";
-    const team = selected.reduce((mask, id) => mask | compareBit(id), 0);
-    const hitsOf = (mask) => coverageOf(mask, comparePatterns);
+    const slots = selected.map(slotOf);
     legend.append(
-      annotate(textNode("span", `這 ${selected.length} 款合計命中 ${hitsOf(team)} 題`), "合計命中"),
-      annotate(textNode("span", `，其中 ${commonOf(team, comparePatterns)} 題每款都命中`), "共同命中"),
+      annotate(textNode("span", `這 ${selected.length} 款合計命中 ${hitsOf(slots)} 題`), "合計命中"),
+      annotate(textNode("span", `，其中 ${commonOf(slots)} 題每款都命中`), "共同命中"),
       "。只合計不同題目，未扣回歸錯誤，也未合併程式碼。",
     );
     for (const column of columns) {
-      const own = hitsOf(team) - hitsOf(team ^ compareBit(column.id));
+      const own = hitsOf(slots) - hitsOf(slots.filter((slot) => slot !== slotOf(column.id)));
       column.values.splice(6, 0, ["這組獨有命中", String(own)]);
     }
     body.append(legend, compare(columns), textNode("p", "1M＝100 萬 token。參考牌價不代表實際帳單。"));

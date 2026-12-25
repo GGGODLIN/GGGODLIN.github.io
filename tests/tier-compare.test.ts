@@ -4,8 +4,7 @@ import data from "../src/data/tier-table.json" with { type: "json" };
 import {
   MAX_PINNED_MODELS,
   buildScoreboard,
-  commonOf,
-  coverageOf,
+  createComparison,
   createTeams,
   togglePinnedModel,
 } from "../src/data/tier-compare.ts";
@@ -65,12 +64,15 @@ test("different papers never share question ids; team coverage ignores regressio
 test("compare patterns score each effort on its own and agree with the team table at default effort", () => {
   const { ranking, patterns, comparePatterns, total } = buildScoreboard(data);
   const { coverage, commonTo } = createTeams(patterns, data.models.length);
+  const { hitsOf, commonOf } = createComparison(comparePatterns);
   assert.equal(comparePatterns.reduce((sum, [, count]) => sum + count, 0), total);
   for (const m of ranking) for (const v of m.variants) {
-    assert.equal(coverageOf(v.bit, comparePatterns), v.hits, `${m.name} ${v.effort}`);
+    assert.equal(hitsOf([v.slot]), v.hits, `${m.name} ${v.effort}`);
   }
-  for (const team of [7, 9, 0b10011, 0b110000]) {
-    assert.equal(coverageOf(team, comparePatterns), coverage[team]);
-    assert.equal(commonOf(team, comparePatterns), commonTo(team));
+  assert.equal(new Set(ranking.flatMap((m) => m.variants.map((v) => v.slot))).size, ranking.reduce((sum, m) => sum + m.variants.length, 0));
+  for (const slots of [[0, 1, 2], [0, 3], [0, 1, 4], [4, 5], [17, 19]]) {
+    const team = slots.reduce((mask, slot) => mask | (1 << slot), 0);
+    assert.equal(hitsOf(slots), coverage[team]);
+    assert.equal(commonOf(slots), commonTo(team));
   }
 });

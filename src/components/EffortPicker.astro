@@ -28,7 +28,7 @@ const topPrice = Math.max(...model.variants.map((v) => priceOf(v.price)));
         <span class="effort-net">{v.net}</span>
         <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(priceOf(v.price) / topPrice).toFixed(3)}`}><i></i><i></i></span>
         <span class="effort-name">{v.effort}</span>
-        <span class="effort-cost">US${Math.round(priceOf(v.price))}</span>
+        <span class="effort-cost">US${Math.round(priceOf(v.price)).toLocaleString("en-US")}</span>
         <span class="effort-cost">{v.time}</span>
       </label>
     ))}
