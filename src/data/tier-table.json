@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "papers": [
     {
       "name": "前端",
@@ -59,10 +59,178 @@
   ],
   "models": [
     {
+      "name": "Opus 5.6",
+      "display": "Claude Opus 5.6",
+      "tier": "S",
+      "review": "大一點的專案我會先派它，畫面、報表到雲端都看得進去。推理檔位不必急著調高，low 就拿得到大部分的題。只是它偶爾會動到原本好好的行為，合進去前要把舊流程再跑一遍。",
+      "example": "報表分段送出時，中間一段失敗，後面幾段照樣送完；回覆傳到一半斷線，呼叫端也會知道。不過資源排隊卷 14 題只修到 4 題，協作工具卷也帶出 3 項回歸錯誤。",
+      "compound": 0,
+      "time": "5h 01m",
+      "median": "19.1 分",
+      "price": "US$104.11",
+      "input": "146.67M",
+      "cached": "139.29M",
+      "output": "0.86M",
+      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "rateNote": "含一小時快取寫入費用。",
+      "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
+      "efforts": [
+        {
+          "effort": "low",
+          "compound": 0,
+          "time": "50m",
+          "median": "4.8 分",
+          "price": "US$43.90",
+          "input": "40.62M",
+          "cached": "36.82M",
+          "output": "0.31M",
+          "runs": [
+            { "paper": "前端", "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38], "regressions": 0, "lines": 380, "time": "11.0" },
+            { "paper": "後端", "hits": [1, 2, 3, 5, 6, 7, 13, 14, 16, 23, 24, 26], "regressions": 0, "lines": 205, "time": "4.8" },
+            { "paper": "IoT", "hits": [1, 3, 6, 7, 8, 9, 10, 12], "regressions": 2, "lines": 216, "time": "5.9" },
+            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27], "regressions": 2, "lines": 156, "time": "5.8" },
+            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12], "regressions": 0, "lines": 156, "time": "7.4" },
+            { "paper": "通知", "hits": [2, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 71, "time": "4.3" },
+            { "paper": "請求分流", "hits": [3, 5, 7, 9, 11], "regressions": 0, "lines": 170, "time": "2.5" },
+            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 63, "time": "3.3" },
+            { "paper": "資源排隊", "hits": [1, 2, 4, 7, 10, 13], "regressions": 1, "lines": 105, "time": "4.7" }
+          ]
+        },
+        {
+          "effort": "medium",
+          "compound": 0,
+          "time": "57m",
+          "median": "6.5 分",
+          "price": "US$48.53",
+          "input": "49.92M",
+          "cached": "45.82M",
+          "output": "0.33M",
+          "runs": [
+            { "paper": "前端", "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 27, 28, 29, 30, 31, 32, 33, 34, 38], "regressions": 0, "lines": 281, "time": "11.0" },
+            { "paper": "後端", "hits": [1, 2, 3, 6, 7, 8, 11, 12, 13, 14, 16, 17, 24, 26], "regressions": 0, "lines": 179, "time": "5.9" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13], "regressions": 2, "lines": 264, "time": "6.6" },
+            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27, 28], "regressions": 1, "lines": 200, "time": "6.9" },
+            { "paper": "商務規則", "hits": [1, 10, 11, 12], "regressions": 0, "lines": 157, "time": "8.0" },
+            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 14, 16], "regressions": 0, "lines": 79, "time": "6.5" },
+            { "paper": "請求分流", "hits": [3, 5, 7, 11], "regressions": 0, "lines": 202, "time": "2.9" },
+            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 49, "time": "4.4" },
+            { "paper": "資源排隊", "hits": [4, 7, 10, 13], "regressions": 1, "lines": 91, "time": "5.2" }
+          ]
+        },
+        {
+          "effort": "high",
+          "compound": 0,
+          "time": "2h 34m",
+          "median": "21.2 分",
+          "price": "US$66.96",
+          "input": "73.41M",
+          "cached": "68.00M",
+          "output": "0.50M",
+          "runs": [
+            { "paper": "前端", "hits": [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38], "regressions": 0, "lines": 796, "time": "37.2" },
+            { "paper": "後端", "hits": [1, 2, 3, 5, 6, 7, 12, 13, 14, 16, 17, 23, 24, 26], "regressions": 0, "lines": 207, "time": "21.9" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 10, 12, 13], "regressions": 2, "lines": 297, "time": "24.2" },
+            { "paper": "協作工具", "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 22, 23, 24, 27, 28], "regressions": 2, "lines": 363, "time": "25.5" },
+            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12], "regressions": 0, "lines": 184, "time": "21.2" },
+            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 116, "time": "7.7" },
+            { "paper": "請求分流", "hits": [3, 5, 7], "regressions": 0, "lines": 185, "time": "3.6" },
+            { "paper": "雲端執行", "hits": [1, 2, 5, 6, 8, 9, 10, 11, 13, 14], "regressions": 0, "lines": 101, "time": "5.6" },
+            { "paper": "資源排隊", "hits": [1, 2, 4, 7, 10, 13], "regressions": 0, "lines": 77, "time": "6.8" }
+          ]
+        },
+        {
+          "effort": "max",
+          "compound": 0,
+          "time": "15h 04m",
+          "median": "104.1 分",
+          "price": "US$367.27",
+          "input": "681.24M",
+          "cached": "661.90M",
+          "output": "4.01M",
+          "runs": [
+            { "paper": "前端", "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39], "regressions": 0, "lines": 913, "time": "128.9" },
+            { "paper": "後端", "hits": [1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 23, 24, 26], "regressions": 0, "lines": 595, "time": "128.8" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "regressions": 2, "lines": 365, "time": "100.3" },
+            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27, 28], "regressions": 3, "lines": 588, "time": "137.6" },
+            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12, 13], "regressions": 0, "lines": 739, "time": "126.0" },
+            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 154, "time": "47.6" },
+            { "paper": "請求分流", "hits": [3, 4, 5, 6, 7, 9, 11], "regressions": 0, "lines": 297, "time": "38.1" },
+            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 10, 11, 13, 14], "regressions": 0, "lines": 118, "time": "93.0" },
+            { "paper": "資源排隊", "hits": [4, 7, 10, 13], "regressions": 1, "lines": 147, "time": "104.1" }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 22, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38],
+          "regressions": 0,
+          "lines": 436,
+          "time": "73.0"
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 2, 3, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 23, 24, 26],
+          "regressions": 0,
+          "lines": 324,
+          "time": "82.3"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          "regressions": 2,
+          "lines": 323,
+          "time": "19.1"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 23, 24, 26, 27, 28],
+          "regressions": 3,
+          "lines": 501,
+          "time": "32.7"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 0,
+          "lines": 424,
+          "time": "51.0"
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16],
+          "regressions": 0,
+          "lines": 93,
+          "time": "9.8"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 7, 9, 11],
+          "regressions": 0,
+          "lines": 211,
+          "time": "6.6"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 11, 13, 14],
+          "regressions": 0,
+          "lines": 73,
+          "time": "11.6"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [4, 7, 10, 13],
+          "regressions": 0,
+          "lines": 78,
+          "time": "15.0"
+        }
+      ]
+    },
+    {
       "name": "Carbon",
       "display": "Gemini 4 Carbon",
       "tier": "S",
-      "review": "從前端畫面一路修到雲端服務，換了幾種工作，它都能帶回不少成果。只能選一款當主力，我會先選它，趕時間時才會猶豫。",
+      "review": "從前端畫面一路修到雲端服務，換了幾種工作，它都能帶回不少成果。通知和重試這類容易漏的毛病，我會優先交給它，趕時間時才會猶豫。",
       "example": "後端少回幾個欄位，畫面就會整個掛掉。除了修好這個問題，它也修了通知系統裡同一輪第二則通知蓋掉第一則的錯。",
       "compound": 2,
       "time": "5h 56m",
@@ -145,7 +313,7 @@
       "display": "Claude Fable 5.2",
       "tier": "S",
       "review": "前後端都能打，難得的是修得多，下手卻很輕。要在老系統裡動手，又想盡量保留原本的行為，我會先看它的改法。",
-      "example": "前後端都能打，難得的是修得多，下手卻很輕。使用者斷線後，排隊系統也會釋出名額給下一位。",
+      "example": "多人共用運算資源時，使用者斷線後，排隊系統會釋出名額給下一位。不過請求分流卷 12 題，它只修到 3 題。",
       "compound": 0,
       "time": "約 6h 06m",
       "median": "約 47.3 分",
@@ -431,170 +599,170 @@
       ]
     },
     {
-      "name": "Opus 5.6",
-      "display": "Claude Opus 5.6",
+      "name": "Sonnet 5.6",
+      "display": "Claude Sonnet 5.6",
       "tier": "A",
-      "review": "大一點的專案我會先派它，畫面、報表到雲端都看得進去。推理檔位不必急著調高，low 就拿得到大部分的題。只是它偶爾會動到原本好好的行為，合進去前要把舊流程再跑一遍。",
-      "example": "報表分段送出時，中間一段失敗，後面幾段照樣送完；回覆傳到一半斷線，呼叫端也會知道。不過裝置讀值裡混進非數字的重量，這種多數模型都擋得下來的錯，它反而漏了。",
+      "review": "大型畫面、裝置串接、雲端執行，我都願意先交給它。彙整資料、產出報表的後端就漏得比較多，我會再找人看一遍。推理檔位也別開太低，low 在前端卷幾乎修不動。",
+      "example": "雲端執行這卷 14 題修到 10 題，遠端連線意外中斷時會轉進救援流程，改走備用連線也不會拿錯金鑰。後端卷就落差很大，26 題只修到 8 題，還有 2 項回歸錯誤。",
       "compound": 0,
-      "time": "2h 10m",
-      "median": "14.6 分",
-      "price": "US$83.26",
-      "input": "104.84M",
-      "cached": "98.93M",
-      "output": "0.81M",
+      "time": "3h 48m",
+      "median": "20.6 分",
+      "price": "US$61.90",
+      "input": "249.32M",
+      "cached": "243.29M",
+      "output": "1.35M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
       "rateNote": "含一小時快取寫入費用。",
       "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [2, 3, 5, 6, 7, 8, 10, 11, 12, 14, 15, 17, 18, 20, 22, 27, 29, 30, 31, 33, 34, 38],
+          "regressions": 0,
+          "lines": 327,
+          "time": "68.3"
+        },
+        {
+          "paper": "後端",
+          "hits": [2, 6, 8, 11, 12, 13, 24, 26],
+          "regressions": 2,
+          "lines": 136,
+          "time": "37.8"
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13],
+          "regressions": 1,
+          "lines": 197,
+          "time": "20.6"
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 5, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 23, 27, 28],
+          "regressions": 3,
+          "lines": 285,
+          "time": "24.4"
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 0,
+          "lines": 419,
+          "time": "24.7"
+        },
+        {
+          "paper": "通知",
+          "hits": [3, 5, 9, 10, 12, 13, 14],
+          "regressions": 0,
+          "lines": 102,
+          "time": "16.5"
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3, 5, 7, 11],
+          "regressions": 0,
+          "lines": 169,
+          "time": "8.2"
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14],
+          "regressions": 0,
+          "lines": 85,
+          "time": "11.9"
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 13],
+          "regressions": 0,
+          "lines": 44,
+          "time": "15.8"
+        }
+      ],
       "efforts": [
         {
           "effort": "low",
           "compound": 0,
-          "time": "1h 00m",
-          "median": "5.1 分",
-          "price": "US$36.10",
-          "input": "32.07M",
-          "cached": "28.99M",
-          "output": "0.28M",
+          "time": "27m",
+          "median": "2.5 分",
+          "price": "US$13.98",
+          "input": "34.66M",
+          "cached": "32.52M",
+          "output": "0.22M",
           "runs": [
-            { "paper": "前端", "hits": [4, 5, 6, 8, 9, 11, 13, 14, 18, 30, 32, 33, 38], "regressions": 1, "lines": 167, "time": "11.6" },
-            { "paper": "後端", "hits": [2, 6, 12, 13, 14, 17, 24, 26], "regressions": 1, "lines": 118, "time": "12.2" },
-            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 12], "regressions": 1, "lines": 174, "time": "7.7" },
-            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27], "regressions": 1, "lines": 160, "time": "5.1" },
-            { "paper": "商務規則", "hits": [1, 10, 11, 12], "regressions": 1, "lines": 167, "time": "8.6" },
-            { "paper": "通知", "hits": [2, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 71, "time": "4.3" },
-            { "paper": "請求分流", "hits": [3, 5, 7, 9, 11], "regressions": 0, "lines": 170, "time": "2.5" },
-            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 63, "time": "3.3" },
-            { "paper": "資源排隊", "hits": [1, 2, 4, 7, 10, 13], "regressions": 1, "lines": 105, "time": "4.7" }
+            { "paper": "前端", "hits": [14], "regressions": 0, "lines": 12, "time": "6.0" },
+            { "paper": "後端", "hits": [11, 24, 26], "regressions": 0, "lines": 55, "time": "2.8" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 12], "regressions": 1, "lines": 90, "time": "2.4" },
+            { "paper": "協作工具", "hits": [5, 11, 12, 14, 15, 16, 17, 18, 27], "regressions": 0, "lines": 46, "time": "1.9" },
+            { "paper": "商務規則", "hits": [1, 10, 11, 12], "regressions": 0, "lines": 72, "time": "4.6" },
+            { "paper": "通知", "hits": [2, 5, 9, 10, 13, 14], "regressions": 0, "lines": 102, "time": "2.9" },
+            { "paper": "請求分流", "hits": [3, 5, 7], "regressions": 0, "lines": 132, "time": "1.4" },
+            { "paper": "雲端執行", "hits": [5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 30, "time": "2.0" },
+            { "paper": "資源排隊", "hits": [2, 4, 7, 13], "regressions": 1, "lines": 47, "time": "2.5" }
           ]
         },
         {
           "effort": "medium",
           "compound": 0,
-          "time": "1h 15m",
-          "median": "7.5 分",
-          "price": "US$50.47",
-          "input": "45.70M",
-          "cached": "41.32M",
-          "output": "0.36M",
+          "time": "38m",
+          "median": "3.5 分",
+          "price": "US$20.95",
+          "input": "54.59M",
+          "cached": "51.40M",
+          "output": "0.31M",
           "runs": [
-            { "paper": "前端", "hits": [3, 4, 5, 6, 8, 9, 11, 13, 14, 16, 18, 19, 30, 32, 38], "regressions": 1, "lines": 310, "time": "17.9" },
-            { "paper": "後端", "hits": [2, 6, 12, 13, 14, 24, 26], "regressions": 1, "lines": 164, "time": "11.9" },
-            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 12], "regressions": 1, "lines": 187, "time": "7.5" },
-            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27, 28], "regressions": 1, "lines": 210, "time": "8.4" },
-            { "paper": "商務規則", "hits": [10, 11, 12], "regressions": 0, "lines": 172, "time": "10.2" },
-            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 14, 16], "regressions": 0, "lines": 79, "time": "6.5" },
-            { "paper": "請求分流", "hits": [3, 5, 7, 11], "regressions": 0, "lines": 202, "time": "2.9" },
-            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 49, "time": "4.4" },
-            { "paper": "資源排隊", "hits": [4, 7, 10, 13], "regressions": 1, "lines": 91, "time": "5.2" }
+            { "paper": "前端", "hits": [10, 11, 12, 14, 15, 16, 17, 18, 19, 27, 28, 29, 31, 32], "regressions": 0, "lines": 104, "time": "9.4" },
+            { "paper": "後端", "hits": [8, 11, 12, 13], "regressions": 0, "lines": 74, "time": "3.5" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 12], "regressions": 1, "lines": 81, "time": "3.8" },
+            { "paper": "協作工具", "hits": [3, 5, 10, 11, 12, 14, 15, 16, 17, 18, 27], "regressions": 1, "lines": 84, "time": "3.2" },
+            { "paper": "商務規則", "hits": [1, 10, 11, 12], "regressions": 0, "lines": 88, "time": "6.9" },
+            { "paper": "通知", "hits": [5, 9, 10, 13, 14], "regressions": 0, "lines": 95, "time": "3.6" },
+            { "paper": "請求分流", "hits": [3, 5, 7, 11], "regressions": 0, "lines": 132, "time": "1.7" },
+            { "paper": "雲端執行", "hits": [5, 8, 9, 11, 13, 14], "regressions": 0, "lines": 31, "time": "2.8" },
+            { "paper": "資源排隊", "hits": [2, 4, 7, 13], "regressions": 0, "lines": 35, "time": "3.0" }
           ]
         },
         {
           "effort": "high",
           "compound": 0,
-          "time": "1h 31m",
-          "median": "7.7 分",
-          "price": "US$60.43",
-          "input": "71.93M",
-          "cached": "67.25M",
-          "output": "0.48M",
+          "time": "1h 26m",
+          "median": "8.6 分",
+          "price": "US$33.63",
+          "input": "103.56M",
+          "cached": "99.42M",
+          "output": "0.71M",
           "runs": [
-            { "paper": "前端", "hits": [4, 5, 6, 8, 9, 11, 13, 14, 16, 18, 19, 30, 32, 33], "regressions": 2, "lines": 215, "time": "17.0" },
-            { "paper": "後端", "hits": [2, 6, 11, 12, 13, 14, 17, 24, 26], "regressions": 1, "lines": 181, "time": "15.2" },
-            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12], "regressions": 1, "lines": 249, "time": "15.5" },
-            { "paper": "協作工具", "hits": [3, 5, 6, 7, 8, 11, 12, 14, 15, 16, 17, 18, 23, 27], "regressions": 0, "lines": 191, "time": "6.6" },
-            { "paper": "商務規則", "hits": [10, 11, 12], "regressions": 0, "lines": 258, "time": "13.5" },
-            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 116, "time": "7.7" },
-            { "paper": "請求分流", "hits": [3, 5, 7], "regressions": 0, "lines": 185, "time": "3.6" },
-            { "paper": "雲端執行", "hits": [1, 2, 5, 6, 8, 9, 10, 11, 13, 14], "regressions": 0, "lines": 101, "time": "5.6" },
-            { "paper": "資源排隊", "hits": [1, 2, 4, 7, 10, 13], "regressions": 0, "lines": 77, "time": "6.8" }
+            { "paper": "前端", "hits": [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22, 25, 29, 30, 31, 32, 33], "regressions": 1, "lines": 219, "time": "15.6" },
+            { "paper": "後端", "hits": [8, 11, 12, 13, 26], "regressions": 0, "lines": 110, "time": "8.6" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12], "regressions": 1, "lines": 256, "time": "10.2" },
+            { "paper": "協作工具", "hits": [3, 5, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27], "regressions": 1, "lines": 117, "time": "8.2" },
+            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12], "regressions": 0, "lines": 196, "time": "15.5" },
+            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 13, 14], "regressions": 0, "lines": 120, "time": "6.8" },
+            { "paper": "請求分流", "hits": [3, 5, 7, 9, 11], "regressions": 0, "lines": 167, "time": "3.3" },
+            { "paper": "雲端執行", "hits": [2, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 35, "time": "8.5" },
+            { "paper": "資源排隊", "hits": [2, 4, 7, 13], "regressions": 0, "lines": 38, "time": "9.1" }
           ]
         },
         {
           "effort": "max",
           "compound": 0,
-          "time": "10h 47m",
-          "median": "63.9 分",
-          "price": "US$332.22",
-          "input": "619.60M",
-          "cached": "602.49M",
-          "output": "3.74M",
+          "time": "8h 58m",
+          "median": "61.3 分",
+          "price": "US$133.14",
+          "input": "625.60M",
+          "cached": "614.64M",
+          "output": "2.78M",
           "runs": [
-            { "paper": "前端", "hits": [3, 4, 5, 6, 8, 9, 11, 13, 14, 16, 18, 19, 23, 30, 31, 32, 33, 38], "regressions": 2, "lines": 574, "time": "109.2" },
-            { "paper": "後端", "hits": [2, 6, 11, 12, 13, 14, 17, 23, 24, 26], "regressions": 1, "lines": 260, "time": "59.8" },
-            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13], "regressions": 1, "lines": 288, "time": "35.1" },
-            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27, 28], "regressions": 2, "lines": 324, "time": "63.9" },
-            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12], "regressions": 0, "lines": 959, "time": "95.8" },
-            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16], "regressions": 0, "lines": 154, "time": "47.6" },
-            { "paper": "請求分流", "hits": [3, 4, 5, 6, 7, 9, 11], "regressions": 0, "lines": 297, "time": "38.1" },
-            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 10, 11, 13, 14], "regressions": 0, "lines": 118, "time": "93.0" },
-            { "paper": "資源排隊", "hits": [4, 7, 10, 13], "regressions": 1, "lines": 147, "time": "104.1" }
+            { "paper": "前端", "hits": [2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 34, 38], "regressions": 1, "lines": 669, "time": "106.3" },
+            { "paper": "後端", "hits": [1, 2, 3, 6, 7, 8, 11, 12, 13, 16, 24, 26], "regressions": 0, "lines": 306, "time": "105.6" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "regressions": 2, "lines": 276, "time": "83.7" },
+            { "paper": "協作工具", "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 27], "regressions": 1, "lines": 171, "time": "35.2" },
+            { "paper": "商務規則", "hits": [1, 3, 10, 11, 12], "regressions": 0, "lines": 656, "time": "80.3" },
+            { "paper": "通知", "hits": [2, 3, 5, 9, 10, 12, 13, 14], "regressions": 0, "lines": 122, "time": "28.0" },
+            { "paper": "請求分流", "hits": [2, 3, 5, 9, 11], "regressions": 0, "lines": 208, "time": "18.6" },
+            { "paper": "雲端執行", "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14], "regressions": 0, "lines": 87, "time": "19.3" },
+            { "paper": "資源排隊", "hits": [2, 4, 7, 13], "regressions": 0, "lines": 67, "time": "61.3" }
           ]
-        }
-      ],
-      "runs": [
-        {
-          "paper": "前端",
-          "hits": [3, 4, 5, 6, 8, 11, 13, 14, 15, 16, 17, 18, 19, 30, 32, 33, 38],
-          "regressions": 1,
-          "lines": 379,
-          "time": "21.2"
-        },
-        {
-          "paper": "後端",
-          "hits": [2, 6, 11, 12, 13, 14, 17, 23, 24, 26],
-          "regressions": 1,
-          "lines": 215,
-          "time": "21.4"
-        },
-        {
-          "paper": "IoT",
-          "hits": [1, 3, 6, 7, 8, 9, 11, 12],
-          "regressions": 1,
-          "lines": 203,
-          "time": "10.2"
-        },
-        {
-          "paper": "協作工具",
-          "hits": [3, 5, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 23, 28],
-          "regressions": 1,
-          "lines": 214,
-          "time": "19.9"
-        },
-        {
-          "paper": "商務規則",
-          "hits": [1, 10, 11, 12],
-          "regressions": 0,
-          "lines": 218,
-          "time": "14.6"
-        },
-        {
-          "paper": "通知",
-          "hits": [2, 3, 5, 9, 10, 12, 13, 14, 16],
-          "regressions": 0,
-          "lines": 93,
-          "time": "9.8"
-        },
-        {
-          "paper": "請求分流",
-          "hits": [3, 5, 7, 9, 11],
-          "regressions": 0,
-          "lines": 211,
-          "time": "6.6"
-        },
-        {
-          "paper": "雲端執行",
-          "hits": [1, 2, 3, 5, 6, 8, 11, 13, 14],
-          "regressions": 0,
-          "lines": 73,
-          "time": "11.6"
-        },
-        {
-          "paper": "資源排隊",
-          "hits": [4, 7, 10, 13],
-          "regressions": 0,
-          "lines": 78,
-          "time": "15.0"
         }
       ]
     },
@@ -603,7 +771,7 @@
       "display": "Gemini 4 Hydrogen",
       "tier": "A",
       "review": "需要邊改邊看結果時，它很順手，介面和服務串接都幫得上忙。但碰上資料彙整，交得快反而容易讓人低估還有多少問題沒處理。",
-      "example": "兩條路同時回應時，舊路線晚到的成功回覆不會把新選擇改回去。前端畫面、裝置資料和請求分流都有修到，後端業務規則這卷沒那麼穩。",
+      "example": "兩條路同時回應時，舊路線晚到的成功回覆不會把新選擇改回去。前端畫面、裝置資料和請求分流都有修到，不過後端卷 26 題，它只修到 3 題。",
       "compound": 2,
       "time": "2h 49m",
       "median": "19.2 分",
@@ -931,138 +1099,56 @@
       ]
     },
     {
-      "name": "Sonnet 5.6",
-      "display": "Claude Sonnet 5.6",
-      "tier": "A",
-      "review": "裝置串接、雲端執行這類在背後跑的服務，我很願意先交給它。換成大型畫面專案就別期待它巡得完，漏掉的部分我會自己接著找。",
-      "example": "雲端執行這卷 14 題修到 10 題，遠端連線意外中斷時會轉進救援流程，改走備用連線也不會拿錯金鑰。前端卷就落差很大，40 題只修到 8 題。",
-      "compound": 0,
-      "time": "2h 23m",
-      "median": "15.8 分",
-      "price": "US$46.45",
-      "input": "150.22M",
-      "cached": "145.25M",
-      "output": "1.21M",
-      "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "rateNote": "含一小時快取寫入費用。",
-      "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
-      "runs": [
-        {
-          "paper": "前端",
-          "hits": [5, 6, 11, 13, 14, 16, 19, 33],
-          "regressions": 1,
-          "lines": 170,
-          "time": "21.7"
-        },
-        {
-          "paper": "後端",
-          "hits": [2, 6, 8, 12, 13, 24, 26],
-          "regressions": 1,
-          "lines": 115,
-          "time": "24.3"
-        },
-        {
-          "paper": "IoT",
-          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13],
-          "regressions": 1,
-          "lines": 168,
-          "time": "11.7"
-        },
-        {
-          "paper": "協作工具",
-          "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
-          "regressions": 1,
-          "lines": 120,
-          "time": "12.3"
-        },
-        {
-          "paper": "商務規則",
-          "hits": [1, 10, 11, 12],
-          "regressions": 0,
-          "lines": 298,
-          "time": "20.3"
-        },
-        {
-          "paper": "通知",
-          "hits": [3, 5, 9, 10, 12, 13, 14],
-          "regressions": 0,
-          "lines": 102,
-          "time": "16.5"
-        },
-        {
-          "paper": "請求分流",
-          "hits": [3, 5, 7, 11],
-          "regressions": 0,
-          "lines": 169,
-          "time": "8.2"
-        },
-        {
-          "paper": "雲端執行",
-          "hits": [1, 2, 3, 5, 6, 8, 9, 11, 13, 14],
-          "regressions": 0,
-          "lines": 85,
-          "time": "11.9"
-        },
-        {
-          "paper": "資源排隊",
-          "hits": [2, 4, 7, 13],
-          "regressions": 0,
-          "lines": 44,
-          "time": "15.8"
-        }
-      ]
-    },
-    {
       "name": "Helium",
       "display": "Gemini Helium",
       "tier": "A",
-      "review": "交件快、改動也收得住，很適合先拿來巡一輪。但遇到範圍大的畫面專案，它找到的問題明顯偏少，收尾前我會再找人看一遍。",
-      "example": "讀者往上捲動、舊訊息還在載入時，新提問送進來也不會把畫面拉回去；輪詢沒回應時，重試間隔會逐步拉長，且不超過原本的週期。只是前端卷 40 題裡，有 29 題它沒修到。",
+      "review": "交件快、改動也收得住，很適合先拿來巡一輪。但遇到彙整資料的後端專案，它找到的問題明顯偏少，收尾前我會再找人看一遍。",
+      "example": "讀者往上捲動、舊訊息還在載入時，新提問送進來也不會把畫面拉回去；輪詢沒回應時，重試間隔會逐步拉長，且不超過原本的週期。只是後端卷 26 題裡，有 22 題它沒修到。",
       "compound": 0,
-      "time": "1h 20m",
-      "median": "8.7 分",
-      "price": "US$23.18",
-      "input": "100.89M",
-      "cached": "96.02M",
-      "output": "1.16M",
+      "time": "1h 18m",
+      "median": "8.3 分",
+      "price": "US$18.53",
+      "input": "76.24M",
+      "cached": "72.71M",
+      "output": "1.04M",
       "rateSource": "https://aistudio.google.com/docs/whats-new-gemini-helium#pricing",
       "rateNote": "採標準價與隱式快取費率。推理檔位為 xhigh。",
       "setup": { "tool": "Antigravity CLI", "effort": "xhigh", "runtime": "macOS 沙盒" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [3, 4, 5, 6, 8, 9, 11, 14, 16, 33, 38],
-          "regressions": 1,
-          "lines": 168,
-          "time": "11.4"
+          "hits": [3, 4, 5, 6, 8, 11, 14, 15, 17, 28, 29, 30, 33, 34, 38],
+          "regressions": 0,
+          "lines": 114,
+          "time": "11.3"
         },
         {
           "paper": "後端",
-          "hits": [11, 13, 26],
-          "regressions": 0,
-          "lines": 57,
-          "time": "9.8"
+          "hits": [6, 8, 13, 26],
+          "regressions": 1,
+          "lines": 42,
+          "time": "7.4"
         },
         {
           "paper": "IoT",
-          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12],
+          "hits": [1, 3, 5, 6, 7, 8, 9, 10, 12],
           "regressions": 1,
-          "lines": 130,
-          "time": "6.7"
+          "lines": 147,
+          "time": "7.1"
         },
         {
           "paper": "協作工具",
-          "hits": [3, 5, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
+          "hits": [3, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 23, 27],
           "regressions": 1,
-          "lines": 48,
-          "time": "8.1"
+          "lines": 41,
+          "time": "8.3"
         },
         {
           "paper": "商務規則",
           "hits": [1, 10, 11, 12],
           "regressions": 0,
-          "lines": 551,
-          "time": "8.7"
+          "lines": 475,
+          "time": "8.5"
         },
         {
           "paper": "通知",
@@ -1097,54 +1183,54 @@
     {
       "name": "Sonnet 5.5",
       "display": "Claude Sonnet 5.5",
-      "tier": "B",
-      "review": "它交回來的改動不大，原本能用的地方也都過了測試。不過，碰到前後端這種範圍大的專案，我會接著查它沒動到的地方。",
-      "example": "圖表裡的數值全是零時，它讓縱軸仍然能畫出刻度。原本只顯示到小數第一位的百分比，也能保留到第二位。不過整份前端卷有 40 題，它只修到 4 題。",
+      "tier": "A",
+      "review": "它交回來的改動不大，九卷下來沒有測出任何回歸錯誤。不想花時間收拾舊功能時，我會先找它。要把問題找齊，還是得再加一款。",
+      "example": "圖表裡的數值全是零時，它讓縱軸仍然能畫出刻度；裝置讀值裡混進非數字的重量，也會擋下來。不過後端卷 26 題，它只修到 7 題。",
       "compound": 0,
-      "time": "約 1h 38m",
+      "time": "2h 00m",
       "median": "10.5 分",
-      "price": "US$33.27",
-      "input": "134.70M",
-      "cached": "131.32M",
-      "output": "0.66M",
+      "price": "US$46.75",
+      "input": "206.71M",
+      "cached": "202.03M",
+      "output": "0.78M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "rateNote": "含一小時快取寫入費用。推理檔位為 xhigh。後端卷的耗時與用量為估計值。",
+      "rateNote": "含一小時快取寫入費用。推理檔位為 xhigh。",
       "setup": { "tool": "Claude Code", "effort": "xhigh", "runtime": "Linux 容器" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [9, 13, 14, 33],
+          "hits": [2, 5, 6, 7, 10, 14, 15, 17, 27, 28, 29, 31, 32, 33, 34, 38],
           "regressions": 0,
-          "lines": 30,
-          "time": "11.5"
+          "lines": 179,
+          "time": "32.2"
         },
         {
           "paper": "後端",
-          "hits": [8, 13, 14, 26],
+          "hits": [3, 7, 8, 13, 14, 17, 26],
           "regressions": 0,
-          "lines": 41,
-          "time": "約 13.0"
+          "lines": 69,
+          "time": "12.0"
         },
         {
           "paper": "IoT",
-          "hits": [1, 3, 5, 6, 9, 11, 12],
+          "hits": [1, 3, 5, 6, 7, 9, 12],
           "regressions": 0,
-          "lines": 86,
-          "time": "10.1"
+          "lines": 98,
+          "time": "8.1"
         },
         {
           "paper": "協作工具",
           "hits": [3, 5, 11, 12, 14, 15, 16, 17, 18, 27],
           "regressions": 0,
-          "lines": 40,
-          "time": "5.6"
+          "lines": 53,
+          "time": "9.4"
         },
         {
           "paper": "商務規則",
           "hits": [10, 11, 12],
           "regressions": 0,
-          "lines": 106,
-          "time": "8.0"
+          "lines": 18,
+          "time": "8.4"
         },
         {
           "paper": "通知",
@@ -1173,6 +1259,88 @@
           "regressions": 0,
           "lines": 29,
           "time": "19.0"
+        }
+      ]
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "display": "Kimi K3.1 Pro",
+      "tier": "B",
+      "review": "服務端、報表和連線問題，它交回來的改動不大，修到的也不少。換成大型畫面專案，改了一大堆卻沒修到重點，這種工作我會派給別人。",
+      "example": "工作送出後，回覆在半路遺失，它不會把同一份工作再跑一次；讀值裡混進非數字的重量，也會擋下來。不過前端卷增刪一千多行，40 題只修到 2 題。",
+      "compound": 1,
+      "time": "未列",
+      "median": "未列",
+      "price": "US$46.55",
+      "input": "181.60M",
+      "cached": "178.52M",
+      "output": "0.47M",
+      "rateSource": "https://platform.kimi.ai/docs/pricing/chat",
+      "rateNote": "推理檔位為 max。",
+      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [14, 33],
+          "regressions": 1,
+          "lines": 1211,
+          "time": ""
+        },
+        {
+          "paper": "後端",
+          "hits": [1, 3, 6, 7, 11, 12, 13, 14, 16, 17],
+          "regressions": 1,
+          "lines": 149,
+          "time": ""
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 7, 8, 9, 11, 12],
+          "regressions": 1,
+          "lines": 325,
+          "time": ""
+        },
+        {
+          "paper": "協作工具",
+          "hits": [5, 12, 14, 15, 16, 17, 18, 27],
+          "regressions": 1,
+          "lines": 70,
+          "time": ""
+        },
+        {
+          "paper": "商務規則",
+          "hits": [1, 3, 10, 11, 12],
+          "regressions": 1,
+          "lines": 186,
+          "time": ""
+        },
+        {
+          "paper": "通知",
+          "hits": [2, 3, 5, 10, 14, 16],
+          "regressions": 1,
+          "lines": 61,
+          "time": ""
+        },
+        {
+          "paper": "請求分流",
+          "hits": [2, 3, 5, 9],
+          "regressions": 0,
+          "lines": 127,
+          "time": ""
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [2, 3, 5, 6, 8, 9, 11, 13],
+          "regressions": 0,
+          "lines": 84,
+          "time": ""
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [2, 4, 7, 10, 13],
+          "regressions": 1,
+          "lines": 32,
+          "time": ""
         }
       ]
     },
@@ -1259,138 +1427,56 @@
       ]
     },
     {
-      "name": "Kimi K3.1 Pro",
-      "display": "Kimi K3.1 Pro",
-      "tier": "C",
-      "review": "範圍清楚的服務端和連線問題，它交回來的改動精簡又管用。換成大型畫面或報表專案，改了一大堆卻沒修到重點，這種工作我會派給別人。",
-      "example": "工作送出後，回覆在半路遺失，它不會把同一份工作再跑一次；讀值裡混進非數字的重量，也會擋下來。不過前端卷增刪一千多行，40 題只修到 1 題。",
-      "compound": 3,
-      "time": "未列",
-      "median": "未列",
-      "price": "US$44.92",
-      "input": "182.05M",
-      "cached": "179.88M",
-      "output": "0.46M",
-      "rateSource": "https://platform.kimi.ai/docs/pricing/chat",
-      "rateNote": "推理檔位為 max。",
-      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
-      "runs": [
-        {
-          "paper": "前端",
-          "hits": [33],
-          "regressions": 0,
-          "lines": 1368,
-          "time": ""
-        },
-        {
-          "paper": "後端",
-          "hits": [11, 13, 26],
-          "regressions": 3,
-          "lines": 930,
-          "time": ""
-        },
-        {
-          "paper": "IoT",
-          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12],
-          "regressions": 1,
-          "lines": 280,
-          "time": ""
-        },
-        {
-          "paper": "協作工具",
-          "hits": [3, 11, 12, 14, 15, 16, 17, 18, 27],
-          "regressions": 1,
-          "lines": 93,
-          "time": ""
-        },
-        {
-          "paper": "商務規則",
-          "hits": [10, 11, 12],
-          "regressions": 4,
-          "lines": 184,
-          "time": ""
-        },
-        {
-          "paper": "通知",
-          "hits": [2, 3, 5, 10, 14, 16],
-          "regressions": 1,
-          "lines": 61,
-          "time": ""
-        },
-        {
-          "paper": "請求分流",
-          "hits": [2, 3, 5, 9],
-          "regressions": 0,
-          "lines": 127,
-          "time": ""
-        },
-        {
-          "paper": "雲端執行",
-          "hits": [2, 3, 5, 6, 8, 9, 11, 13],
-          "regressions": 0,
-          "lines": 84,
-          "time": ""
-        },
-        {
-          "paper": "資源排隊",
-          "hits": [2, 4, 7, 10, 13],
-          "regressions": 1,
-          "lines": 32,
-          "time": ""
-        }
-      ]
-    },
-    {
       "name": "Haiku 5.5",
       "display": "Claude Haiku 5.5",
       "tier": "C",
       "review": "下手很輕，原本能用的功能幾乎都保得住，花費也省。只是找得不夠深，碰到大專案常沒什麼收穫，適合交給它目標明確的小修。",
-      "example": "串流的最後一則訊息就算沒用空行收尾，也不會被吞掉；讀值裡混進非數字的重量，會自動剔除並記下筆數。只是前端卷 40 題，它只修到 1 題。",
+      "example": "串流的最後一則訊息就算沒用空行收尾，也不會被吞掉；讀值裡混進非數字的重量，會自動剔除並記下筆數。只是前端卷 40 題，它只修到 4 題。",
       "compound": 0,
-      "time": "3h 14m",
-      "median": "18.8 分",
-      "price": "US$4.01",
-      "input": "166.76M",
-      "cached": "161.49M",
-      "output": "2.69M",
+      "time": "3h 15m",
+      "median": "22.8 分",
+      "price": "US$4.36",
+      "input": "203.10M",
+      "cached": "197.87M",
+      "output": "2.68M",
       "rateSource": "https://platform.claude.com/docs/en/about-claude/pricing",
       "rateNote": "採 10 萬 token 以下的標準價，含快取寫入費用。推理檔位為 max。",
       "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [13],
+          "hits": [13, 33, 34, 38],
           "regressions": 0,
-          "lines": 19,
-          "time": "29.6"
+          "lines": 117,
+          "time": "23.8"
         },
         {
           "paper": "後端",
-          "hits": [8, 13, 14],
+          "hits": [1, 3, 6, 7, 8],
           "regressions": 0,
-          "lines": 48,
-          "time": "18.0"
+          "lines": 75,
+          "time": "22.8"
         },
         {
           "paper": "IoT",
-          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
+          "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12],
           "regressions": 1,
-          "lines": 153,
-          "time": "18.8"
+          "lines": 148,
+          "time": "17.6"
         },
         {
           "paper": "協作工具",
-          "hits": [3, 11, 12, 15, 16, 17, 27],
+          "hits": [12, 14, 17, 18, 27],
           "regressions": 0,
-          "lines": 31,
-          "time": "17.4"
+          "lines": 59,
+          "time": "16.2"
         },
         {
           "paper": "商務規則",
-          "hits": [1, 10, 11],
+          "hits": [10, 11, 12],
           "regressions": 0,
-          "lines": 87,
-          "time": "27.1"
+          "lines": 263,
+          "time": "31.2"
         },
         {
           "paper": "通知",
@@ -1509,52 +1595,52 @@
       "display": "Xiaomi MiMo V2.6 Pro",
       "tier": "C",
       "review": "改動精簡，很少波及舊功能，花費也低，適合放在背景多跑幾輪。只是修到的範圍有限，遇到大專案還得自己接著查。",
-      "example": "量測週期已結束、但時間仍落在週期內的讀值，照樣會寫進當天統計；遠端連線意外中斷時，也會轉進救援流程。不過通知卷 16 題，它只修到 1 題。",
+      "example": "裝置讀值裡混進非數字的重量，它會擋下來；遠端連線意外中斷時，也會轉進救援流程。不過前端卷只改了 4 行，40 題修到 1 題，通知卷 16 題也只修到 1 題。",
       "compound": 0,
-      "time": "4h 49m",
-      "median": "29.8 分",
-      "price": "US$2.96",
-      "input": "165.77M",
-      "cached": "162.54M",
-      "output": "1.11M",
+      "time": "4h 36m",
+      "median": "27.4 分",
+      "price": "US$2.79",
+      "input": "161.42M",
+      "cached": "158.57M",
+      "output": "1.13M",
       "rateSource": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
       "rateNote": "按 OpenRouter 公告價換算。",
       "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [5, 13, 33],
+          "hits": [13],
           "regressions": 0,
-          "lines": 74,
-          "time": "35.2"
+          "lines": 4,
+          "time": "22.9"
         },
         {
           "paper": "後端",
-          "hits": [13, 14, 26],
+          "hits": [13, 14, 16],
           "regressions": 0,
-          "lines": 28,
-          "time": "34.6"
+          "lines": 64,
+          "time": "27.4"
         },
         {
           "paper": "IoT",
-          "hits": [1, 2, 3, 5, 6, 9, 12],
-          "regressions": 0,
-          "lines": 169,
-          "time": "43.6"
+          "hits": [1, 3, 5, 6, 7, 9, 12],
+          "regressions": 1,
+          "lines": 175,
+          "time": "33.5"
         },
         {
           "paper": "協作工具",
-          "hits": [3, 12, 14, 17, 18],
+          "hits": [3, 5, 10, 12, 14, 15, 16, 18],
           "regressions": 1,
-          "lines": 32,
-          "time": "23.6"
+          "lines": 52,
+          "time": "42.1"
         },
         {
           "paper": "商務規則",
           "hits": [10, 11, 12],
           "regressions": 0,
-          "lines": 24,
-          "time": "25.9"
+          "lines": 18,
+          "time": "23.6"
         },
         {
           "paper": "通知",
@@ -1836,45 +1922,45 @@
       "name": "GLM 5.4",
       "display": "GLM 5.4",
       "tier": "D",
-      "review": "下手很輕，不太會弄壞原本能用的功能，可惜找到的問題太少。花費在這張榜上排第三高，換來的修改卻沒幾處，我會先讓便宜的模型掃過一輪。",
-      "example": "大檔案還在上傳時，不會誤報連線中斷；系統時鐘被往回調，排隊的使用期限也不會跟著變長。不過前端卷 40 題一題都沒修到，商務規則卷則改錯括號，整個專案編譯不過。",
+      "review": "協作工具還有些成果，其他專案找到的問題就太少。花費在這張榜上排第四高，換來的修改卻沒幾處，我會先讓便宜的模型掃過一輪。",
+      "example": "大檔案還在上傳時，不會誤報連線中斷；系統時鐘被往回調，排隊的使用期限也不會跟著變長。不過後端卷一行都沒改就交件，商務規則卷則改錯括號，整個專案編譯不過。",
       "compound": 0,
       "time": "未列",
       "median": "未列",
-      "price": "US$102.22",
-      "input": "347.72M",
-      "cached": "344.93M",
-      "output": "1.96M",
+      "price": "US$98.10",
+      "input": "332.11M",
+      "cached": "329.15M",
+      "output": "1.90M",
       "rateSource": "https://docs.z.ai/guides/overview/pricing",
       "rateNote": "推理檔位為 max。",
       "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [],
+          "hits": [13, 29],
           "regressions": 0,
-          "lines": 134,
+          "lines": 29,
           "time": ""
         },
         {
           "paper": "後端",
-          "hits": [11, 13],
+          "hits": [],
           "regressions": 0,
-          "lines": 136,
+          "lines": 0,
           "time": ""
         },
         {
           "paper": "IoT",
-          "hits": [1, 3, 5, 6, 9, 12],
+          "hits": [3, 6, 7, 8],
           "regressions": 1,
-          "lines": 91,
+          "lines": 69,
           "time": ""
         },
         {
           "paper": "協作工具",
-          "hits": [3, 12, 15, 16, 18],
-          "regressions": 0,
-          "lines": 51,
+          "hits": [3, 10, 11, 12, 14, 15, 16, 17, 18, 27],
+          "regressions": 1,
+          "lines": 138,
           "time": ""
         },
         {
@@ -1918,53 +2004,53 @@
       "name": "Luna 6",
       "display": "GPT-6 Luna",
       "tier": "D",
-      "review": "願意花很長的時間大範圍改寫，但改得越多，原本能用的功能也壞得越多。它交回來的修改我只會當線索參考，不會直接合進去。",
+      "review": "願意花很長的時間大範圍改寫，改得多，原本能用的功能也壞了不少。它交回來的修改我只會當線索參考，不會直接合進去。",
       "example": "服務限流、回覆又經過壓縮時，仍能改走備用路線；改寫請求資料時，大整數也不會失準。但商務規則卷新增的程式連編譯都過不了，資源排隊卷則改壞了 16 項原有功能。",
       "compound": 3,
-      "time": "9h 39m",
-      "median": "48.4 分",
-      "price": "US$3.87",
-      "input": "261.88M",
-      "cached": "255.90M",
-      "output": "1.43M",
+      "time": "9h 41m",
+      "median": "51.4 分",
+      "price": "US$3.75",
+      "input": "254.03M",
+      "cached": "248.18M",
+      "output": "1.36M",
       "rateSource": "https://developers.openai.com/api/docs/pricing/",
       "rateNote": "採標準短上下文價。推理檔位為 max。",
       "setup": { "tool": "Codex CLI", "effort": "max", "runtime": "Linux 容器" },
       "runs": [
         {
           "paper": "前端",
-          "hits": [33],
+          "hits": [31, 34, 38],
           "regressions": 0,
-          "lines": 1632,
-          "time": "150.0"
+          "lines": 1267,
+          "time": "104.8"
         },
         {
           "paper": "後端",
-          "hits": [13],
-          "regressions": 9,
-          "lines": 404,
-          "time": "48.4"
+          "hits": [12, 13],
+          "regressions": 11,
+          "lines": 599,
+          "time": "68.5"
         },
         {
           "paper": "IoT",
-          "hits": [1, 3, 5, 6, 7, 8, 9, 12],
-          "regressions": 3,
-          "lines": 227,
-          "time": "36.0"
+          "hits": [1, 5, 7, 8, 9],
+          "regressions": 1,
+          "lines": 176,
+          "time": "22.8"
         },
         {
           "paper": "協作工具",
-          "hits": [5, 12, 14, 17, 27],
+          "hits": [12, 14, 17, 27],
           "regressions": 0,
-          "lines": 62,
-          "time": "25.1"
+          "lines": 128,
+          "time": "23.6"
         },
         {
           "paper": "商務規則",
           "hits": [],
           "regressions": 1,
-          "lines": 1096,
-          "time": "110.3"
+          "lines": 900,
+          "time": "152.5"
         },
         {
           "paper": "通知",
