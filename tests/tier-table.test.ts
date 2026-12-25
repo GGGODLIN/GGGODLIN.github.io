@@ -59,7 +59,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 18);
+  assert.equal(insights.length, 19);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -112,6 +112,32 @@ test("effort variants keep the ranking on the default effort and match the effor
   }
   const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
   assert.deepEqual([hard.length, hard.filter((id) => low.has(id)).length, hard.filter((id) => max.has(id)).length], [30, 0, 4]);
+});
+
+test("the Fable effort story matches the effort data", () => {
+  const { ranking } = buildScoreboard(data);
+  const byName = (name: string) => ranking.find((m) => m.name === name)!;
+  const solved = (v: { runs: { paper: string; hits: number[] }[] }) => new Set(v.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
+  const { variants } = byName("Fable 5.2");
+  const story = insights.find((s) => s.id === "fable-max")!;
+  assert.deepEqual(story.rows, variants.map((v) => [v.effort, v.net, v.time, v.price.replace("US$", "")].map(String)));
+  const [medium, xhigh, max] = variants.map(solved);
+  assert.equal(max.size - xhigh.size, 12);
+  assert.deepEqual([ranking[0].name, ranking[0].net, ranking[1].name], ["Carbon", 100, "Fable 5.2"]);
+
+  const owners = new Map<string, number>();
+  for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
+  const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
+  assert.deepEqual([medium, xhigh, max].map((s) => hard.filter((id) => s.has(id)).length), [0, 5, 16]);
+  const elsewhere = new Set(ranking.flatMap((m) => m.variants.filter((v) => !(m.name === "Fable 5.2" && v.effort === "max")).flatMap((v) => [...solved(v)])));
+  assert.deepEqual([...max].filter((id) => !elsewhere.has(id)).map((id) => id.split(":")[0]), ["協作工具", "協作工具"]);
+
+  const opus = byName("Opus 5.5").variants;
+  const opusMax = opus.find((v) => v.effort === "max")!;
+  assert.deepEqual([opusMax.net, opusMax.hits, opusMax.price], [85, 86, "US$139.93"]);
+  assert.equal([...solved(opusMax)].filter((id) => !max.has(id)).length, 3);
+  assert.deepEqual([byName("Opus 5.5").net, byName("Opus 5.5").price, byName("Carbon").price], [74, "US$65.23", "US$101.73"]);
+  assert.equal([...solved(byName("Carbon"))].filter((id) => !max.has(id)).length, 13);
 });
 
 test("one effort picker drives the ranking row and the model details with native radios", () => {
