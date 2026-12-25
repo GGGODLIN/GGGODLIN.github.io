@@ -13,15 +13,15 @@ test("all models take the same nine papers; net scores retain negative runs and 
   const { ranking, topics, total } = buildScoreboard(data);
   assert.equal(total, 177);
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
-  assert.equal(new Set(ranking.map((m) => m.name)).size, 20);
-  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 76, 75, 74, 72, 63, 59, 49, 45, 37, 34, 31, 31, 29, 26, 23, 4]);
-  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAAAAABBCCCCCCCD");
+  assert.equal(new Set(ranking.map((m) => m.name)).size, 21);
+  assert.deepEqual(ranking.map((m) => m.net), [100, 98, 93, 87, 76, 75, 74, 72, 63, 59, 49, 45, 37, 34, 31, 31, 29, 26, 23, 17, 4]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSAAAAAABBCCCCCCCDD");
   // 分級看淨題落在哪一段，頁面說明寫的是同一組門檻。
   const tierOf = (net: number) => (net >= 80 ? "S" : net >= 55 ? "A" : net >= 40 ? "B" : net >= 20 ? "C" : "D");
   for (const m of ranking) assert.equal(m.tier, tierOf(m.net), m.name);
   assert.match(page, /80 題以上是 S，55 題以上是 A，40 題以上是 B，20 題以上是 C，其餘是 D/);
   assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Sonnet 5.5", "Sol 6.2"]);
-  assert.deepEqual(ranking.filter((m) => m.tier === "D").map((m) => m.name), ["Luna 6"]);
+  assert.deepEqual(ranking.filter((m) => m.tier === "D").map((m) => m.name), ["GLM 5.4", "Luna 6"]);
   // 淨題同為 31 時，命中多的排前面。
   assert.deepEqual(ranking.slice(14, 16).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 33]]);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
@@ -36,9 +36,14 @@ test("all models take the same nine papers; net scores retain negative runs and 
   const kimi = byName("Kimi K3.1 Pro");
   assert.deepEqual(kimi.runs.map((r) => r.hits.length), [1, 3, 9, 9, 3, 6, 4, 8, 5]);
   assert.deepEqual([kimi.regressions, kimi.lines, kimi.unique, kimi.time], [11, 3159, 0, "未列"]);
-  // Luna 商務規則卷整包編譯失敗：命中記 0，編譯失敗算 1 項回歸錯誤。
-  const luna = byName("Luna 6").runs.find((r) => r.paper === "商務規則")!;
-  assert.deepEqual([luna.hits.length, luna.regressions], [0, 1]);
+  const glm = byName("GLM 5.4");
+  assert.deepEqual(glm.runs.map((r) => r.hits.length), [0, 2, 6, 5, 0, 2, 1, 1, 4]);
+  assert.deepEqual([glm.regressions, glm.lines, glm.unique, glm.time], [4, 843, 0, "未列"]);
+  // 商務規則卷整包編譯失敗：命中記 0，編譯失敗算 1 項回歸錯誤。
+  for (const name of ["GLM 5.4", "Luna 6"]) {
+    const run = byName(name).runs.find((r) => r.paper === "商務規則")!;
+    assert.deepEqual([run.hits.length, run.regressions], [0, 1], name);
+  }
   assert.deepEqual(["Helium", "Haiku 5.5", "MiMo V2.6 Pro", "Luna 6"].map((n) => byName(n).unique), [0, 0, 0, 0]);
   for (const m of ranking) {
     assert.deepEqual(m.runs.map((r) => r.paper), topics.map((p) => p.name));
@@ -47,8 +52,8 @@ test("all models take the same nine papers; net scores retain negative runs and 
     assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
     assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
   }
-  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1320);
-  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 214);
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1341);
+  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 218);
   assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 11);
   assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 37);
 });

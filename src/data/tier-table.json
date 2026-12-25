@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "papers": [
     {
       "name": "前端",
@@ -1699,6 +1699,88 @@
           "regressions": 3,
           "lines": 318,
           "time": "39.1"
+        }
+      ]
+    },
+    {
+      "name": "GLM 5.4",
+      "display": "GLM 5.4",
+      "tier": "D",
+      "review": "下手很輕，不太會弄壞原本能用的功能，可惜找到的問題太少。花費在這張榜上排第三高，換來的修改卻沒幾處，我會先讓便宜的模型掃過一輪。",
+      "example": "大檔案還在上傳時，不會誤報連線中斷；系統時鐘被往回調，排隊的使用期限也不會跟著變長。不過前端卷 40 題一題都沒修到，商務規則卷則改錯括號，整個專案編譯不過。",
+      "compound": 0,
+      "time": "未列",
+      "median": "未列",
+      "price": "US$102.22",
+      "input": "347.72M",
+      "cached": "344.93M",
+      "output": "1.96M",
+      "rateSource": "https://docs.z.ai/guides/overview/pricing",
+      "rateNote": "推理檔位為 max。",
+      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
+      "runs": [
+        {
+          "paper": "前端",
+          "hits": [],
+          "regressions": 0,
+          "lines": 134,
+          "time": ""
+        },
+        {
+          "paper": "後端",
+          "hits": [11, 13],
+          "regressions": 0,
+          "lines": 136,
+          "time": ""
+        },
+        {
+          "paper": "IoT",
+          "hits": [1, 3, 5, 6, 9, 12],
+          "regressions": 1,
+          "lines": 91,
+          "time": ""
+        },
+        {
+          "paper": "協作工具",
+          "hits": [3, 12, 15, 16, 18],
+          "regressions": 0,
+          "lines": 51,
+          "time": ""
+        },
+        {
+          "paper": "商務規則",
+          "hits": [],
+          "regressions": 1,
+          "lines": 150,
+          "time": ""
+        },
+        {
+          "paper": "通知",
+          "hits": [5, 10],
+          "regressions": 0,
+          "lines": 43,
+          "time": ""
+        },
+        {
+          "paper": "請求分流",
+          "hits": [3],
+          "regressions": 0,
+          "lines": 118,
+          "time": ""
+        },
+        {
+          "paper": "雲端執行",
+          "hits": [13],
+          "regressions": 0,
+          "lines": 28,
+          "time": ""
+        },
+        {
+          "paper": "資源排隊",
+          "hits": [1, 2, 7, 13],
+          "regressions": 2,
+          "lines": 92,
+          "time": ""
         }
       ]
     },
