@@ -14,7 +14,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
   assert.equal(total, 177);
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
   assert.equal(new Set(ranking.map((m) => m.name)).size, 21);
-  assert.deepEqual(ranking.map((m) => m.net), [103, 100, 98, 93, 87, 79, 75, 74, 72, 65, 64, 49, 45, 38, 31, 31, 29, 26, 23, 19, 3]);
+  assert.deepEqual(ranking.map((m) => m.net), [103, 100, 98, 93, 87, 79, 75, 74, 72, 65, 64, 49, 45, 38, 31, 31, 29, 26, 23, 19, 10]);
   assert.equal(ranking.map((m) => m.tier).join(""), "SSSSSAAAAAABBCCCCCCDD");
   // 分級看淨題落在哪一段，頁面說明寫的是同一組門檻。
   const tierOf = (net: number) => (net >= 80 ? "S" : net >= 55 ? "A" : net >= 40 ? "B" : net >= 20 ? "C" : "D");
@@ -52,19 +52,19 @@ test("all models take the same nine papers; net scores retain negative runs and 
     assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
     assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
   }
-  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1423);
-  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 219);
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1419);
+  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 208);
   assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 9);
   assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 36);
   // 頁面說明裡寫死的兩個數字。
-  assert.equal(ranking.reduce((sum, m) => sum + m.compound, 0), 65);
-  assert.match(page, /這批 219 項回歸錯誤裡有 65 項來自跨步驟測試/);
+  assert.equal(ranking.reduce((sum, m) => sum + m.compound, 0), 63);
+  assert.match(page, /這批 208 項回歸錯誤裡有 63 項來自跨步驟測試/);
   assert.equal(ranking.filter((m) => m.tier === "S").length, 5);
   assert.match(page, />五款 S 級<\/button>/);
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 20);
+  assert.equal(insights.length, 21);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -145,12 +145,17 @@ test("the Fable effort story matches the effort data", () => {
 test("the Astra and Fable effort story matches the effort data", () => {
   const { ranking } = buildScoreboard(data);
   const solved = (v: { runs: { paper: string; hits: number[] }[] }) => new Set(v.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
-  const [astra, fable] = ["Astra 6.3", "Fable 5.2"].map((name) => ranking.find((m) => m.name === name)!.variants);
-  for (const list of [astra, fable]) assert.deepEqual(list.map((v) => v.effort), ["medium", "xhigh", "max"]);
+  const [all, fable] = ["Astra 6.3", "Fable 5.2"].map((name) => ranking.find((m) => m.name === name)!.variants);
+  assert.deepEqual(all.map((v) => v.effort), ["low", "medium", "high", "xhigh", "max"]);
+  assert.deepEqual(fable.map((v) => v.effort), ["medium", "xhigh", "max"]);
+  const astra = all.filter((v) => fable.some((f) => f.effort === v.effort));
   const usd = (price: string) => price.replace("US$", "");
   const story = insights.find((s) => s.id === "astra-effort")!;
-  assert.deepEqual(story.rows, astra.map((v, i) => [v.effort, v.net, usd(v.price), fable[i].net, usd(fable[i].price)].map(String)));
-  assert.deepEqual(astra.map((v) => [v.hits, v.regressions]), [[92, 17], [110, 23], [113, 27]]);
+  assert.deepEqual(story.rows, all.map((v) => {
+    const other = fable.find((f) => f.effort === v.effort);
+    return [v.effort, v.net, usd(v.price), other?.net ?? "—", other ? usd(other.price) : "—"].map(String);
+  }));
+  assert.deepEqual(all.map((v) => [v.hits, v.regressions]), [[76, 21], [92, 17], [109, 23], [110, 23], [113, 27]]);
   assert.deepEqual([fable[0].hits, fable[2].hits, fable[2].regressions], [65, 113, 5]);
 
   const [quick, , deep] = astra.map(solved);
@@ -161,8 +166,47 @@ test("the Astra and Fable effort story matches the effort data", () => {
   for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
   const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
   assert.deepEqual([hard.length, ...[quick, theirs].map((s) => hard.filter((id) => s.has(id)).length)], [27, 12, 13]);
-  assert.deepEqual(astra.map((v) => v.runs[0].hits.length), [18, 25, 31]);
-  assert.deepEqual(astra.map((v) => v.runs.find((r) => r.paper === "資源排隊")!.regressions), [13, 4, 10]);
+  assert.deepEqual(all.map((v) => v.runs.find((r) => r.paper === "資源排隊")!.regressions), [16, 13, 10, 4, 10]);
+});
+
+test("the Sol and Luna effort story matches the effort data", () => {
+  const { ranking } = buildScoreboard(data);
+  const [astra, sol, luna] = ["Astra 6.3", "Sol 6.2", "Luna 6"].map((name) => ranking.find((m) => m.name === name)!.variants);
+  const usd = (price: string) => price.replace("US$", "");
+  const story = insights.find((s) => s.id === "sol-luna-effort")!;
+  assert.deepEqual(story.rows, sol.map((v, i) => [v.effort, v.net, usd(v.price), luna[i].net, usd(luna[i].price)].map(String)));
+  assert.deepEqual(sol.map((v) => [v.hits, v.regressions]), [[65, 34], [71, 29], [80, 22], [78, 33], [93, 42]]);
+  assert.deepEqual(luna.map((v) => [v.hits, v.regressions]), [[5, 4], [11, 3], [15, 7], [33, 25], [31, 21]]);
+  const on = (v: (typeof sol)[number], paper: string) => v.runs.find((r) => r.paper === paper)!;
+  const queue = sol.map((v) => on(v, "資源排隊"));
+  assert.deepEqual(queue.map((r) => r.regressions), [20, 12, 9, 22, 25]);
+  assert.ok(queue.every((r) => r.regressions > r.hits.length));
+  assert.deepEqual(sol.map((v, i) => v.net - queue[i].hits.length + queue[i].regressions), [45, 47, 60, 57, 67]);
+  // 商務規則卷：Luna 五份都編譯不過，記 0 題、1 項回歸；另外兩款每檔都有命中。
+  assert.ok(luna.every((v) => on(v, "商務規則").hits.length === 0 && on(v, "商務規則").regressions === 1));
+  assert.ok([...sol, ...astra].every((v) => on(v, "商務規則").hits.length > 0));
+});
+
+test("stories that count hard and easy bugs or matching answers follow the board", () => {
+  const { ranking } = buildScoreboard(data);
+  const solved = (m: { runs: { paper: string; hits: number[] }[] }) => new Set(m.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
+  const owners = new Map<string, number>();
+  for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
+  const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
+  const easy = [...owners].filter(([, n]) => n >= 18).map(([id]) => id);
+  const story = insights.find((s) => s.id === "ceiling-floor")!;
+  assert.deepEqual(story.headers, ["模型", `難題（共 ${hard.length}）`, `漏掉的送分題（共 ${easy.length}）`]);
+  for (const [name, ceiling, floor] of story.rows) {
+    const own = solved(ranking.find((m) => m.name === name || m.name.startsWith(`${name} `))!);
+    assert.deepEqual([ceiling, floor], [hard.filter((id) => own.has(id)).length, easy.filter((id) => !own.has(id)).length].map(String), name);
+  }
+
+  const pairs = ranking.flatMap((a, i) => ranking.slice(i + 1).flatMap((b) => a.runs.map((r, k) => [r, b.runs[k]])))
+    .filter(([a, b]) => a.hits.length > 0 && [...a.hits].sort().join() === [...b.hits].sort().join())
+    .map(([a, b]) => Math.sign(a.regressions - b.regressions) * Math.sign(a.lines - b.lines));
+  const count = (sign: number) => pairs.filter((s) => s === sign).length;
+  assert.deepEqual([pairs.length, count(0), count(1), count(-1)], [58, 37, 16, 5]);
+  assert.match(insights.find((s) => s.id === "same-five")!.paragraphs[2], /58 對作答[^]*37 對回歸一樣多，16 對[^]*5 對剛好相反/);
 });
 
 test("tables that repeat board numbers stay in step with the board", () => {

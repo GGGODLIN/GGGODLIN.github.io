@@ -8,6 +8,11 @@ interface Props {
 
 const { model, place } = Astro.props;
 const priceOf = (text: string) => Number(text.replace(/[^\d.]/g, ""));
+// 不到 10 美元的檔位取整數會變成 US$0，保留到分。
+const priceLabel = (text: string) => {
+  const usd = priceOf(text);
+  return `US$${usd < 10 ? usd.toFixed(2) : Math.round(usd).toLocaleString("en-US")}`;
+};
 const topNet = Math.max(...model.variants.map((v) => v.net));
 const topPrice = Math.max(...model.variants.map((v) => priceOf(v.price)));
 ---
@@ -28,7 +33,7 @@ const topPrice = Math.max(...model.variants.map((v) => priceOf(v.price)));
         <span class="effort-net">{v.net}</span>
         <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(priceOf(v.price) / topPrice).toFixed(3)}`}><i></i><i></i></span>
         <span class="effort-name">{v.effort}</span>
-        <span class="effort-cost">US${Math.round(priceOf(v.price)).toLocaleString("en-US")}</span>
+        <span class="effort-cost">{priceLabel(v.price)}</span>
         <span class="effort-cost">{v.time}</span>
       </label>
     ))}
