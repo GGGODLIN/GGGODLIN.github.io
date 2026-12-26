@@ -1459,16 +1459,6 @@ body:has(.compare-drawer:not([hidden])) main {
 .tier-wide .story .reading-copy h4 {
   text-wrap: balance;
 }
-.tier-wide #assignment .evidence tbody td:nth-child(2) {
-  font: inherit;
-}
-.tier-wide #assignment .evidence tbody tr:first-child td:last-child,
-.tier-wide #regressions .evidence tbody tr:last-child td:first-of-type,
-.tier-wide #regressions .evidence tbody tr:nth-child(6) td:last-child,
-.tier-wide #same-five .evidence tbody tr:last-child td:last-child {
-  color: var(--accent-ink);
-  font-weight: 600;
-}
 @media (max-width: 920px) {
   .story-menu nav {
     grid-template-columns: minmax(0, 1fr);
@@ -1816,10 +1806,23 @@ body:has(.compare-drawer:not([hidden])) main {
 :is(.tier-wide, .compare-drawer) .term-info:active {
   transform: none;
 }
-/* 句中的圖示貼緊前一個詞，後面的冒號和句號才不會被 24px 點擊範圍推開。 */
-.tier-wide :is([data-term], #team-summary) .term-info,
-.compare-drawer .compare-hint .term-info {
+/* 只收掉圖示點擊區的留白。文字按鈕套用負邊距會壓到相鄰的字。 */
+.tier-wide :is([data-term], #team-summary) .term-info:empty,
+.compare-drawer .compare-hint .term-info:empty {
   margin-inline: -2px -4px;
+}
+.tier-wide .roster .cell-note [data-term] .term-info {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  margin: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.tier-wide .roster .cell-note .term-info::before {
+  content: none;
 }
 /* 列名不再各掛一個圓形圖示：名稱本身畫虛線底線，整格照樣點得到說明。 */
 :is(.tier-wide, .compare-drawer) .compare-table tbody th:has(> .term-info) {

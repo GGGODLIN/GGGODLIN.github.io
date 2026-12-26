@@ -78,7 +78,7 @@ export function annotate(node, term = node.textContent.trim(), mobile = false) {
   button.dataset.info = term;
   button.setAttribute("aria-label", `說明：${term}`);
   button.setAttribute("aria-describedby", descriptions.get(term).id);
-  if (node.matches(".rh-col, .mobile-term")) {
+  if (node.matches(".rh-col, .mobile-term, .cell-note [data-term]")) {
     button.textContent = node.textContent;
     node.replaceChildren(button);
   } else node.append(button);

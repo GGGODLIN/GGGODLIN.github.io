@@ -67,7 +67,10 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 22);
+  assert.deepEqual(insights.map((s) => s.id), [
+    "family", "effort", "astra-effort", "marginal", "ceiling-floor", "deepseek-distinct",
+    "request-routing", "blind-spots", "regressions", "costs",
+  ]);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -119,13 +122,19 @@ test("effort variants keep the ranking on the default effort and match the effor
   assert.deepEqual([sonnet[0], sonnet[4]].map((v) => v.runs[0].hits.length), [1, 30]);
 });
 
-test("the Fable effort story matches the effort data", () => {
+test("Fable's three efforts agree with the hard-question and routing comparisons", () => {
   const { ranking } = buildScoreboard(data);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
   const solved = (v: { runs: { paper: string; hits: number[] }[] }) => new Set(v.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
   const { variants } = byName("Fable 5.2");
-  const story = insights.find((s) => s.id === "fable-max")!;
-  assert.deepEqual(story.rows, variants.map((v) => [v.effort, v.net, v.time, v.price.replace("US$", "")].map(String)));
+  assert.deepEqual(variants.map((v) => v.runs.find((r) => r.paper === "請求分流")!.hits.length), [3, 3, 3]);
+  const story = insights.find((s) => s.id === "request-routing")!;
+  const scores = [variants[1], byName("Carbon").variants[0], variants[2], byName("Opus 5.6").variants[4]];
+  assert.deepEqual(story.rows, scores.map((v, i) => {
+    const paper = v.runs.find((r) => r.paper === "請求分流")!;
+    const net = paper.hits.length - paper.regressions;
+    return [`${["Fable", "Carbon", "Fable", "Opus 5.6"][i]} ${v.effort}`, v.net - net, net, v.net].map(String);
+  }));
   const [medium, xhigh, max] = variants.map(solved);
   assert.equal(max.size - xhigh.size, 12);
   assert.deepEqual([ranking[0].name, ranking[0].net, ranking[2].name], ["Opus 5.6", 103, "Fable 5.2"]);
@@ -172,12 +181,9 @@ test("the Astra and Fable effort story matches the effort data", () => {
   assert.deepEqual(all.map((v) => v.runs.find((r) => r.paper === "資源排隊")!.regressions), [16, 13, 10, 4, 10]);
 });
 
-test("the Sol and Luna effort story matches the effort data", () => {
+test("Sol and Luna reviews use net results including regressions across efforts", () => {
   const { ranking } = buildScoreboard(data);
   const [astra, sol, luna] = ["Astra 6.3", "Sol 6.2", "Luna 6"].map((name) => ranking.find((m) => m.name === name)!.variants);
-  const usd = (price: string) => price.replace("US$", "");
-  const story = insights.find((s) => s.id === "sol-luna-effort")!;
-  assert.deepEqual(story.rows, sol.map((v, i) => [v.effort, v.net, usd(v.price), luna[i].net, usd(luna[i].price)].map(String)));
   assert.deepEqual(sol.map((v) => [v.hits, v.regressions]), [[65, 34], [71, 29], [80, 22], [78, 33], [93, 42]]);
   assert.deepEqual(luna.map((v) => [v.hits, v.regressions]), [[5, 4], [11, 3], [15, 7], [33, 25], [31, 21]]);
   const on = (v: (typeof sol)[number], paper: string) => v.runs.find((r) => r.paper === paper)!;
@@ -190,12 +196,13 @@ test("the Sol and Luna effort story matches the effort data", () => {
   assert.ok([...sol, ...astra].every((v) => on(v, "商務規則").hits.length > 0));
 });
 
-test("the Terra effort story matches the effort data", () => {
+test("the Terra review compares additional hits and regressions at max", () => {
   const { ranking } = buildScoreboard(data);
   const variantsOf = (name: string) => ranking.find((m) => m.name === name)!.variants;
   const terra = variantsOf("Terra 6.1");
-  const story = insights.find((s) => s.id === "terra-effort")!;
-  assert.deepEqual(story.rows, terra.map((v) => [v.effort, v.hits, v.regressions, v.net, v.price.replace("US$", "")].map(String)));
+  const medium = terra.find((v) => v.effort === "medium")!;
+  const max = terra.find((v) => v.effort === "max")!;
+  assert.deepEqual([max.hits - medium.hits, max.regressions - medium.regressions], [27, 21]);
   assert.deepEqual(terra.map((v) => v.time), ["18m", "22m", "25m", "37m", "4h 09m"]);
   const on = (effort: string, paper: string) => terra.find((v) => v.effort === effort)!.runs.find((r) => r.paper === paper)!;
   assert.deepEqual([on("xhigh", "資源排隊").regressions, on("max", "資源排隊").regressions], [16, 18]);
@@ -212,50 +219,64 @@ test("stories that count hard and easy bugs or matching answers follow the board
   const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
   const easy = [...owners].filter(([, n]) => n >= 19).map(([id]) => id);
   const story = insights.find((s) => s.id === "ceiling-floor")!;
-  assert.deepEqual(story.headers, ["模型", `難題（共 ${hard.length}）`, `漏掉的送分題（共 ${easy.length}）`]);
-  for (const [name, ceiling, floor] of story.rows) {
+  assert.deepEqual(story.headers, ["模型", "送分題", "一般題", "難題"]);
+  assert.deepEqual([easy.length, owners.size - easy.length - hard.length, hard.length], [22, 96, 24]);
+  for (const [name, ...counts] of story.rows) {
     const own = solved(ranking.find((m) => m.name === name || m.name.startsWith(`${name} `))!);
-    assert.deepEqual([ceiling, floor], [hard.filter((id) => own.has(id)).length, easy.filter((id) => !own.has(id)).length].map(String), name);
+    const basic = easy.filter((id) => own.has(id)).length;
+    const rare = hard.filter((id) => own.has(id)).length;
+    assert.deepEqual(counts, [basic, own.size - basic - rare, rare].map(String), name);
   }
 
   const pairs = ranking.flatMap((a, i) => ranking.slice(i + 1).flatMap((b) => a.runs.map((r, k) => [r, b.runs[k]])))
-    .filter(([a, b]) => a.hits.length > 0 && [...a.hits].sort().join() === [...b.hits].sort().join())
+    .filter(([a, b]) => a.hits.length === b.hits.length && a.lines !== b.lines)
     .map(([a, b]) => Math.sign(a.regressions - b.regressions) * Math.sign(a.lines - b.lines));
   const count = (sign: number) => pairs.filter((s) => s === sign).length;
-  assert.deepEqual([pairs.length, count(0), count(1), count(-1)], [60, 39, 17, 4]);
-  assert.match(insights.find((s) => s.id === "same-five")!.paragraphs[2], /60 對作答[^]*39 對回歸一樣多，17 對[^]*4 對剛好相反/);
+  assert.deepEqual([pairs.length, count(1), count(0), count(-1)], [192, 90, 87, 15]);
+  assert.match(insights.find((s) => s.id === "regressions")!.paragraphs[2], /192 對.*90 對.*87 對.*15 對/);
 });
 
 test("tables that repeat board numbers stay in step with the board", () => {
   const { ranking } = buildScoreboard(data);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
   const rowsOf = (id: string) => insights.find((s) => s.id === id)!.rows;
-  assert.deepEqual(rowsOf("regressions"), byName("Terra 6.1").runs.map((r, i) =>
-    [r.paper, r.regressions, byName("Astra 6.3").runs[i].regressions].map(String)));
+  assert.deepEqual(rowsOf("regressions"), ["Kimi K3.1 Pro", "Sol 6.2"].map(byName).map((m) => {
+    const counts = m.runs.map((r) => r.regressions);
+    return [m.name.split(" ")[0], counts.filter((n) => n > 0).length, m.regressions, Math.max(...counts)].map(String);
+  }));
   // PR Review 頁引用了這個榜的淨題和名次。
   const review = readFileSync(new URL("../src/pages/tier/pr-review.astro", import.meta.url), "utf8");
   assert.deepEqual([ranking[2], ranking[13]].map((m) => [m.name, m.net]), [["Fable 5.2", 98], ["Terra 6.1", 44]]);
   assert.match(review, /Fable 5\.2 扣掉回歸錯誤後還有 98 題，排第三。Terra 6\.1 開 max 是 44 題，排第十四/);
   const usd = (price: string) => price.replace("US$", "");
-  const nets = (name: string) => byName(name).runs.map((r) => String(r.hits.length - r.regressions));
+  assert.deepEqual(rowsOf("costs"), ["Opus 5.5", "DeepSeek 1214", "Opus 5.6", "Fable 5.2"].map(byName).map((m) =>
+    [m.name.replace(" 1214", ""), m.lines.toLocaleString("en-US"), m.time, usd(m.price)]));
+});
 
-  const [opus, carbon] = [nets("Opus 5.6"), nets("Carbon")];
-  assert.deepEqual(rowsOf("close-call"), byName("Carbon").runs.map((r, i) => [r.paper, opus[i], carbon[i]]));
-  assert.deepEqual(rowsOf("same-tier"), ranking.filter((m) => m.tier === "A").slice(0, 4).map((m) =>
-    [m.name.replace(" 1214", ""), String(m.net), m.time, usd(m.price)]));
-  const pairs = ["Opus 5.6", "Opus 5.5", "Sonnet 5.6", "Sonnet 5.5"].map(byName);
-  const [hits, , regressions, lines, price] = rowsOf("claude-pairs").map((row) => row.slice(1));
-  assert.deepEqual(hits, pairs.map((m) => String(m.hits)));
-  assert.deepEqual(regressions, pairs.map((m) => String(m.regressions)));
-  assert.deepEqual(lines, pairs.map((m) => m.lines.toLocaleString("en-US")));
-  assert.deepEqual(price, pairs.map((m) => usd(m.price)));
-  assert.deepEqual(rowsOf("kimi-sol"), ["Kimi K3.1 Pro", "Sol 6.2"].map(byName).map((m) =>
-    [m.name.split(" ")[0], m.hits, m.regressions, m.net].map(String)));
-  const usage = (names: string[]) => names.map(byName).map((m) => [m.time, usd(m.price)]);
-  for (const [id, names] of [["helium-hydrogen", ["Helium", "Hydrogen"]], ["mimo-minimax", ["MiMo V2.6 Pro", "MiniMax M3.1"]]] as const) {
-    const [time, cost] = rowsOf(id).slice(-2).map((row) => row.slice(1));
-    assert.deepEqual(usage([...names]), [0, 1].map((i) => [time[i], cost[i]]), id);
+test("family, DeepSeek and saturation compare distinct hits, not net scores", () => {
+  const { ranking, total } = buildScoreboard(data);
+  const solved = (m: { runs: { paper: string; hits: number[] }[] }) =>
+    new Set(m.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
+  const rowsOf = (id: string) => insights.find((s) => s.id === id)!.rows;
+  assert.deepEqual(rowsOf("family"), ["Claude", "Gemini", "GPT"].map((family) => {
+    const group = ranking.filter((m) => m.display.startsWith(family));
+    const hits = new Set(group.flatMap((m) => [...solved(m)])).size;
+    return [family, group[0].hits, hits, hits - group[0].hits].map(String);
+  }));
+  const answers = new Map(ranking.map((m) => [m.name, solved(m)]));
+  for (const [name, peer, fraction] of rowsOf("deepseek-distinct")) {
+    const key = name === "DeepSeek" ? "DeepSeek 1214" : name;
+    const own = answers.get(key)!;
+    const common = (other: string) => [...own].filter((id) => answers.get(other)!.has(id)).length;
+    assert.notEqual(key, peer);
+    assert.equal(common(peer), Math.max(...[...answers.keys()].filter((n) => n !== key).map(common)));
+    assert.equal(fraction, `${common(peer)} / ${own.size}`);
   }
+  const variants = ranking.flatMap((m) => m.variants);
+  const best = Math.max(...variants.map((v) => v.hits));
+  const union = new Set(variants.flatMap((v) => [...solved(v)])).size;
+  const parts = insights.find((s) => s.id === "blind-spots")!.entries.map(([label]) => parseInt(label, 10));
+  assert.deepEqual(parts, [best, union - best, total - union]);
 });
 
 test("one effort picker drives the ranking row and the model details with native radios", () => {
@@ -305,11 +326,11 @@ test("team summary and best-lineup lists wrap only between names, never inside o
   assert.match(script, /lineup\.append\(keepTogether\(labels\.filter\(\(_, i\) => group\.mask & bits\[i\]\)\), ties\);/);
 });
 
-test("info icons inside sentences hug their term so following punctuation is not pushed away", () => {
-  assert.match(
-    styles(),
-    /\.tier-wide :is\(\[data-term\], #team-summary\) \.term-info,\s*\.compare-drawer \.compare-hint \.term-info\s*\{[^}]*margin-inline:\s*-2px -4px;/,
-  );
+test("only empty info icons use negative margins, not inline words in reviews", () => {
+  const css = styles();
+  const iconMargins = /\.tier-wide :is\(\[data-term\], #team-summary\) \.term-info:empty,\s*\.compare-drawer \.compare-hint \.term-info:empty\s*\{[^}]*margin-inline:\s*-2px -4px;/;
+  assert.ok(iconMargins.test(css), "inline words must not overlap the following character");
+  assert.match(css, /\.cell-note \[data-term\] \.term-info\s*\{[^}]*margin:\s*0;/);
 });
 
 test("table row names and narrow table headers use a dotted underline instead of a separate info icon", () => {
