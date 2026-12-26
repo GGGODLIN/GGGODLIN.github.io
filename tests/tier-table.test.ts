@@ -64,7 +64,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 21);
+  assert.equal(insights.length, 22);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -185,6 +185,20 @@ test("the Sol and Luna effort story matches the effort data", () => {
   // 商務規則卷：Luna 五份都編譯不過，記 0 題、1 項回歸；另外兩款每檔都有命中。
   assert.ok(luna.every((v) => on(v, "商務規則").hits.length === 0 && on(v, "商務規則").regressions === 1));
   assert.ok([...sol, ...astra].every((v) => on(v, "商務規則").hits.length > 0));
+});
+
+test("the Terra effort story matches the effort data", () => {
+  const { ranking } = buildScoreboard(data);
+  const variantsOf = (name: string) => ranking.find((m) => m.name === name)!.variants;
+  const terra = variantsOf("Terra 6.1");
+  const story = insights.find((s) => s.id === "terra-effort")!;
+  assert.deepEqual(story.rows, terra.map((v) => [v.effort, v.hits, v.regressions, v.net, v.price.replace("US$", "")].map(String)));
+  assert.deepEqual(terra.map((v) => v.time), ["18m", "22m", "25m", "37m", "4h 09m"]);
+  const on = (effort: string, paper: string) => terra.find((v) => v.effort === effort)!.runs.find((r) => r.paper === paper)!;
+  assert.deepEqual([on("xhigh", "資源排隊").regressions, on("max", "資源排隊").regressions], [16, 18]);
+  assert.deepEqual([on("high", "後端").hits.length, on("high", "後端").regressions], [0, 12]);
+  const sol = variantsOf("Sol 6.2").find((v) => v.effort === "high")!;
+  assert.deepEqual([sol.net, sol.time, sol.price], [58, "2h 18m", "US$16.06"]);
 });
 
 test("stories that count hard and easy bugs or matching answers follow the board", () => {
