@@ -1,91 +1,104 @@
 {
   "updated": "2026-12-26",
-  "prs": 16,
-  "issues": 79,
-  "public": {
-    "prs": 13, "issues": 95, "found": 91, "general": 39,
-    "small": { "prs": 9, "issues": 38 },
-    "large": { "prs": 4, "issues": 57 },
-    "models": [
-      { "name": "Astra 6.3", "hits": 68, "general": 29, "unique": 26, "small": 31, "large": 37 },
-      { "name": "Neon", "hits": 33, "general": 21, "unique": 7, "small": 12, "large": 21 },
-      { "name": "Sonnet 5.6", "hits": 32, "general": 26, "unique": 2, "small": 15, "large": 17 },
-      { "name": "Opus 5.6", "hits": 30, "general": 24, "unique": 2, "small": 17, "large": 13 },
-      { "name": "Terra 6.1", "hits": 27, "general": 16, "unique": 1, "small": 17, "large": 10 },
-      { "name": "Fable 5.2", "hits": 24, "general": 21, "unique": 0, "small": 14, "large": 10 },
-      { "name": "Helium", "hits": 23, "general": 15, "unique": 3, "small": 9, "large": 14 },
-      { "name": "Opus 5.5", "hits": 22, "general": 20, "unique": 0, "small": 12, "large": 10 },
-      { "name": "DeepSeek 1214", "hits": 17, "general": 13, "unique": 1, "small": 12, "large": 5 },
-      { "name": "SWE-2.1", "hits": 16, "general": 13, "unique": 0, "small": 10, "large": 6 },
-      { "name": "SWE-2 Max", "hits": 15, "general": 10, "unique": 2, "small": 10, "large": 5 }
-    ]
-  },
+  "issues": 174,
+  "found": 166,
+  "effortPrs": 5,
+  "groups": [
+    { "key": "own", "label": "我的專案", "prs": 16 },
+    { "key": "small", "label": "公開小型 PR", "prs": 9 },
+    { "key": "large", "label": "公開大型 PR", "prs": 4 }
+  ],
   "models": [
     {
       "name": "Astra 6.3",
       "setup": "Codex CLI · xhigh",
-      "hits": 62, "points": 53.5, "unique": 24, "covered": 15,
-      "review": "第一筆存成功，清單還沒更新就改第二筆，結果把第一筆改回去了。這種只改一次就看不出來的錯，11 款裡只有它抓到。操作順序會影響結果的 PR，我會先看它的意見。"
-    },
-    {
-      "name": "Opus 5.6",
-      "setup": "Claude Code · xhigh",
-      "hits": 30, "points": 26.5, "unique": 1, "covered": 11,
-      "review": "關掉卡片後，鍵盤焦點沒跟著移到下一張。兩個不同的入口，文字截短後又撞名。這兩處它都看到了，但換到一份有 10 個已知問題的儀表板 PR，它只抓到重複計數。"
-    },
-    {
-      "name": "Neon",
-      "setup": "Antigravity CLI ＋ 桌面版",
-      "hits": 28, "points": 25.5, "unique": 1, "covered": 11,
-      "review": "同一頁切換兩組資料，兩邊都讀到快取時，圖上可能還留著上一組的基準線。這點只有它提出來。我對過修正前後的程式碼，還沒在畫面上重現。"
+      "unique": 37,
+      "review": "第一筆存成功，清單還沒更新就改第二筆，結果把第一筆改回去了。這種只改一次就看不出來的錯，11 款裡只有它抓到。操作順序會影響結果的 PR，我會先看它的意見。",
+      "sheets": { "own": [11, 42, 3, 0, 15], "small": [13, 10, 3, 0, 9], "large": [15, 19, 1, 0, 4] },
+      "efforts": [
+        { "effort": "low", "score": 31, "minutes": 7 },
+        { "effort": "medium", "score": 53.5, "minutes": 12 },
+        { "effort": "high", "score": 82.5, "minutes": 35 },
+        { "effort": "xhigh", "score": 90, "minutes": 55 },
+        { "effort": "max", "score": 94, "minutes": 66 }
+      ]
     },
     {
       "name": "Sonnet 5.6",
       "setup": "Claude Code · xhigh",
-      "hits": 27, "points": 23, "unique": 2, "covered": 12,
-      "review": "同一個功能，一邊寫「已啟用」，旁邊又叫你去啟用。另一張圖說好一個對象一格，同一個對象卻占了兩格。這兩處畫面自己打架的地方，只有它指出來。"
+      "unique": 3,
+      "review": "同一個功能，一邊寫「已啟用」，旁邊又叫你去啟用。另一張圖說好一個對象一格，同一個對象卻占了兩格。這兩處畫面自己打架的地方，只有它指出來。",
+      "sheets": { "own": [7, 17, 0, 0, 12], "small": [11, 2, 1, 0, 9], "large": [15, 2, 0, 0, 4] }
     },
     {
-      "name": "Terra 6.1",
-      "setup": "Codex CLI · xhigh",
-      "hits": 25, "points": 22.5, "unique": 1, "covered": 12,
-      "review": "兩地時差讓資料算到錯的那一天，數值更新了 API 卻還在用舊的預測，這兩處它都沒放過。換成重新抓資料失敗，連開著的視窗也跟著消失，它反而漏了。"
+      "name": "Opus 5.6",
+      "setup": "Claude Code · xhigh",
+      "unique": 3,
+      "review": "關掉卡片後，鍵盤焦點沒跟著移到下一張。兩個不同的入口，文字截短後又撞名。這兩處它都看到了，但換到一份有 10 個已知問題的儀表板 PR，它只抓到重複計數。",
+      "sheets": { "own": [8, 22, 0, 0, 11], "small": [12, 3, 1, 0, 9], "large": [10, 3, 0, 0, 4] }
+    },
+    {
+      "name": "Neon",
+      "setup": "Antigravity CLI ＋ 桌面版 · xhigh",
+      "unique": 8,
+      "review": "同一頁切換兩組資料，兩邊都讀到快取時，圖上可能還留著上一組的基準線。這點只有它提出來。我對過修正前後的程式碼，還沒在畫面上重現。",
+      "sheets": { "own": [9, 18, 0, 0, 11], "small": [9, 2, 1, 0, 9], "large": [13, 8, 0, 1, 4] }
     },
     {
       "name": "Fable 5.2",
       "setup": "Claude Code · xhigh",
-      "hits": 22, "points": 20, "unique": 0, "covered": 11,
-      "review": "有 11 個問題，至少 9 款模型都抓到了，它一個也沒漏。反過來看，它命中的 22 個問題，每個都至少還有 3 款也看到。要找少有人注意的錯，我不會只看這份。"
+      "unique": 0,
+      "review": "有 22 個問題，至少 9 款模型都抓到了，它一個也沒漏。反過來看，它命中的 46 個問題，每個都至少還有 2 款也看到。要找少有人注意的錯，我不會只看這份。",
+      "sheets": { "own": [7, 15, 0, 0, 11], "small": [11, 2, 0, 0, 9], "large": [10, 0, 0, 0, 4] }
     },
     {
       "name": "Opus 5.5",
-      "setup": "Claude Code",
-      "hits": 21, "points": 19.5, "unique": 0, "covered": 10,
-      "review": "重新安裝後設定不見了，方案降級後想取消原來的設定卻取消不了。它注意到設定存下來之後的事，反倒漏了編輯當下，存檔失敗卻把草稿清掉的問題。"
+      "setup": "Claude Code · xhigh",
+      "unique": 0,
+      "review": "重新安裝後設定不見了，方案降級後想取消原來的設定卻取消不了。它注意到設定存下來之後的事，反倒漏了編輯當下，存檔失敗卻把草稿清掉的問題。",
+      "sheets": { "own": [8, 13, 0, 0, 10], "small": [10, 1, 1, 0, 9], "large": [10, 0, 0, 0, 4] }
     },
     {
-      "name": "SWE-2 Max",
-      "setup": "Claude Code · max",
-      "hits": 19, "points": 16, "unique": 0, "covered": 8,
-      "review": "有份改卡片的 PR，它抓到的 4 個問題，3 個跟鍵盤或螢幕閱讀器有關。只盯著畫面很容易忘了問：光聽按鈕名稱，分得出來關掉的是哪張卡片嗎？"
+      "name": "Terra 6.1",
+      "setup": "Codex CLI · xhigh",
+      "unique": 2,
+      "review": "兩地時差讓資料算到錯的那一天，數值更新了 API 卻還在用舊的預測，這兩處它都沒放過。換成重新抓資料失敗，連開著的視窗也跟著消失，它反而漏了。",
+      "sheets": { "own": [9, 14, 1, 1, 12], "small": [9, 6, 1, 2, 9], "large": [8, 2, 0, 0, 4] },
+      "efforts": [
+        { "effort": "low", "score": 10, "minutes": 7 },
+        { "effort": "medium", "score": 14.5, "minutes": 6 },
+        { "effort": "high", "score": 20.5, "minutes": 9 },
+        { "effort": "xhigh", "score": 32, "minutes": 10 },
+        { "effort": "max", "score": 73, "minutes": 77 }
+      ]
     },
     {
-      "name": "DeepSeek 1214",
-      "setup": "Claude Code · high",
-      "hits": 17, "points": null, "unique": 0, "covered": 9,
-      "review": "初判有兩個發現值得分開看。第一次沒拿到設定，程式沒再補抓；已經開了視窗，再抓一次資料失敗，視窗卻消失了。它兩個都報了，這批答卷還沒經過同一套盲判。"
+      "name": "Helium",
+      "setup": "Antigravity CLI ＋ 桌面版 · xhigh",
+      "unique": 3,
+      "review": "「查詢失敗」不等於「查到零筆」，「只抓了 20 筆」也不等於「總共 20 筆」。這兩處它都抓到了。同一頁換成把連結開在新分頁，結果仍停在原頁，它就漏了。",
+      "sheets": { "own": [5, 7, 0, 0, 7], "small": [8, 1, 0, 0, 8], "large": [7, 6, 1, 0, 4] }
     },
     {
       "name": "SWE-2.1",
       "setup": "Claude Code · xhigh",
-      "hits": 14, "points": 12, "unique": 1, "covered": 8,
-      "review": "升級功能還在，頁首的入口卻換成一顆按不動的「啟用」。從橫幅還能升級，只試這條路就會漏掉頁首的問題。11 款裡只有它抓到。"
+      "unique": 1,
+      "review": "升級功能還在，頁首的入口卻換成一顆按不動的「啟用」。從橫幅還能升級，只試這條路就會漏掉頁首的問題。11 款裡只有它抓到。",
+      "sheets": { "own": [4, 10, 0, 0, 8], "small": [9, 0, 0, 0, 9], "large": [4, 2, 0, 1, 4] }
     },
     {
-      "name": "Helium",
-      "setup": "Antigravity CLI",
-      "hits": 13, "points": 11.5, "unique": 0, "covered": 7,
-      "review": "「查詢失敗」不等於「查到零筆」，「只抓了 20 筆」也不等於「總共 20 筆」。這兩處它都抓到了。同一頁換成把連結開在新分頁，結果仍停在原頁，它就漏了。"
+      "name": "DeepSeek 1214",
+      "setup": "Claude Code · high",
+      "unique": 1,
+      "review": "有兩個發現值得分開看。第一次沒拿到設定，程式沒再補抓；已經開了視窗，再抓一次資料失敗，視窗卻消失了。兩個它都報了，但有份大型 PR 也說錯兩條，剛好把分數扣光。",
+      "sheets": { "own": [4, 12, 0, 0, 9], "small": [9, 2, 1, 0, 8], "large": [4, 1, 0, 2, 4] }
+    },
+    {
+      "name": "SWE-2 Max",
+      "setup": "Claude Code · max",
+      "unique": 1,
+      "review": "有份改卡片的 PR，它抓到的 4 個問題，3 個跟鍵盤或螢幕閱讀器有關。只盯著畫面很容易忘了問：光聽按鈕名稱，分得出來關掉的是哪張卡片嗎？",
+      "sheets": { "own": [5, 13, 0, 0, 8], "small": [6, 2, 0, 0, 7], "large": [4, 1, 0, 1, 3] }
     }
   ]
 }

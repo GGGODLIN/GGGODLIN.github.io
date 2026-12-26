@@ -1,0 +1,155 @@
+---
+import data from "../data/tier-pr-review.json";
+import hunt from "../data/tier-table.json";
+import { MAX_PINNED_MODELS } from "../data/tier-compare";
+import { buildReviewBoard } from "../data/tier-pr";
+
+const board = buildReviewBoard(data);
+type Model = (typeof board)[number];
+const prs = data.groups.reduce((sum, group) => sum + group.prs, 0);
+const displayOf = (name: string) => hunt.models.find((model) => model.name === name)?.display ?? name;
+const signed = (value: number) => String(value).replace("-", "−");
+const columns: [string, string, (model: Model) => string][] = [
+  ["net", "得分", (m) => signed(m.score)],
+  ["hit", "明顯", (m) => String(m.major)],
+  ["alert", "輕微", (m) => String(m.minor)],
+  ["only", "倒扣", (m) => signed(m.penalty)],
+  ["diff", "獨家", (m) => String(m.unique)],
+  ["time", "有命中的 PR", (m) => `${m.covered} / ${prs}`],
+];
+---
+
+<div class="roster pr-roster" role="table" aria-labelledby="heading">
+  <div class="roster-head" role="rowgroup">
+    <div class="rh-cols cols-pr" role="row">
+      <div class="rh-col place" role="columnheader">名次</div>
+      <div class="rh-col model" role="columnheader">模型</div>
+      {columns.map(([key, label]) => <div class={`rh-col ${key}`} role="columnheader" data-pr-term={label}>{label}</div>)}
+      <div class="rh-col note" role="columnheader">我的觀察</div>
+    </div>
+  </div>
+  <div class="tier-band" role="rowgroup">
+    {board.map((m) => (
+      <div class:list={["model-row", "cols-pr", { leading: m.rank === 1 }]} id={`pr-model-${m.id}`} data-model={m.name} role="row">
+        <span class="place" role="cell">{m.rank}</span>
+        <div class="cell-model" role="rowheader">
+          <button type="button" class="model-name" data-pr-open={`pr-profile-${m.id}`} aria-haspopup="dialog" aria-controls={`pr-profile-${m.id}`}>{displayOf(m.name)}</button>
+          <div class="cell-actions">
+            <button type="button" class="pin-btn" data-pr-pin={m.id} aria-label={`對照 ${displayOf(m.name)}`} aria-pressed="false">＋ 對照</button>
+            {m.efforts && <button type="button" class="effort-link" data-pr-open={`pr-profile-${m.id}`} aria-haspopup="dialog" aria-label={`看 ${displayOf(m.name)} 各推理檔位的分數`}>看檔位</button>}
+          </div>
+        </div>
+        {columns.map(([key, label, value]) => (
+          <div class={`cell-metric ${key}`} role="cell" data-label={label}><span class="cell-val">{value(m)}</span></div>
+        ))}
+        <div class="cell-note note" role="cell" data-label="我的觀察"><span class="cell-val">{m.review}</span></div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{board.map((m) => {
+  const top = m.efforts && { score: Math.max(...m.efforts.map((v) => v.score)), minutes: Math.max(...m.efforts.map((v) => v.minutes)) };
+  return (
+    <dialog class="profile" id={`pr-profile-${m.id}`} aria-labelledby={`pr-title-${m.id}`}>
+      <div class="compare-head">
+        <h3 id={`pr-title-${m.id}`}>{displayOf(m.name)}</h3>
+        <form method="dialog"><button class="compare-chip" autofocus>關閉</button></form>
+      </div>
+      <p class="headline"><strong>第 {m.rank} 名，{signed(m.score)} 分。</strong>抓到 {m.major} 個明顯、{m.minor} 個輕微的問題，倒扣 {-m.penalty || 0} 分。</p>
+      <p class="explain">作答設定：{m.setup}</p>
+      <div class="paper-scroll">
+        <table class="compare-table paper-table" aria-label={`${displayOf(m.name)} 各組 PR 的成績`}>
+          <thead><tr>{["PR", "份數", "明顯", "輕微", "倒扣", "得分"].map((label) => <th scope="col">{label}</th>)}</tr></thead>
+          <tbody>
+            {m.sheets.map((sheet) => (
+              <tr data-paper={sheet.label}>
+                <th scope="row">{sheet.label}</th>
+                <td>{sheet.prs}</td><td>{sheet.major}</td><td>{sheet.minor}</td><td>{signed(sheet.penalty)}</td><td class="net">{signed(sheet.score)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th scope="row">合計</th><td>{prs}</td><td>{m.major}</td><td>{m.minor}</td><td>{signed(m.penalty)}</td><td class="net">{signed(m.score)}</td></tr></tfoot>
+        </table>
+      </div>
+      {m.efforts && top && (
+        <section class="effort-trial" aria-labelledby={`pr-effort-${m.id}`}>
+          <h4 id={`pr-effort-${m.id}`}>換推理檔位會差多少？</h4>
+          <div class="effort-cols" style={`--efforts: ${m.efforts.length}`}>
+            {m.efforts.map((v) => (
+              <div class="effort-col">
+                <span class="effort-net">{v.score}</span>
+                <span class="effort-bars" aria-hidden="true" style={`--net: ${(v.score / top.score).toFixed(3)}; --price: ${(v.minutes / top.minutes).toFixed(3)}`}><i></i><i></i></span>
+                <span class="effort-name">{v.effort}</span>
+                <span class="effort-cost">{v.minutes} 分鐘</span>
+              </div>
+            ))}
+          </div>
+          <p class="effort-key"><span class="key-net">得分</span><span class="key-price">作答時間</span></p>
+          <p class="explain">這是另外的測試，只用 {data.effortPrs} 份大型公開 PR，每檔審兩次取平均，不能跟總分比。同一檔重考多半會差 14 分以內，相鄰兩檔差 10 分左右，我不會當成真的有差。</p>
+        </section>
+      )}
+    </dialog>
+  );
+})}
+
+<aside id="pr-compare" class="compare-drawer" aria-label="模型並排對照" hidden>
+  <div class="compare-head">
+    <div class="compare-head-title">
+      <strong>並排對照</strong>
+      <span id="pr-compare-count" class="compare-count" aria-live="polite">0 / {MAX_PINNED_MODELS}</span>
+    </div>
+    <div class="compare-head-actions">
+      <button type="button" id="pr-compare-toggle" class="compare-chip" aria-expanded="true" aria-controls="pr-compare-body">收合</button>
+      <button type="button" id="pr-compare-clear" class="compare-chip">清空</button>
+    </div>
+  </div>
+  <div id="pr-compare-body" class="compare-body"></div>
+</aside>
+
+<script src="../scripts/tier-pr.js"></script>
+
+<style>
+  .pr-roster .tier-band { display: block; }
+  .place { color: var(--text-secondary); font: 500 15px var(--font-mono); text-align: center; }
+  .rh-col.place { font: 550 13px/1.4 var(--font-body); }
+  .leading { background: var(--band-lead-surface); }
+  .leading :is(.place, .net .cell-val) { color: var(--accent-ink); }
+  .effort-link {
+    padding: 2px 9px;
+    border: 1px solid var(--line-medium);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 500 12px/18px var(--font-body);
+    white-space: nowrap;
+  }
+  .effort-link:hover { border-color: var(--accent); color: var(--text-primary); }
+  .effort-trial { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line-subtle); }
+  .effort-trial .effort-col { cursor: default; }
+  .effort-trial .effort-col:hover { background: none; }
+  .effort-trial .effort-bars i:first-child { background: var(--accent); }
+  @media (min-width: 769px) {
+    .cols-pr {
+      grid-template-columns: 44px minmax(176px, 1.8fr) repeat(5, minmax(56px, 0.65fr)) minmax(100px, 1fr) minmax(290px, 4.7fr);
+      align-items: center;
+      column-gap: 10px;
+    }
+  }
+  @media (min-width: 769px) and (max-width: 1179px) {
+    .cols-pr {
+      grid-template-columns: 34px minmax(150px, 1.6fr) repeat(5, minmax(48px, 0.7fr)) minmax(96px, 1fr);
+      row-gap: 6px;
+    }
+    .rh-col.note { display: none; }
+    .model-row > :is(.place, .cell-model) { grid-row: 1 / 3; }
+    .cell-note { grid-column: 3 / -1; }
+  }
+  @media (max-width: 768px) {
+    .model-row { position: relative; }
+    .model-row > .place { position: absolute; top: 16px; left: 14px; }
+    .model-row .cell-model { padding-left: 30px; }
+    .effort-link { padding: 4px 11px; }
+    .cell-metric:is(.diff, .time) { display: none; }
+  }
+</style>

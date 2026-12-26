@@ -246,8 +246,8 @@ test("tables that repeat board numbers stay in step with the board", () => {
   }));
   // PR Review 頁引用了這個榜的淨題和名次。
   const review = readFileSync(new URL("../src/pages/tier/pr-review.astro", import.meta.url), "utf8");
-  assert.deepEqual([ranking[2], ranking[13]].map((m) => [m.name, m.net]), [["Fable 5.2", 98], ["Terra 6.1", 44]]);
-  assert.match(review, /Fable 5\.2 扣掉回歸錯誤後還有 98 題，排第三。Terra 6\.1 開 max 是 44 題，排第十四/);
+  assert.deepEqual([ranking[0], ranking[4]].map((m) => [m.name, m.net]), [["Opus 5.6", 103], ["Astra 6.3", 87]]);
+  assert.match(review, /Opus 5\.6 扣掉回歸錯誤後還有 103 題，排第一，Astra 6\.3 是 87 題，排第五/);
   const usd = (price: string) => price.replace("US$", "");
   assert.deepEqual(rowsOf("costs"), ["Opus 5.5", "DeepSeek 1214", "Opus 5.6", "Fable 5.2"].map(byName).map((m) =>
     [m.name.replace(" 1214", ""), m.lines.toLocaleString("en-US"), m.time, usd(m.price)]));
