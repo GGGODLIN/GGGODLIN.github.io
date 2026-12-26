@@ -32,8 +32,9 @@ const toggle = get("compare-toggle");
 const pins = [...document.querySelectorAll("[data-pin-model]")];
 let selected = [];
 
-// 每款目前看的檔位；沒有選單的模型不在裡面，一律用預設成績。
+// 每款目前看的是哪一份成績（推理檔位或 harness）；沒有選單的模型不在裡面，一律用預設成績。
 const efforts = new Map();
+const openersOf = (id) => [...document.querySelectorAll(`[data-effort-model="${id}"]`)];
 const slotOf = (id) => efforts.get(id)?.slot ?? Number(id) - 1;
 
 // 對照欄直接讀取總榜和逐卷表，避免三處各自保留不同批次的成績。
@@ -46,6 +47,7 @@ function readColumn(id) {
   ]);
   const panel = detail.querySelector("[data-effort-panel]:not([hidden])");
   const effort = efforts.get(id);
+  const isHarness = effort && effort.key !== effort.effort;
   const tier = row.querySelector(".sr-tier-cell").textContent;
   const resources = [...panel.querySelectorAll(".costs div")].map((item) => [
     item.querySelector("dt").textContent,
@@ -57,9 +59,9 @@ function readColumn(id) {
   ]);
   return {
     id,
-    name: effort ? `${row.dataset.model}（${effort.effort}）` : row.dataset.model,
+    name: effort ? `${row.dataset.model}（${effort.key}）` : row.dataset.model,
     values: [
-      ["Tier", effort && !effort.main ? `${tier}（按 ${row.dataset.rankEffort}）` : tier],
+      ["Tier", effort && !effort.main ? `${tier}（按 ${isHarness ? row.dataset.rankHarness : row.dataset.rankEffort}）` : tier],
       ...fields,
       ...resources,
       ...papers,
@@ -196,15 +198,18 @@ for (const button of document.querySelectorAll("[data-open]")) {
       profile.close();
   });
 }
-// 總榜、詳情和對照欄共用同一個檔位，三處不會各看各的。
-function setEffort(opener, name) {
-  const id = opener.dataset.effortModel;
-  const effort = JSON.parse(opener.dataset.efforts).find((item) => item.effort === name);
+// 總榜、詳情和對照欄共用同一份成績，三處不會各看各的。
+function setEffort(id, name) {
+  const openers = openersOf(id);
+  const effort = openers.flatMap((opener) => JSON.parse(opener.dataset.efforts)).find((item) => item.key === name);
   const row = get(`model-${id}`);
   efforts.set(id, effort);
-  opener.querySelector(".effort-now").textContent = name;
-  opener.querySelector(".effort-gauge").dataset.level = effort.level;
-  opener.classList.toggle("is-changed", !effort.main);
+  for (const opener of openers) {
+    const { part } = opener.dataset;
+    opener.querySelector(".effort-now").textContent = effort[part];
+    if (part === "effort") opener.querySelector(".effort-gauge").dataset.level = effort.level;
+    opener.classList.toggle("is-changed", effort[part] !== row.dataset[part === "effort" ? "rankEffort" : "rankHarness"]);
+  }
   for (const [key, value] of Object.entries(effort.cells)) {
     const cell = row.querySelector(`.cell-metric.${key} .cell-val`);
     if (cell.textContent === value) continue;
@@ -231,8 +236,7 @@ function placePop(opener, pop) {
   pop.style.top = `${below ? bottom : box.top - height - 8}px`;
 }
 for (const opener of document.querySelectorAll("[data-effort-model]")) {
-  const id = opener.dataset.effortModel;
-  const pop = get(`effort-pop-${id}`);
+  const pop = get(opener.getAttribute("popovertarget"));
   const follow = () => placePop(opener, pop);
   pop.addEventListener("toggle", (event) => {
     const open = event.newState === "open";
@@ -241,13 +245,14 @@ for (const opener of document.querySelectorAll("[data-effort-model]")) {
     window[change]("resize", follow);
     if (!open) return;
     follow();
-    pop.querySelector("input:checked").focus({ preventScroll: true });
+    // 正在看別的檔位或 harness 時，這個選單可能沒有選中的項目。
+    (pop.querySelector("input:checked") ?? pop.querySelector("input")).focus({ preventScroll: true });
   });
-  for (const input of document.querySelectorAll(`[data-effort-picker="${id}"] input`))
-    input.addEventListener("change", () => setEffort(opener, input.value));
-  const profile = get(`profile-${id}`);
-  profile.querySelector('a[href="#effort"]').addEventListener("click", () => profile.close());
 }
+for (const input of document.querySelectorAll("[data-effort-picker] input"))
+  input.addEventListener("change", () => setEffort(input.closest("[data-effort-picker]").dataset.effortPicker, input.value));
+for (const link of document.querySelectorAll('.profile a[href="#effort"]'))
+  link.addEventListener("click", () => link.closest("dialog").close());
 for (const pin of pins) pin.addEventListener("click", () => select(pin.dataset.pinModel));
 toggle.addEventListener("click", () => collapse(!body.hidden));
 get("compare-clear").addEventListener("click", () => {

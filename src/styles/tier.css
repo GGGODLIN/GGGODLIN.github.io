@@ -1096,6 +1096,9 @@ body:has(dialog[open]) {
   margin-top: 4px;
   font-size: 12px;
 }
+.tier-wide .profile .effort-hint + .effort-picker {
+  margin-top: 18px;
+}
 .tier-wide .profile .effort-hint ~ [data-effort-panel] {
   margin-top: 18px;
   padding-top: 16px;

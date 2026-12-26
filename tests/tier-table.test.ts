@@ -90,7 +90,7 @@ test("every model lists the tool, reasoning effort and runtime it answered with"
     assert.equal(m.setup.runtime, m.setup.tool === "Antigravity CLI" ? "macOS 沙盒" : "Linux 容器", m.name);
   }
   const profile = readFileSync(new URL("../src/components/TierProfile.astro", import.meta.url), "utf8");
-  assert.match(profile, /model\.setup\.tool[\s\S]*score\.effort[\s\S]*model\.setup\.runtime/);
+  assert.match(profile, /作答設定：\{score\.tool\}[\s\S]*score\.effort[\s\S]*model\.setup\.runtime/);
   assert.match(page, /<strong>作答設定<\/strong>[^<]*不開子代理[^<]*斷網的容器/);
   assert.doesNotMatch(page, /工具與推理設定不盡相同/);
 });
@@ -287,6 +287,29 @@ test("one effort picker drives the ranking row and the model details with native
   assert.match(page, /popover="auto">\s*<EffortPicker model=\{m\} place="row" \/>/);
   assert.match(profile, /<EffortPicker model=\{model\} place="profile" \/>/);
   assert.match(script, /data-effort-picker="\$\{id\}"\] input/);
+});
+
+test("harness results stay out of the ranking and the effort ladder", () => {
+  const { ranking, comparePatterns } = buildScoreboard(data);
+  const tested = ranking.filter((m) => m.harnesses.length > 0);
+  assert.deepEqual(tested.map((m) => m.name), ["Astra 6.3", "Sol 6.2"]);
+  const [astra, sol] = tested.map((m) => m.harnesses.map((v) => [v.key, v.harness, v.effort, v.hits, v.regressions, v.net]));
+  assert.deepEqual(astra, [
+    ["xhigh", "Codex", "xhigh", 110, 23, 87], ["Claude Code", "Claude Code", "xhigh", 106, 25, 81], ["pi", "pi", "xhigh", 107, 27, 80],
+  ]);
+  assert.deepEqual(sol, [
+    ["xhigh", "Codex", "xhigh", 78, 33, 45], ["Claude Code", "Claude Code", "xhigh", 75, 43, 32], ["pi", "pi", "xhigh", 86, 42, 44],
+  ]);
+  for (const m of tested) {
+    assert.equal(m.harnesses[0], m.variants.find((v) => v.main));
+    assert.equal(m.variants.length, 5);
+    assert.ok(m.variants.every((v) => v.harness === "Codex"));
+  }
+  const slots = ranking.flatMap((m) => [...m.variants, ...m.harnesses.slice(1)]).map((v) => v.slot);
+  assert.equal(new Set(slots).size, slots.length);
+  const counted = (slot: number) => comparePatterns.reduce((sum, [owners, n]) => sum + ((BigInt(owners) >> BigInt(slot)) & 1n ? n : 0), 0);
+  for (const v of tested.flatMap((m) => m.harnesses)) assert.equal(counted(v.slot), v.hits);
+  assert.match(page, /popover="auto">\s*<HarnessPicker model=\{m\} place="row" \/>/);
 });
 
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字

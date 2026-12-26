@@ -69,15 +69,16 @@ export function buildScoreboard({ papers, models }: typeof tierData) {
     const bit = 1 << i;
     const questions = (runs: typeof model.runs) => new Set(runs.flatMap(({ paper, hits }) => hits.map((id) => `${paper}:${id}`)));
     const mainQuestions = questions(model.runs);
-    const others = (model.efforts ?? []).map((item) => {
+    type Result = Pick<typeof model, "compound" | "time" | "median" | "price" | "input" | "cached" | "output" | "runs">;
+    const variantOf = (item: Result, view: { key: string; effort: string; harness: string; tool: string }) => {
       const slot = slots++;
       const effortBit = 1n << BigInt(slot);
       item.runs.forEach((run, index) => {
         const { name, size } = papers[index];
-        if (run.paper !== name) throw new Error(`${model.name} ${item.effort}: missing ${name}`);
+        if (run.paper !== name) throw new Error(`${model.name} ${view.key}: missing ${name}`);
         for (const id of run.hits) {
           if (!Number.isInteger(id) || id < 1 || id > size || (compareOwners[index][id - 1] & effortBit)) {
-            throw new Error(`${model.name} ${item.effort}: invalid hit ${name}:${id}`);
+            throw new Error(`${model.name} ${view.key}: invalid hit ${name}:${id}`);
           }
           compareOwners[index][id - 1] |= effortBit;
         }
@@ -85,21 +86,29 @@ export function buildScoreboard({ papers, models }: typeof tierData) {
       const own = questions(item.runs);
       return {
         ...item,
+        ...view,
         ...summarize(item.runs, bit),
         main: false,
         slot,
         gained: [...own].filter((id) => !mainQuestions.has(id)).length,
         lost: [...mainQuestions].filter((id) => !own.has(id)).length,
       };
-    });
+    };
+    const { effort: mainEffort, tool } = model.setup;
+    const harness = tool.replace(" CLI", "");
+    const others = (model.efforts ?? []).map((item) => variantOf(item, { key: item.effort, effort: item.effort, harness, tool }));
     const { time, median, price, input, cached, output, compound, runs } = model;
     const score = summarize(runs, bit);
     const main = {
-      effort: model.setup.effort, time, median, price, input, cached, output, compound, runs,
+      key: mainEffort, effort: mainEffort, harness, tool, time, median, price, input, cached, output, compound, runs,
       ...score, main: true, slot: i, gained: 0, lost: 0,
     };
     const variants = [main, ...others].sort((a, b) => EFFORT_ORDER.indexOf(a.effort) - EFFORT_ORDER.indexOf(b.effort));
-    return { ...model, id: i + 1, bit, ...score, variants };
+    // Harness 另成一組，不混進推理檔位；第一個就是排名採計的那份。
+    const harnesses = model.harnesses ? [main, ...model.harnesses.map((item) => variantOf(item, {
+      key: item.harness, effort: mainEffort, harness: item.harness, tool: item.harness,
+    }))] : [];
+    return { ...model, id: i + 1, bit, ...score, variants, harnesses };
   });
   const comparePatterns: SlotPattern[] = [...compareOwners.flat().reduce(
     (counts, mask) => counts.set(String(mask), (counts.get(String(mask)) ?? 0) + 1), new Map<string, number>(),

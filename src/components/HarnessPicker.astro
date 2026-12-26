@@ -1,0 +1,39 @@
+---
+import type { buildScoreboard } from "../data/tier-compare";
+
+interface Props {
+  model: ReturnType<typeof buildScoreboard>["ranking"][number];
+  place: "row" | "profile";
+}
+
+const { model, place } = Astro.props;
+const { harnesses } = model;
+const priceOf = (text: string) => Number(text.replace(/[^\d.]/g, ""));
+const topNet = Math.max(...harnesses.map((v) => v.net));
+const topPrice = Math.max(...harnesses.map((v) => priceOf(v.price)));
+---
+
+{/* 值和推理檔位共用一組鍵，選了其中一邊，另一邊會跟著更新。 */}
+<fieldset class="effort-picker" data-effort-picker={model.id}>
+  <legend>Harness（都開 {model.setup.effort}）</legend>
+  <div class="effort-cols" style={`--efforts: ${harnesses.length}`}>
+    {harnesses.map((v) => (
+      <label class="effort-col">
+        <input
+          type="radio"
+          name={`harness-${place}-${model.id}`}
+          value={v.key}
+          checked={v.main}
+          autocomplete="off"
+          aria-label={`${v.harness}，淨題 ${v.net}，作答 ${v.time}，參考牌價 ${v.price}`}
+        />
+        <span class="effort-net">{v.net}</span>
+        <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(priceOf(v.price) / topPrice).toFixed(3)}`}><i></i><i></i></span>
+        <span class="effort-name">{v.harness}</span>
+        <span class="effort-cost">US${Math.round(priceOf(v.price)).toLocaleString("en-US")}</span>
+        <span class="effort-cost">{v.time}</span>
+      </label>
+    ))}
+  </div>
+  <p class="effort-key"><span class="key-net">淨題</span><span class="key-price">參考牌價</span><span>名次按 {harnesses[0].harness} 排</span></p>
+</fieldset>

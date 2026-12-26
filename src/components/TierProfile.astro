@@ -1,6 +1,7 @@
 ---
 import type { buildScoreboard } from "../data/tier-compare";
 import EffortPicker from "./EffortPicker.astro";
+import HarnessPicker from "./HarnessPicker.astro";
 
 type Board = ReturnType<typeof buildScoreboard>;
 interface Props {
@@ -11,6 +12,9 @@ interface Props {
 
 const { model, topics, total } = Astro.props;
 const multiple = model.variants.length > 1;
+const scores = [...model.variants, ...model.harnesses.filter((v) => !v.main)];
+const isHarness = (score: Score) => score.key !== score.effort;
+const labelOf = (score: Score) => (isHarness(score) ? `改用 ${score.harness}` : `推理 ${score.effort}`);
 type Score = Props["model"]["variants"][number];
 const whereOf = (score: Score) => score.exclusive.map(({ name, count }) => `${name} ${count} 題`).join("、");
 const resourcesOf = (score: Score) => [
@@ -34,17 +38,23 @@ const resourcesOf = (score: Score) => [
       <p class="explain effort-hint">長條各以最高那檔為滿格。每檔只採計一份作答，差幾題可能只是運氣。<a href="#effort">看檔位差在哪</a></p>
     </>
   )}
-  {model.variants.map((score) => (
-    <div data-effort-panel={score.effort} hidden={!score.main}>
+  {model.harnesses.length > 0 && (
+    <>
+      <HarnessPicker model={model} place="profile" />
+      <p class="explain effort-hint">Harness 是替模型讀檔、改碼、跑測試的工具。每種只採計一份作答，差十幾題也可能只是運氣。GPT 接上 Claude Code 時會多一層 API 轉接。</p>
+    </>
+  )}
+  {scores.map((score) => (
+    <div data-effort-panel={score.key} hidden={!score.main}>
       <p class="headline">
-        <strong>{score.main ? `${model.tier} 級` : `推理 ${score.effort}`}，換算<span data-term="百分制">百分制</span>為 {(score.net * 100 / total).toFixed(1)} 分。</strong>{score.main
+        <strong>{score.main ? `${model.tier} 級` : labelOf(score)}，換算<span data-term="百分制">百分制</span>為 {(score.net * 100 / total).toFixed(1)} 分。</strong>{score.main
           ? model.example
-          : `跟排名採計的 ${model.setup.effort} 相比，多修到 ${score.gained} 題，少修到 ${score.lost} 題。`}
+          : `跟排名採計的 ${isHarness(score) ? model.harnesses[0].harness : model.setup.effort} 相比，多修到 ${score.gained} 題，少修到 ${score.lost} 題。`}
       </p>
       <p class="explain">{score.unique ? `這次只有它命中的題目：${whereOf(score)}。` : "它命中的每一題，至少還有另一款模型也修對。"}</p>
-      <p class="explain">作答設定：{model.setup.tool}｜推理 {score.effort}｜{model.setup.runtime}</p>
+      <p class="explain">作答設定：{score.tool}｜推理 {score.effort}｜{model.setup.runtime}</p>
       <div class="paper-scroll">
-        <table class="compare-table paper-table" aria-label={`${model.display}${multiple ? ` 推理 ${score.effort}` : ""} 各卷成績`}>
+        <table class="compare-table paper-table" aria-label={`${model.display}${multiple ? ` ${labelOf(score)}` : ""} 各卷成績`}>
           <thead>
             <tr>
               <th scope="col">考卷</th><th scope="col">題數</th><th scope="col">命中</th>

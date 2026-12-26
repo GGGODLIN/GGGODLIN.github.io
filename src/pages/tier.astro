@@ -9,6 +9,7 @@ import "../styles/tier.css";
 import TierTabs from "../components/TierTabs.astro";
 import TierInsights from "../components/TierInsights.astro";
 import EffortPicker from "../components/EffortPicker.astro";
+import HarnessPicker from "../components/HarnessPicker.astro";
 import TierProfile from "../components/TierProfile.astro";
 import data from "../data/tier-table.json";
 import { buildScoreboard, EFFORT_ORDER, MAX_PINNED_MODELS } from "../data/tier-compare";
@@ -30,6 +31,9 @@ const columns: [string, string, (score: Score) => string | number][] = [
   ["time", "九卷耗時", (m) => m.time],
 ];
 const cellsOf = (score: Score) => Object.fromEntries(columns.map(([key, , value]) => [key, String(value(score))]));
+const viewsOf = (scores: Score[]) => JSON.stringify(scores.map((v) => ({
+  key: v.key, effort: v.effort, harness: v.harness, main: v.main, slot: v.slot, level: EFFORT_ORDER.indexOf(v.effort) + 1, cells: cellsOf(v),
+})));
 
 const pageTitle = `${data.title} — gggodlin`;
 const pageDescription = `這輪測試把 ${total} 個歷史 bug 放進 ${topics.length} 個真實專案，讓 ${ranking.length} 款模型自己找、自己修，最後按扣除回歸錯誤後的淨題數分級。`;
@@ -136,7 +140,7 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                   <div class="tier-pillar" aria-hidden="true"><span class="pillar-label">{tier}</span></div>
                   <div class="band-rows" role="none">
                     {ranking.filter((m) => m.tier === tier).map((m) => (
-                      <div class="model-row cols-total" id={`model-${m.id}`} data-model={m.name} data-rank-effort={m.setup.effort} role="row">
+                      <div class="model-row cols-total" id={`model-${m.id}`} data-model={m.name} data-rank-effort={m.setup.effort} data-rank-harness={m.harnesses[0]?.harness} role="row">
                         <span class="sr-tier-cell" role="cell">{tier}</span>
                         <div class="cell-model" role="rowheader">
                           <button type="button" class="model-name" data-open={`profile-${m.id}`} aria-haspopup="dialog" aria-controls={`profile-${m.id}`}>{splitTail(m.display).map((part, i) => (i ? <span class="name-keep">{part}</span> : part))}</button>
@@ -148,16 +152,34 @@ const serializedTierJsonLd = JSON.stringify(tierJsonLd).replace(/</g, "\\u003c")
                                 class="effort-btn"
                                 popovertarget={`effort-pop-${m.id}`}
                                 data-effort-model={m.id}
-                                data-efforts={JSON.stringify(m.variants.map((v) => ({ effort: v.effort, main: v.main, slot: v.slot, level: EFFORT_ORDER.indexOf(v.effort) + 1, cells: cellsOf(v) })))}
+                                data-part="effort"
+                                data-efforts={viewsOf(m.variants)}
                               >
                                 <span class="effort-gauge" data-level={EFFORT_ORDER.indexOf(m.setup.effort) + 1} aria-hidden="true">{EFFORT_ORDER.map(() => <i></i>)}</span>
                                 <span class="sr-only-text">{m.display} 推理檔位：</span><span class="effort-now">{m.setup.effort}</span>
+                              </button>
+                            )}
+                            {m.harnesses.length > 0 && (
+                              <button
+                                type="button"
+                                class="effort-btn"
+                                popovertarget={`harness-pop-${m.id}`}
+                                data-effort-model={m.id}
+                                data-part="harness"
+                                data-efforts={viewsOf(m.harnesses)}
+                              >
+                                <span class="sr-only-text">{m.display} harness：</span><span class="effort-now">{m.harnesses[0].harness}</span>
                               </button>
                             )}
                           </div>
                           {m.variants.length > 1 && (
                             <div class="effort-pop" id={`effort-pop-${m.id}`} popover="auto">
                               <EffortPicker model={m} place="row" />
+                            </div>
+                          )}
+                          {m.harnesses.length > 0 && (
+                            <div class="effort-pop" id={`harness-pop-${m.id}`} popover="auto">
+                              <HarnessPicker model={m} place="row" />
                             </div>
                           )}
                         </div>
