@@ -14,16 +14,16 @@ test("all models take the same nine papers; net scores retain negative runs and 
   assert.equal(total, 177);
   assert.equal(new Set(topics.map((p) => p.name)).size, 9);
   assert.equal(new Set(ranking.map((m) => m.name)).size, 21);
-  assert.deepEqual(ranking.map((m) => m.net), [103, 100, 98, 93, 87, 79, 75, 74, 72, 65, 64, 49, 45, 38, 31, 31, 29, 26, 23, 19, 10]);
-  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSSAAAAAABBCCCCCCDD");
+  assert.deepEqual(ranking.map((m) => m.net), [103, 100, 98, 93, 87, 79, 75, 74, 72, 65, 64, 49, 45, 44, 38, 31, 31, 29, 23, 19, 10]);
+  assert.equal(ranking.map((m) => m.tier).join(""), "SSSSSAAAAAABBBCCCCCDD");
   // 分級看淨題落在哪一段，頁面說明寫的是同一組門檻。
   const tierOf = (net: number) => (net >= 80 ? "S" : net >= 55 ? "A" : net >= 40 ? "B" : net >= 20 ? "C" : "D");
   for (const m of ranking) assert.equal(m.tier, tierOf(m.net), m.name);
   assert.match(page, /80 題以上是 S，55 題以上是 A，40 題以上是 B，20 題以上是 C，其餘是 D/);
-  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Kimi K3.1 Pro", "Sol 6.2"]);
+  assert.deepEqual(ranking.filter((m) => m.tier === "B").map((m) => m.name), ["Kimi K3.1 Pro", "Sol 6.2", "Terra 6.1"]);
   assert.deepEqual(ranking.filter((m) => m.tier === "D").map((m) => m.name), ["GLM 5.4", "Luna 6"]);
   // 淨題同為 31 時，命中多的排前面。
-  assert.deepEqual(ranking.slice(14, 16).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 34]]);
+  assert.deepEqual(ranking.slice(15, 17).map((m) => [m.name, m.hits]), [["MiniMax M3.1", 40], ["MiMo V2.6 Pro", 34]]);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
   const sonnet = byName("Sonnet 5.5");
   assert.deepEqual(sonnet.runs.map((r) => r.hits.length), [16, 7, 7, 10, 3, 7, 4, 7, 3]);
@@ -52,13 +52,13 @@ test("all models take the same nine papers; net scores retain negative runs and 
     assert.ok(m.runs.every((r) => Number.isInteger(r.regressions) && r.regressions >= 0));
     assert.equal(m.net, m.runs.reduce((sum, r) => sum + r.hits.length - r.regressions, 0));
   }
-  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1419);
-  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 208);
+  assert.equal(ranking.reduce((sum, m) => sum + m.hits, 0), 1439);
+  assert.equal(ranking.reduce((sum, m) => sum + m.regressions, 0), 210);
   assert.equal(ranking.reduce((sum, m) => sum + m.unique, 0), 9);
   assert.equal(topics.reduce((sum, p) => sum + p.missed, 0), 36);
   // 頁面說明裡寫死的兩個數字。
   assert.equal(ranking.reduce((sum, m) => sum + m.compound, 0), 63);
-  assert.match(page, /這批 208 項回歸錯誤裡有 63 項來自跨步驟測試/);
+  assert.match(page, /這批 210 項回歸錯誤裡有 63 項來自跨步驟測試/);
   assert.equal(ranking.filter((m) => m.tier === "S").length, 5);
   assert.match(page, />五款 S 級<\/button>/);
 });
@@ -130,7 +130,7 @@ test("the Fable effort story matches the effort data", () => {
   const owners = new Map<string, number>();
   for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
   const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
-  assert.deepEqual([hard.length, ...[medium, xhigh, max].map((s) => hard.filter((id) => s.has(id)).length)], [27, 0, 2, 13]);
+  assert.deepEqual([hard.length, ...[medium, xhigh, max].map((s) => hard.filter((id) => s.has(id)).length)], [23, 0, 1, 11]);
   const elsewhere = new Set(ranking.flatMap((m) => m.variants.filter((v) => !(m.name === "Fable 5.2" && v.effort === "max")).flatMap((v) => [...solved(v)])));
   assert.deepEqual([...max].filter((id) => !elsewhere.has(id)).map((id) => id.split(":")[0]), ["協作工具"]);
 
@@ -165,7 +165,7 @@ test("the Astra and Fable effort story matches the effort data", () => {
   const owners = new Map<string, number>();
   for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
   const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
-  assert.deepEqual([hard.length, ...[quick, theirs].map((s) => hard.filter((id) => s.has(id)).length)], [27, 12, 13]);
+  assert.deepEqual([hard.length, ...[quick, theirs].map((s) => hard.filter((id) => s.has(id)).length)], [23, 8, 11]);
   assert.deepEqual(all.map((v) => v.runs.find((r) => r.paper === "資源排隊")!.regressions), [16, 13, 10, 4, 10]);
 });
 
@@ -219,14 +219,20 @@ test("stories that count hard and easy bugs or matching answers follow the board
     .filter(([a, b]) => a.hits.length > 0 && [...a.hits].sort().join() === [...b.hits].sort().join())
     .map(([a, b]) => Math.sign(a.regressions - b.regressions) * Math.sign(a.lines - b.lines));
   const count = (sign: number) => pairs.filter((s) => s === sign).length;
-  assert.deepEqual([pairs.length, count(0), count(1), count(-1)], [58, 37, 16, 5]);
-  assert.match(insights.find((s) => s.id === "same-five")!.paragraphs[2], /58 對作答[^]*37 對回歸一樣多，16 對[^]*5 對剛好相反/);
+  assert.deepEqual([pairs.length, count(0), count(1), count(-1)], [57, 39, 14, 4]);
+  assert.match(insights.find((s) => s.id === "same-five")!.paragraphs[2], /57 對作答[^]*39 對回歸一樣多，14 對[^]*4 對剛好相反/);
 });
 
 test("tables that repeat board numbers stay in step with the board", () => {
   const { ranking } = buildScoreboard(data);
   const byName = (name: string) => ranking.find((m) => m.name === name)!;
   const rowsOf = (id: string) => insights.find((s) => s.id === id)!.rows;
+  assert.deepEqual(rowsOf("regressions"), byName("Terra 6.1").runs.map((r, i) =>
+    [r.paper, r.regressions, byName("Astra 6.3").runs[i].regressions].map(String)));
+  // PR Review 頁引用了這個榜的淨題和名次。
+  const review = readFileSync(new URL("../src/pages/tier/pr-review.astro", import.meta.url), "utf8");
+  assert.deepEqual([ranking[2], ranking[13]].map((m) => [m.name, m.net]), [["Fable 5.2", 98], ["Terra 6.1", 44]]);
+  assert.match(review, /Fable 5\.2 扣掉回歸錯誤後還有 98 題，排第三。Terra 6\.1 開 max 是 44 題，排第十四/);
   const usd = (price: string) => price.replace("US$", "");
   const nets = (name: string) => byName(name).runs.map((r) => String(r.hits.length - r.regressions));
 
