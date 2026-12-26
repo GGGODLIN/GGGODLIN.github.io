@@ -68,12 +68,12 @@ const rssURL = new URL("rss.xml", Astro.site);
           <details class="reading-guide" id="guide">
             <summary><span>這張表怎麼讀</span><span class="guide-toggle" aria-hidden="true"></span></summary>
             <dl class="guide-grid">
-              <div><dt>一個問題幾分？</dt><dd>影響明顯的 4 分，影響輕微的 1 分。說錯一條扣 4 分。兩位評審都覺得太瑣碎的扣 1 分，只有一位這樣覺得就不加不扣。同一個根因拆成三條，也只算一次。</dd></div>
-              <div><dt>什麼叫影響明顯？</dt><dd>平常使用就會遇到，而且重試或重新整理之後仍然有損失，或是默默出錯、沒人知道要補救。後果嚴重但很少發生，或常發生但重試就好，都算輕微。</dd></div>
+              <div><dt>一個問題幾分？</dt><dd>影響明顯的 4 分，影響輕微的 1 分。說錯一條扣 4 分。兩位評審都覺得太瑣碎的扣 1 分，只有一位這樣覺得就不加不扣。同一個根因拆成三條，也只算一次。說得沒錯、但不屬於產品功能，或文件早就寫明的限制，也不加不扣。</dd></div>
+              <div><dt>什麼叫影響明顯？</dt><dd>平常使用就會遇到，而且重試或重新整理之後仍然有損失，或是默默出錯、沒人知道要補救。後果嚴重但很少發生，或常發生但重試就好，都算輕微。看不出多常發生的，也先算輕微。</dd></div>
               <div><dt>{prs} 份 PR 從哪裡來？</dt><dd>{own.prs} 份來自我自己參與的專案。另外 {small.prs + large.prs} 份是開源專案，從 Greptile 公開的 <a href="https://github.com/greptileai/validation-bench">Validation Bench</a>（資料採 CC BY 4.0 授權）挑出來，我只用題目，沒有採用它公布的模型成績。每款每份各審一次。</dd></div>
               <div><dt>怎樣算抓到一個問題？</dt><dd>模型得講清楚什麼情況會出錯、會造成什麼後果，而且問題得是這次改動引入或加重的。我自己的 {own.prs} 份還會再考一次修正版，已經修好卻還報同一個錯，就取消這次命中。</dd></div>
-              <div><dt>{data.issues} 個問題從哪裡來？</dt><dd>我把歷次審查抓到的問題逐一核實，再合併重複的項目。這 {rows.length} 款合計抓到 {data.found} 個，還有 {data.issues - data.found} 個都沒抓到。往後找到其他經得起核對的問題，也會加進來。</dd></div>
-              <div><dt>誰判斷輕重和對錯？</dt><dd>我先把答卷匿名，交給 GPT-6.2 Sol 和 Opus 5.6 各自判讀，看法不同時再對照程式碼決定。Opus 5.6 自己也是考生。評審的判斷會影響結果，跟 Bug Hunt 直接跑隱藏測試不同。</dd></div>
+              <div><dt>{data.issues} 個問題從哪裡來？</dt><dd>我把歷次審查抓到的，加上後來修復時才確認的問題逐一核實，再合併重複的項目。這 {rows.length} 款合計抓到 {data.found} 個，還有 {data.issues - data.found} 個都沒抓到。往後找到其他經得起核對的問題，也會加進來。</dd></div>
+              <div><dt>誰判斷輕重和對錯？</dt><dd>我先把答卷匿名，交給 GPT-6.2 Sol 和 Opus 5.6 各自判斷輕重與對錯，看法不同時再對照程式碼決定。Opus 5.6 自己也是考生。評審的判斷會影響結果，跟 Bug Hunt 直接跑隱藏測試不同。</dd></div>
             </dl>
           </details>
           <div class="roster-intro">
@@ -158,6 +158,7 @@ const rssURL = new URL("rss.xml", Astro.site);
                     <tr><th scope="row">Neon</th><td>5</td><td>10</td></tr>
                     <tr><th scope="row">Sonnet 5.6</th><td>5</td><td>6</td></tr>
                     <tr><th scope="row">Terra 6.1</th><td>4</td><td>1</td></tr>
+                    <tr><th scope="row">Opus 5.5</th><td>3</td><td>1</td></tr>
                     <tr><th scope="row">Opus 5.6</th><td>2</td><td>7</td></tr>
                   </tbody>
                 </table>
@@ -168,7 +169,7 @@ const rssURL = new URL("rss.xml", Astro.site);
               <div class="reading-copy">
                 <h4>會修程式，也看得出別人改錯哪裡嗎？</h4>
                 <p>在 <a class="bridge-link" href="/tier/">Bug Hunt</a>，Opus 5.6 扣掉回歸錯誤後還有 103 題，排第一，Astra 6.3 是 87 題，排第五。換成審 PR，順序就反過來：Astra 第一，Opus 5.6 並列第三。</p>
-                <p>Bug Hunt 看改完之後還剩幾題是對的，改壞別的功能會倒扣。審 PR 不用動手，多指出一個問題就多一分。Astra 敢講也敢改，在審查這邊比較占便宜。</p>
+                <p>Bug Hunt 看改完之後還剩幾題是對的，改壞別的功能會倒扣。審 PR 不用動手，多指出一個站得住腳的問題就能加分。Astra 敢講也敢改，在審查這邊比較占便宜。</p>
                 <p><strong>要交一份修好的程式碼，我會看 Bug Hunt 的淨題數。要查合併後可能弄壞什麼，我會先讀審查實例。</strong>兩榜的題目、參賽模型和評分方法都不同。表裡各自保留原榜名次，點模型名稱可以回到 Bug Hunt 看對應的那一列。</p>
               </div>
               <div class="evidence">

@@ -14,8 +14,8 @@ test("the PR board is one ranking built from severity weights", () => {
     board.map((model) => [model.rank, model.name, model.score]),
     [
       [1, "Astra 6.3", 220], [2, "Sonnet 5.6", 152], [3, "Neon", 147], [3, "Opus 5.6", 147], [5, "Fable 5.2", 129],
-      [6, "Opus 5.5", 125], [7, "Terra 6.1", 112], [8, "Helium", 93], [9, "SWE-2.1", 76], [10, "DeepSeek 1214", 74],
-      [11, "SWE-2 Max", 72],
+      [6, "Opus 5.5", 125], [7, "Terra 6.1", 112], [8, "Helium", 93], [9, "SWE-2.1", 76], [10, "DeepSeek 1214", 66],
+      [11, "SWE-2 Max", 64],
     ],
   );
   const prs = data.groups.reduce((sum: number, group: { prs: number }) => sum + group.prs, 0);
