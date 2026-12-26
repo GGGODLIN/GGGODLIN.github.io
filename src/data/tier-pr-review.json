@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "prs": 16,
   "issues": 79,
+  "public": {
+    "prs": 13, "issues": 95, "found": 91, "general": 39,
+    "small": { "prs": 9, "issues": 38 },
+    "large": { "prs": 4, "issues": 57 },
+    "models": [
+      { "name": "Astra 6.3", "hits": 68, "general": 29, "unique": 26, "small": 31, "large": 37 },
+      { "name": "Neon", "hits": 33, "general": 21, "unique": 7, "small": 12, "large": 21 },
+      { "name": "Sonnet 5.6", "hits": 32, "general": 26, "unique": 2, "small": 15, "large": 17 },
+      { "name": "Opus 5.6", "hits": 30, "general": 24, "unique": 2, "small": 17, "large": 13 },
+      { "name": "Terra 6.1", "hits": 27, "general": 16, "unique": 1, "small": 17, "large": 10 },
+      { "name": "Fable 5.2", "hits": 24, "general": 21, "unique": 0, "small": 14, "large": 10 },
+      { "name": "Helium", "hits": 23, "general": 15, "unique": 3, "small": 9, "large": 14 },
+      { "name": "Opus 5.5", "hits": 22, "general": 20, "unique": 0, "small": 12, "large": 10 },
+      { "name": "DeepSeek 1214", "hits": 17, "general": 13, "unique": 1, "small": 12, "large": 5 },
+      { "name": "SWE-2.1", "hits": 16, "general": 13, "unique": 0, "small": 10, "large": 6 },
+      { "name": "SWE-2 Max", "hits": 15, "general": 10, "unique": 2, "small": 10, "large": 5 }
+    ]
+  },
   "models": [
     {
       "name": "Astra 6.3",

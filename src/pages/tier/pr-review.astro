@@ -18,6 +18,13 @@ const rows = data.models.map((model, i) => ({
   percent: (100 * model.hits / data.issues).toFixed(1),
   hunt: ranking.find((entry) => entry.name === model.name),
 }));
+const publicSet = data.public;
+const publicRows = publicSet.models.map((model, i) => ({
+  ...model,
+  rank: i + 1,
+  percent: (100 * model.hits / publicSet.issues).toFixed(1),
+  board: rows.find((row) => row.name === model.name)?.rank,
+}));
 const pageTitle = `PR Review｜${hunt.title} — gggodlin`;
 const pageDescription = `我讓 ${rows.length} 款模型審查同一批 ${data.prs} 份 PR，看它們能從程式改動中找出幾個會影響使用者的問題。`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -77,6 +84,7 @@ const rssURL = new URL("rss.xml", Astro.site);
           <div class="roster-intro">
             <strong>按命中數排名，共 {data.issues} 個已知問題</strong>
             <nav aria-label="榜單導讀">
+              <a class="bridge-link" href="#public">公開題成績</a>
               <a class="bridge-link" href="#report">跨模型解讀</a>
               <a class="bridge-link" href="#both">兩榜對照</a>
             </nav>
@@ -105,6 +113,49 @@ const rssURL = new URL("rss.xml", Astro.site);
             ))}
           </div>
           <p class="notes">這 16 份 PR 裡，Neon 有 15 份用命令列（xhigh），1 份用 Gemini 桌面版。桌面版審查原版和修正版都沒報問題。這一份只能確認選單顯示 Neon，無法核實後端型號、推理強度和每次讀了哪些檔案。</p>
+        </section>
+
+        <section class="tier-section" id="public" aria-labelledby="public-heading">
+          <div class="section-head">
+            <h3 id="public-heading">換一批公開的 PR，名次還一樣嗎？</h3>
+            <p class="lead">同樣 {publicRows.length} 款模型，換成審 {publicSet.prs} 份開源專案的 PR。Astra 6.3 還是第一，前四名也是同樣四款，只有第二到第四名換了順序。第五名 Terra 6.1、第六名 Fable 5.2 的位置都沒變。</p>
+          </div>
+          <details class="reading-guide">
+            <summary><span>公開題怎麼考、怎麼算</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+            <dl class="guide-grid">
+              <div><dt>題目從哪裡來？</dt><dd>我從 Greptile 公開的 <a href="https://github.com/greptileai/validation-bench">Validation Bench</a>（資料採 CC BY 4.0 授權）挑出 PR，只用題目，沒有採用它公布的模型成績。排名只採計每款都交齊答案的 {publicSet.prs} 份，其中 {publicSet.small.prs} 份是小型 PR，{publicSet.large.prs} 份是大型 PR。</dd></div>
+              <div><dt>{publicSet.issues} 個問題從哪裡來？</dt><dd>我把各款模型提出的問題逐一核實，合併重複的項目，再補上已有修復紀錄的問題。這 {publicRows.length} 款合計抓到 {publicSet.found} 個，還有 {publicSet.issues - publicSet.found} 個都沒抓到。</dd></div>
+              <div><dt>算法跟總榜差在哪裡？</dt><dd>總榜會再考一次修正版，用來取消誤報。公開題只考原版，所以兩邊的命中數不能相加。排名同樣只看命中數。「一般問題」是影響比較明顯的那些，不含影響輕微的。</dd></div>
+              <div><dt>誰判斷報得對不對？</dt><dd>我先把答卷匿名，交給 GPT-6.2 Sol 和 Opus 5.6 各自判讀。兩邊對問題成不成立看法不同時，我再對照程式碼決定。Opus 5.6 自己也是考生。</dd></div>
+            </dl>
+          </details>
+          <div class="roster-intro">
+            <strong>按命中數排名，共 {publicSet.issues} 個已知問題</strong>
+          </div>
+          <div class="scores public" role="table" aria-labelledby="public-heading">
+            <div class="score labels" role="row">
+              {['名次', '模型', `命中 / ${publicSet.issues}`, `一般問題 / ${publicSet.general}`, '獨家', `小型 PR / ${publicSet.small.issues}`, `大型 PR / ${publicSet.large.issues}`].map((label) => <span role="columnheader">{label}</span>)}
+            </div>
+            {publicRows.map((model) => (
+              <div class="score result" role="row" data-model={model.name}>
+                <span class="place" role="cell">{model.rank}</span>
+                <div class="model" role="rowheader">
+                  <strong>{model.name}</strong>
+                  <small>總榜第 {model.board} 名</small>
+                </div>
+                <div class="hits" role="cell" title={`${model.name} 命中 ${model.hits} / ${publicSet.issues}（${model.percent}%）`}>
+                  <strong>{model.hits}</strong>
+                  <span class="track" aria-hidden="true"><span style={{ width: `${model.percent}%` }}></span></span>
+                  <small>{model.percent}%</small>
+                </div>
+                <span role="cell"><span class="mobile" aria-hidden="true">一般 </span>{model.general}</span>
+                <span role="cell"><span class="mobile" aria-hidden="true">獨家 </span>{model.unique}</span>
+                <span role="cell"><span class="mobile" aria-hidden="true">小型 </span>{model.small}</span>
+                <span role="cell"><span class="mobile" aria-hidden="true">大型 </span>{model.large}</span>
+              </div>
+            ))}
+          </div>
+          <p class="notes">第二到第四名只差 3 個命中，每款也只考一次，這三款不用分先後。換成只看一般問題，第二名會是 Sonnet 5.6，有 26 個。</p>
         </section>
 
         <section class="tier-section" id="report" aria-labelledby="report-heading">
@@ -279,6 +330,8 @@ const rssURL = new URL("rss.xml", Astro.site);
     padding-right: 16px;
   }
   .score > :is(:nth-child(2), :nth-child(3), :last-child) { text-align: left; }
+  .public .score { grid-template-columns: 52px minmax(150px, 1fr) minmax(196px, 2fr) repeat(4, minmax(84px, 0.6fr)); }
+  .public .score > :last-child { text-align: center; }
   .labels { background: var(--band-surface); padding-block: 9px; font-size: 13px; font-weight: 500; }
   .result { border-top: 1px solid var(--line-subtle); padding-block: 12px; }
   .result:nth-child(2) { background: var(--band-lead-surface); }
@@ -300,12 +353,18 @@ const rssURL = new URL("rss.xml", Astro.site);
   .tier-wide .evidence a { font: inherit; }
   @media (min-width: 769px) and (max-width: 1099px) {
     .score { grid-template-columns: 42px 196px 1fr 66px 42px 85px; gap: 5px 12px; }
-    .labels :last-child { position: absolute; clip-path: inset(50%); }
+    .public .score { grid-template-columns: 42px 130px minmax(150px, 1fr) repeat(4, 74px); }
+    .scores:not(.public) .labels :last-child { position: absolute; clip-path: inset(50%); }
     .review { grid-column: 2 / -1; }
   }
   @media (max-width: 768px) {
     .labels { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
     .result { grid-template-columns: auto 1fr auto; padding: 14px 16px; gap: 8px; text-align: left; }
+    .public .result { grid-template-columns: repeat(4, 1fr); }
+    .public .result > :last-child { text-align: left; }
+    .public .place { grid-column: 4; }
+    .public .model { grid-column: 1 / 4; }
+    .public .result > span:not(.place) { font-size: 13px; }
     .result:nth-child(2) { border: none; }
     .place { grid-row: 1; grid-column: 3; place-self: start end; }
     .place::before { content: "#"; }
