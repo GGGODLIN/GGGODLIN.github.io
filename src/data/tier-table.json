@@ -532,6 +532,50 @@
       "rateSource": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
       "rateNote": "採標準短上下文價。",
       "setup": { "tool": "Codex CLI", "effort": "xhigh", "runtime": "Linux 容器" },
+      "efforts": [
+        {
+          "effort": "medium",
+          "compound": 6,
+          "time": "1h 01m",
+          "median": "4.8 分",
+          "price": "US$35.23",
+          "input": "51.42M",
+          "cached": "50.18M",
+          "output": "0.13M",
+          "runs": [
+            { "paper": "前端", "hits": [2, 3, 6, 7, 8, 9, 10, 14, 15, 17, 27, 28, 29, 31, 33, 34, 38, 39], "regressions": 0, "lines": 1185, "time": "16.8" },
+            { "paper": "後端", "hits": [1, 2, 6, 7, 12, 15, 16, 17, 19, 23, 24, 26], "regressions": 0, "lines": 299, "time": "6.3" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12], "regressions": 1, "lines": 261, "time": "4.8" },
+            { "paper": "協作工具", "hits": [3, 5, 8, 11, 12, 14, 15, 16, 17, 18, 23, 27], "regressions": 2, "lines": 330, "time": "7.1" },
+            { "paper": "商務規則", "hits": [1, 3, 8, 10, 11, 12, 13], "regressions": 0, "lines": 581, "time": "9.3" },
+            { "paper": "通知", "hits": [1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16], "regressions": 1, "lines": 231, "time": "4.1" },
+            { "paper": "請求分流", "hits": [1, 3, 4, 5, 6, 7, 11], "regressions": 0, "lines": 208, "time": "3.3" },
+            { "paper": "雲端執行", "hits": [1, 2, 4, 5, 8, 10, 11, 13], "regressions": 0, "lines": 207, "time": "4.8" },
+            { "paper": "資源排隊", "hits": [4, 5, 7, 8, 9, 10, 13], "regressions": 13, "lines": 201, "time": "4.8" }
+          ]
+        },
+        {
+          "effort": "max",
+          "compound": 4,
+          "time": "3h 03m",
+          "median": "20.6 分",
+          "price": "US$119.54",
+          "input": "208.20M",
+          "cached": "205.72M",
+          "output": "0.44M",
+          "runs": [
+            { "paper": "前端", "hits": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39], "regressions": 4, "lines": 1584, "time": "30.3" },
+            { "paper": "後端", "hits": [1, 2, 3, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19, 23, 24, 26], "regressions": 2, "lines": 637, "time": "21.3" },
+            { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13], "regressions": 4, "lines": 657, "time": "17.6" },
+            { "paper": "協作工具", "hits": [3, 5, 6, 7, 8, 11, 12, 14, 15, 16, 17, 18, 27], "regressions": 2, "lines": 598, "time": "22.8" },
+            { "paper": "商務規則", "hits": [1, 3, 8, 10, 11, 12, 13], "regressions": 2, "lines": 1046, "time": "22.8" },
+            { "paper": "通知", "hits": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16], "regressions": 1, "lines": 458, "time": "15.3" },
+            { "paper": "請求分流", "hits": [3, 4, 5, 6, 7, 11], "regressions": 0, "lines": 339, "time": "16.1" },
+            { "paper": "雲端執行", "hits": [1, 2, 4, 5, 6, 8, 11, 13], "regressions": 2, "lines": 344, "time": "20.6" },
+            { "paper": "資源排隊", "hits": [4, 5, 7, 8, 9, 10, 13], "regressions": 10, "lines": 277, "time": "16.1" }
+          ]
+        }
+      ],
       "runs": [
         {
           "paper": "前端",

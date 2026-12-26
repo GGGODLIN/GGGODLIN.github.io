@@ -64,7 +64,7 @@ test("all models take the same nine papers; net scores retain negative runs and 
 });
 
 test("each cross-model story has its own anchor and accompanying evidence", () => {
-  assert.equal(insights.length, 19);
+  assert.equal(insights.length, 20);
   assert.equal(new Set(insights.map((s) => s.id)).size, insights.length);
   for (const s of insights) {
     assert.ok(s.title && s.paragraphs.length && s.caption);
@@ -140,6 +140,29 @@ test("the Fable effort story matches the effort data", () => {
   const theirs = solved(opusMax);
   const both = [...max].filter((id) => theirs.has(id)).length;
   assert.deepEqual([both, max.size - both, theirs.size - both], [105, 8, 10]);
+});
+
+test("the Astra and Fable effort story matches the effort data", () => {
+  const { ranking } = buildScoreboard(data);
+  const solved = (v: { runs: { paper: string; hits: number[] }[] }) => new Set(v.runs.flatMap((r) => r.hits.map((id) => `${r.paper}:${id}`)));
+  const [astra, fable] = ["Astra 6.3", "Fable 5.2"].map((name) => ranking.find((m) => m.name === name)!.variants);
+  for (const list of [astra, fable]) assert.deepEqual(list.map((v) => v.effort), ["medium", "xhigh", "max"]);
+  const usd = (price: string) => price.replace("US$", "");
+  const story = insights.find((s) => s.id === "astra-effort")!;
+  assert.deepEqual(story.rows, astra.map((v, i) => [v.effort, v.net, usd(v.price), fable[i].net, usd(fable[i].price)].map(String)));
+  assert.deepEqual(astra.map((v) => [v.hits, v.regressions]), [[92, 17], [110, 23], [113, 27]]);
+  assert.deepEqual([fable[0].hits, fable[2].hits, fable[2].regressions], [65, 113, 5]);
+
+  const [quick, , deep] = astra.map(solved);
+  const [, , theirs] = fable.map(solved);
+  const both = [...deep].filter((id) => theirs.has(id)).length;
+  assert.deepEqual([both, deep.size - both, theirs.size - both], [97, 16, 16]);
+  const owners = new Map<string, number>();
+  for (const m of ranking) for (const id of solved(m)) owners.set(id, (owners.get(id) ?? 0) + 1);
+  const hard = [...owners].filter(([, n]) => n <= 3).map(([id]) => id);
+  assert.deepEqual([hard.length, ...[quick, theirs].map((s) => hard.filter((id) => s.has(id)).length)], [27, 12, 13]);
+  assert.deepEqual(astra.map((v) => v.runs[0].hits.length), [18, 25, 31]);
+  assert.deepEqual(astra.map((v) => v.runs.find((r) => r.paper === "資源排隊")!.regressions), [13, 4, 10]);
 });
 
 test("tables that repeat board numbers stay in step with the board", () => {
