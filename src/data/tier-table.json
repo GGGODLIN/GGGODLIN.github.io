@@ -2317,6 +2317,34 @@
         { "paper": "雲端執行", "hits": [1, 6, 8, 9, 11], "regressions": 6, "lines": 439, "time": "35.6" },
         { "paper": "資源排隊", "hits": [2], "regressions": 6, "lines": 98, "time": "18.3" }
       ]
+    },
+    {
+      "name": "Hy4.1 flash",
+      "display": "Hy4.1 flash",
+      "tier": "D",
+      "review": "便宜，交件也快，可惜大部分問題都沒找到。九卷只修到 14 題，還弄壞 7 項原有功能。我不會單獨派它找 bug，交回來的修改也只當線索看。",
+      "example": "模型名稱後面同時接了長對話標記和其他參數，它照樣能換到快速版；各款都用預設檔位比，這題只有它修到。不過 IoT 卷增刪 116 行，一題都沒修到；通知卷修到 2 題，卻測出 3 項回歸錯誤。",
+      "compound": 3,
+      "time": "2h 45m",
+      "median": "16.8 分",
+      "price": "US$1.62",
+      "input": "383.77M",
+      "cached": "378.80M",
+      "output": "0.48M",
+      "rateSource": "https://www.tencentcloud.com/document/product/1300/78937",
+      "rateNote": "採目錄價，不含限時優惠。推理檔位為 high。",
+      "setup": { "tool": "Claude Code", "effort": "high", "runtime": "Linux 容器" },
+      "runs": [
+        { "paper": "前端", "hits": [34, 38], "regressions": 0, "lines": 502, "time": "36.3" },
+        { "paper": "後端", "hits": [13], "regressions": 0, "lines": 10, "time": "12.3" },
+        { "paper": "IoT", "hits": [], "regressions": 0, "lines": 116, "time": "16.8" },
+        { "paper": "協作工具", "hits": [18], "regressions": 0, "lines": 16, "time": "7.8" },
+        { "paper": "商務規則", "hits": [3, 10, 11], "regressions": 3, "lines": 91, "time": "10.8" },
+        { "paper": "通知", "hits": [5, 10], "regressions": 3, "lines": 72, "time": "10.8" },
+        { "paper": "請求分流", "hits": [10], "regressions": 1, "lines": 130, "time": "19.1" },
+        { "paper": "雲端執行", "hits": [2, 8, 13], "regressions": 0, "lines": 40, "time": "19.0" },
+        { "paper": "資源排隊", "hits": [1], "regressions": 0, "lines": 40, "time": "31.8" }
+      ]
     }
   ]
 }

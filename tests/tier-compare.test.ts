@@ -31,7 +31,8 @@ test("different papers never share question ids; team coverage ignores regressio
   const questions = data.models.map(({ runs }) =>
     runs.flatMap(({ paper, hits }) => hits.map((id) => `${paper}:${id}`)),
   );
-  for (let team = 1; team < coverage.length; team++) {
+  // 小組合全查，其餘每 97 組抽一組；組合數每加一款就翻倍，全查會拖垮建置。
+  for (let team = 1; team < coverage.length; team += team < 1 << 14 ? 1 : 97) {
     const picked = questions.filter((_, i) => team & (1 << i));
     const counts = new Map<string, number>();
     for (const key of picked.flat()) counts.set(key, (counts.get(key) ?? 0) + 1);
@@ -47,11 +48,11 @@ test("different papers never share question ids; team coverage ignores regressio
   assert.equal(coverage[7], 126);
   assert.equal(coverage[9], 123);
   const full = coverage.length - 1;
-  // 八款就湊滿全部被修到過的 141 題，再加人也不會增加。
-  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, ...Array(14).fill(141)]);
+  // 九款就湊滿全部被修到過的 142 題，再加人也不會增加。
+  assert.deepEqual(bestFor(full, 0).map((r) => r.total), [110, 125, 133, 136, 138, 139, 140, 141, ...Array(14).fill(142)]);
   const bit = (name: string) => 1 << data.models.findIndex((m) => m.name === name);
   const sonnet = bit("Sonnet 5.5");
-  assert.equal(commonTo(full), 2);
+  assert.equal(commonTo(full), 1);
   assert.equal(coverage[sonnet | bit("Opus 5.5")], 83);
   assert.equal(coverage[sonnet | bit("Fable 5.2")], 103);
   assert.equal(coverage[sonnet | bit("Sol 6.2")], 95);

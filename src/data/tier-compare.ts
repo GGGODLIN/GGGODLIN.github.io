@@ -130,8 +130,19 @@ export function createComparison(patterns: SlotPattern[]) {
 export function createTeams(patterns: Patterns, size: number) {
   const bits = Array.from({ length: size }, (_, i) => 1 << i);
   const items = Object.values(patterns).flat();
-  const coverage = Array.from({ length: 1 << size }, (_, mask) => coverageOf(mask, items));
-  const countBits = (mask: number) => bits.filter((bit) => mask & bit).length;
+  // 每多一款，組合數就翻倍；逐組重算會讓頁面載入時卡住。先累計「只有這些人修到」的題數，再用總數扣掉隊外的人獨佔的題。
+  const within = new Uint16Array(1 << size);
+  for (const [owners, count] of items) within[owners] += count;
+  for (const bit of bits) {
+    for (let mask = 0; mask < within.length; mask++) if (mask & bit) within[mask] += within[mask ^ bit];
+  }
+  const everyone = within.length - 1;
+  const coverage = within.map((_, mask) => within[everyone] - within[everyone ^ mask]);
+  const countBits = (mask: number) => {
+    let count = 0;
+    for (let rest = mask; rest; rest &= rest - 1) count++;
+    return count;
+  };
   const commonTo = (mask: number) => mask === 0 ? 0 : items.reduce(
     (sum, [owners, count]) => sum + ((owners & mask) === mask ? count : 0), 0,
   );
