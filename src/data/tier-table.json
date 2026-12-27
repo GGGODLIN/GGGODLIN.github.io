@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "papers": [
     {
       "name": "前端",
@@ -1390,6 +1390,34 @@
           "lines": 29,
           "time": "19.0"
         }
+      ]
+    },
+    {
+      "name": "Kimi K3.2 Flash",
+      "display": "Kimi K3.2 Flash",
+      "tier": "B",
+      "review": "後端和協作工具各修到十題，都沒測出回歸，協作工具只增刪 95 行。前端修好九題，卻弄壞十項功能，扣完變成負分。商務規則列得出問題，卻一行都沒改就交件。",
+      "example": "一批資料寫到一半出錯，前面寫進去的會一起撤回，這題大多數模型都漏掉。不過前端卷增刪 1,870 行，看板的標題、錯誤畫面和篩選選單都有檢查沒過。",
+      "compound": 2,
+      "time": "14h 33m",
+      "median": "102.3 分",
+      "price": "US$20.42",
+      "input": "1105.57M",
+      "cached": "1083.33M",
+      "output": "6.04M",
+      "rateSource": "https://platform.kimi.ai/docs/pricing/chat",
+      "rateNote": "快取寫入按 5 分鐘費率。推理檔位為 max。",
+      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
+      "runs": [
+        { "paper": "前端", "hits": [3, 5, 10, 14, 27, 28, 29, 34, 38], "regressions": 10, "lines": 1870, "time": "126.2" },
+        { "paper": "後端", "hits": [1, 3, 6, 7, 8, 12, 13, 15, 17, 26], "regressions": 0, "lines": 1689, "time": "159.2" },
+        { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14], "regressions": 2, "lines": 434, "time": "102.3" },
+        { "paper": "協作工具", "hits": [3, 5, 11, 12, 14, 15, 16, 17, 18, 27], "regressions": 0, "lines": 95, "time": "127.9" },
+        { "paper": "商務規則", "hits": [], "regressions": 0, "lines": 0, "time": "15.3" },
+        { "paper": "通知", "hits": [2, 3, 4, 5, 9, 10, 14, 16], "regressions": 2, "lines": 187, "time": "103.2" },
+        { "paper": "請求分流", "hits": [2, 3, 4, 7, 9], "regressions": 0, "lines": 236, "time": "91.4" },
+        { "paper": "雲端執行", "hits": [1, 3, 5, 6, 8, 9, 11, 13], "regressions": 0, "lines": 64, "time": "67.9" },
+        { "paper": "資源排隊", "hits": [1, 2, 4, 10, 13], "regressions": 2, "lines": 141, "time": "79.4" }
       ]
     },
     {
