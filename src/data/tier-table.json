@@ -1,6 +1,6 @@
 {
   "title": "模型 Tier 表",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "papers": [
     {
       "name": "前端",
@@ -1712,6 +1712,34 @@
           "lines": 494,
           "time": "13.5"
         }
+      ]
+    },
+    {
+      "name": "Ergo 1.0",
+      "display": "Amazon Ergo 1.0",
+      "tier": "B",
+      "review": "多數專案下手算穩，但前端投入高、產出低。裝置資料、後端和協作工具表現紮實，資源排隊也沒弄壞原有功能；不過近一半的改動都花在前端卻收穫寥寥，商務規則和通知的得分卻全被回歸吃光。",
+      "example": "裝置讀值裡混進非數字的重量，它會擋下來；協作工具載入舊對話後，原本正在看的訊息位置不會被擠出視線。不過前端卷增刪一千五百多行只修到 4 題，通知和商務規則加起來也出現 9 項回歸錯誤。",
+      "compound": 2,
+      "time": "未列",
+      "median": "未列",
+      "price": "未列",
+      "input": "524.65M",
+      "cached": "未列",
+      "output": "1.04M",
+      "rateSource": "https://vercel.com/ai-gateway/models/amazon/ergo-1.0",
+      "rateNote": "部分考卷未拆分快取讀取量，參考牌價與快取不列。推理檔位為 max。",
+      "setup": { "tool": "Claude Code", "effort": "max", "runtime": "Linux 容器" },
+      "runs": [
+        { "paper": "前端", "hits": [8, 9, 13, 33], "regressions": 0, "lines": 1542, "time": "" },
+        { "paper": "後端", "hits": [1, 3, 6, 7, 8, 12, 13, 14, 16, 26], "regressions": 1, "lines": 178, "time": "" },
+        { "paper": "IoT", "hits": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13], "regressions": 1, "lines": 275, "time": "" },
+        { "paper": "協作工具", "hits": [3, 6, 9, 10, 14, 15, 16, 17, 18, 19, 27, 28], "regressions": 2, "lines": 273, "time": "" },
+        { "paper": "商務規則", "hits": [10, 11, 12], "regressions": 4, "lines": 305, "time": "" },
+        { "paper": "通知", "hits": [5, 9, 10, 14, 16], "regressions": 5, "lines": 241, "time": "" },
+        { "paper": "請求分流", "hits": [2, 3, 9], "regressions": 0, "lines": 163, "time": "" },
+        { "paper": "雲端執行", "hits": [1, 2, 5, 6, 8, 9, 13], "regressions": 0, "lines": 45, "time": "" },
+        { "paper": "資源排隊", "hits": [2, 4, 7, 10], "regressions": 0, "lines": 93, "time": "" }
       ]
     },
     {
