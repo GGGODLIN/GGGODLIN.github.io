@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>再搜一箱</title>
+<meta name="description" content="沙漠裡擱著一艘貨輪，滿船都是沒人要的箱子。沙暴快到了，現在開車走，還是再搜一箱？">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc52e'/%3E%3Cpath d='M6 9h20l2 6v2h-9v-2h-6v2H4v-2zM4 18h9v3h6v-3h9v8H4z' fill='%232b211b'/%3E%3Cpath d='M14.500 16h3v3.500h-3z' fill='%23c3341f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="over"></canvas>
+<div id="ui"></div>
+<div id="boot"><b>再搜一箱</b><i></i></div>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script>
+  // 直接點兩下 index.html 時，瀏覽器不准載入模組。說清楚怎麼開，不要只給一片空白。
+  if (location.protocol === 'file:') document.getElementById('boot').innerHTML = '<b>再搜一箱</b><p>瀏覽器不允許直接從檔案開啟。請在這個資料夾執行 <code>node tools/serve.mjs</code> 或 <code>python3 -m http.server 8080</code>，再打開 <code>http://localhost:8080/</code>。</p>';
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

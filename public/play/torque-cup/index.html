@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扭力盃</title>
+<meta name="description" content="機械格鬥聯賽。換零件、調程式，看你的機器人自己打。">
+<meta name="theme-color" content="#1c2b4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2.5h10l5 9.5-5 9.5H7L2 12z' fill='%23e8412f' stroke='%231c2b4a' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23fffcf3' stroke='%231c2b4a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="ui"></div>
+<div id="boot" class="fatal"><b>扭力盃</b><p>工坊開門中…</p></div>
+<div id="narrow" class="fatal"><b>視窗太小了</b><p>把視窗拉大一點就能繼續，進度都還在。<br>平板請橫放；手機螢幕放不下。</p></div>
+<noscript><div class="fatal"><b>扭力盃</b><p>請打開瀏覽器的 JavaScript。</p></div></noscript>
+<script>
+if (location.protocol === 'file:') document.getElementById('boot').innerHTML = '<b>扭力盃</b><p>這個遊戲要用靜態伺服器開。在這個資料夾執行</p><p><code>python3 -m http.server 8000</code></p><p>再打開 http://localhost:8000/</p>';
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
