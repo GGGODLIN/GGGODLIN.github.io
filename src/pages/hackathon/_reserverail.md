@@ -6,7 +6,7 @@ pubDate: "2026-11-17"
 
 # ReserveRail: Stopping AI Treasury Drains with ZK State Chains
 
-*Built for **zkVerify Agent Games** (#AgentGames). Live workbench: [reserverail.gggodlin.com](https://reserverail.gggodlin.com) · Source code: [GGGODLIN/reserverail](https://github.com/GGGODLIN/reserverail)*
+*Built for **zkVerify Agent Games** (#AgentGames). The hosted demo closed on December 29, 2026, after the contest ended · Source code: [GGGODLIN/reserverail](https://github.com/GGGODLIN/reserverail)*
 
 <div style="aspect-ratio: 16 / 9; width: 100%; margin: 1.5rem 0;">
   <iframe
@@ -78,13 +78,15 @@ Even if you block every verification API route in DevTools, clicking **Verify Gr
 
 ## Verified on zkVerify Mainnet & Differential Property-Based Testing
 
-- **Live Production Mainnet Settlement**: Verified from an empty `.env`-free directory against [reserverail.gggodlin.com](https://reserverail.gggodlin.com) — see Finalized extrinsic [`0xbfecb76a...9de4`](https://zkverify.subscan.io/extrinsic/0xbfecb76a413b16c25669e703b84305d00d6b8cc06c5f714dca1431c6f1379de4) and Gate 01 baseline [`0xa14dbafc...00ea`](https://zkverify.subscan.io/extrinsic/0xa14dbafc0c9b3694996ca2145c0fb1c04790ebe0c8949fc10eb73c787eea00ea).
+- **Live Production Mainnet Settlement**: Verified from an empty `.env`-free directory against the hosted demo while it was online — see Finalized extrinsic [`0xbfecb76a...9de4`](https://zkverify.subscan.io/extrinsic/0xbfecb76a413b16c25669e703b84305d00d6b8cc06c5f714dca1431c6f1379de4) and Gate 01 baseline [`0xa14dbafc...00ea`](https://zkverify.subscan.io/extrinsic/0xa14dbafc0c9b3694996ca2145c0fb1c04790ebe0c8949fc10eb73c787eea00ea).
 - **Zero-Drift Differential PBT (`P1..P5`)**: `fast-check` runs 1–25 step randomized action sequences (`allowlist` sizes `4–16`, `0` and cap/floor boundary deltas, concurrent pairs, epoch advances, and sandbox resets), checking an independent reference oracle against the real compiled `reserverail.wasm` and `verifyAuditChain` on every step (`0` mocks of Poseidon or SQLite).
 
-Try the live dual-perspective workbench at [reserverail.gggodlin.com](https://reserverail.gggodlin.com) or run the full suite locally in one command:
+The hosted demo is closed, but you can still run the full suite locally in one command:
 
 ```bash
 git clone https://github.com/GGGODLIN/reserverail && cd reserverail && npm ci && npm test
 ```
+
+To open the dual-perspective workbench, run `npm start` in the same folder and visit `http://127.0.0.1:3000`.
 
 #AgentGames #zkVerify #ZeroKnowledge #Circom #AIAgents
