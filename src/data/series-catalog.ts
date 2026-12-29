@@ -41,6 +41,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
     members: [
       "absorb-awesome-list",
       "agent-tool-reach",
+      "build-your-own-eval",
       "check-my-stack",
       "code-search-adoption",
       "measure-revealed-adoption",
