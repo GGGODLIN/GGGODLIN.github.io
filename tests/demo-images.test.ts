@@ -13,10 +13,10 @@ test("demo cards declare accurate intrinsic dimensions and lazy-load below-the-f
   assert.match(demoSource, /decoding="async"/);
   assert.match(
     demoSource,
-    /image:\s*"\/play\/hv-modern\/public\/assets\/twilight-arena\.png"[\s\S]*?width:\s*1672[\s\S]*?height:\s*941/,
+    /image:\s*"\/images\/demos\/hv-modern\.webp"[\s\S]*?width:\s*1280[\s\S]*?height:\s*721/,
   );
   assert.match(
     demoSource,
-    /image:\s*"\/images\/demos\/moving-castle\.png"[\s\S]*?width:\s*1280[\s\S]*?height:\s*800/,
+    /image:\s*"\/images\/demos\/moving-castle\.webp"[\s\S]*?width:\s*1280[\s\S]*?height:\s*800/,
   );
 });
