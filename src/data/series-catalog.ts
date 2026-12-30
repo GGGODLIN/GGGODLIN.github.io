@@ -197,6 +197,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "gpt-review-tunnel-vision",
       "review-materiality-gate",
       "sol-overimplementation",
+      "spec-gaps-and-human-backing",
     ],
     validConnectors: ["scope-control"],
   },
