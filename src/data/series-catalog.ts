@@ -157,6 +157,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "after-ai-writes-code",
       "checker-layoff",
       "dcg-safety-lock",
+      "harness-floor-not-ceiling",
       "hook-watchdog",
       "inline-the-rules",
       "model-routing",
