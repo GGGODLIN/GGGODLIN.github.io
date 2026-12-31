@@ -128,6 +128,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "報告層訊號必須回到外部可觀察結果；成功可能是假成功，沒有回報也可能只是不報。",
     members: [
       "exit-0-illusion",
+      "model-personality-guardrails",
       "protocol-model-dependency",
       "stale-doc-smoke-detector",
       "websearch-misses-official-docs",
@@ -180,6 +181,7 @@ export const expectedSeries: readonly ExpectedSeriesDefinition[] = [
       "advisor-one-question",
       "decouple-review-standards",
       "dont-let-ai-grade-itself",
+      "model-personality-guardrails",
       "model-routing",
       "one-model-not-enough",
       "review-materiality-gate",
