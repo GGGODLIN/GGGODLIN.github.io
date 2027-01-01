@@ -30,7 +30,7 @@ const topPrice = Math.max(...retests.map((v) => priceOf(v.price)));
         <span class="effort-name">{v.effort}</span>
         <span class="effort-cost">US${Math.round(priceOf(v.price)).toLocaleString("en-US")}</span>
         <span class="effort-cost">{v.time}</span>
-        <span class="effort-cost">12 月 {v.before.net} 題</span>
+        <span class="effort-cost">12 月 {v.before.net}</span>
       </label>
     ))}
   </div>
