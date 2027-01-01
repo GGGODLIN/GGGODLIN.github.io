@@ -7,7 +7,9 @@ interface Props {
 
 const { model } = Astro.props;
 const { retests } = model;
-const topNet = Math.max(...retests.flatMap((v) => [v.net, v.before.net]));
+const priceOf = (text: string) => Number(text.replace(/[^\d.]/g, ""));
+const topNet = Math.max(...retests.map((v) => v.net));
+const topPrice = Math.max(...retests.map((v) => priceOf(v.price)));
 ---
 
 {/* 值跟推理檔位、harness 共用一組鍵，三組裡只會有一個選中。 */}
@@ -21,14 +23,16 @@ const topNet = Math.max(...retests.flatMap((v) => [v.net, v.before.net]));
           name={`retest-${model.id}`}
           value={v.key}
           autocomplete="off"
-          aria-label={`重測 ${v.effort}，淨題 ${v.net}，12 月是 ${v.before.net}`}
+          aria-label={`重測 ${v.effort}，淨題 ${v.net}，12 月是 ${v.before.net}，作答 ${v.time}，參考牌價 ${v.price}`}
         />
         <span class="effort-net">{v.net}</span>
-        <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(v.before.net / topNet).toFixed(3)}`}><i></i><i></i></span>
+        <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(priceOf(v.price) / topPrice).toFixed(3)}`}><i></i><i></i></span>
         <span class="effort-name">{v.effort}</span>
-        <span class="effort-cost">12 月 {v.before.net}</span>
+        <span class="effort-cost">US${Math.round(priceOf(v.price)).toLocaleString("en-US")}</span>
+        <span class="effort-cost">{v.time}</span>
+        <span class="effort-cost">12 月 {v.before.net} 題</span>
       </label>
     ))}
   </div>
-  <p class="effort-key"><span class="key-net">重測淨題</span><span class="key-price">12 月淨題</span><span>名次用 12 月成績</span></p>
+  <p class="effort-key"><span class="key-net">淨題</span><span class="key-price">參考牌價</span><span>名次用 12 月成績</span></p>
 </fieldset>
