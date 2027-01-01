@@ -32,7 +32,9 @@ jobs:
         with:
           repository: GGGODLIN/daily-topic-radar
           path: .digest-source
-          sparse-checkout: reports
+          sparse-checkout: |
+            reports
+            tools/digest-street
           fetch-depth: 1
       - name: Install, build, and upload your site
         uses: withastro/action@v6

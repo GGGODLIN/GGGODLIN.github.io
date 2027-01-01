@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import test from "node:test";
 import {
   extractDigestMeta,
@@ -71,4 +74,45 @@ test("deploy workflow pulls digests from the public radar repo and requires them
   assert.match(workflow, /repository:\s*GGGODLIN\/daily-topic-radar/);
   assert.match(workflow, /DIGEST_REQUIRED:\s*"1"/);
   assert.match(workflow, /schedule:/);
+});
+
+test("issues from the street date use the street layout and fall back to the original when it breaks", () => {
+  const root = mkdtempSync(join(tmpdir(), "daily-"));
+  const reports = join(root, "src", "reports");
+  const tool = join(root, "src", "tools", "digest-street");
+  const page = (date: string) => `<html><body><h2>1. 主題 ${date}</h2><p>/Users/someone/x</p></body></html>`;
+  const sync = () => {
+    const run = spawnSync(process.execPath, ["--experimental-strip-types", resolve("scripts/sync-daily-digests.ts")], {
+      cwd: root,
+      env: { ...process.env, DIGEST_SOURCE: reports, DIGEST_REQUIRED: "1" },
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stderr);
+    return ["2027-01-01", "2027-01-02"].map((date) => readFileSync(join(root, "public", "daily", `digest-${date}.html`), "utf8"));
+  };
+  const writeTool = (body: string, problems = "[]") => {
+    mkdirSync(join(tool, "lib"), { recursive: true });
+    writeFileSync(join(tool, "transform.mjs"), `export const transform = (html) => { ${body} };`);
+    writeFileSync(join(tool, "lib", "compare.mjs"), `export const compare = () => ({ problems: ${problems} });`);
+  };
+  try {
+    mkdirSync(reports, { recursive: true });
+    for (const date of ["2027-01-01", "2027-01-02"]) writeFileSync(join(reports, `digest-${date}.html`), page(date));
+    const [oldPlain, newPlain] = sync();
+    assert.match(newPlain, /主題 2027-01-02/);
+
+    writeTool('return html.replace("<body>", "<body><b>street</b>")');
+    const [oldStreet, newStreet] = sync();
+    assert.equal(oldStreet, oldPlain);
+    assert.match(newStreet, /<body><nav[\s\S]*<b>street<\/b>/);
+    assert.doesNotMatch(newStreet, /someone/);
+    assert.match(readFileSync(join(root, "public", "daily", "index.json"), "utf8"), /主題 2027-01-02/);
+
+    writeTool('throw new Error("broken")');
+    assert.equal(sync()[1], newPlain);
+    writeTool("return html", '["lost text"]');
+    assert.equal(sync()[1], newPlain);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
