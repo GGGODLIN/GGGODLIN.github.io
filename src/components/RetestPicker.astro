@@ -1,0 +1,34 @@
+---
+import type { buildScoreboard } from "../data/tier-compare";
+
+interface Props {
+  model: ReturnType<typeof buildScoreboard>["ranking"][number];
+}
+
+const { model } = Astro.props;
+const { retests } = model;
+const topNet = Math.max(...retests.flatMap((v) => [v.net, v.before.net]));
+---
+
+{/* 值跟推理檔位、harness 共用一組鍵，三組裡只會有一個選中。 */}
+<fieldset class="effort-picker" data-effort-picker={model.id}>
+  <legend>1 月重測（同一批考卷、同版工具）</legend>
+  <div class="effort-cols" style={`--efforts: ${retests.length}`}>
+    {retests.map((v) => (
+      <label class="effort-col">
+        <input
+          type="radio"
+          name={`retest-${model.id}`}
+          value={v.key}
+          autocomplete="off"
+          aria-label={`重測 ${v.effort}，淨題 ${v.net}，12 月是 ${v.before.net}`}
+        />
+        <span class="effort-net">{v.net}</span>
+        <span class="effort-bars" style={`--net: ${(v.net / topNet).toFixed(3)}; --price: ${(v.before.net / topNet).toFixed(3)}`}><i></i><i></i></span>
+        <span class="effort-name">{v.effort}</span>
+        <span class="effort-cost">12 月 {v.before.net}</span>
+      </label>
+    ))}
+  </div>
+  <p class="effort-key"><span class="key-net">重測淨題</span><span class="key-price">12 月淨題</span><span>名次用 12 月成績</span></p>
+</fieldset>

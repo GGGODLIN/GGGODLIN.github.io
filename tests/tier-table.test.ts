@@ -321,6 +321,21 @@ test("harness results stay out of the ranking and the effort ladder", () => {
   assert.match(page, /popover="auto">\s*<HarnessPicker model=\{m\} place="row" \/>/);
 });
 
+test("retests stay out of the ranking and compare against the same effort", () => {
+  const { ranking, comparePatterns } = buildScoreboard(data);
+  const tested = ranking.filter((m) => m.retests.length > 0);
+  assert.deepEqual(tested.map((m) => [m.name, m.net, m.variants.length]), [["Astra 6.3", 87, 5]]);
+  const { retests, variants, harnesses } = tested[0];
+  assert.deepEqual(retests.map((v) => [v.key, v.before.net, v.hits, v.regressions, v.net]), [
+    ["retest-low", 55, 87, 7, 80], ["retest-medium", 75, 97, 18, 79], ["retest-high", 86, 112, 31, 81], ["retest-xhigh", 87, 107, 32, 75], ["retest-max", 86, 111, 26, 85],
+  ]);
+  for (const v of retests) assert.equal(v.hits - v.before.hits, v.gained - v.lost);
+  const slots = [...variants, ...harnesses.slice(1), ...retests].map((v) => v.slot);
+  assert.equal(new Set(slots).size, slots.length);
+  const counted = (slot: number) => comparePatterns.reduce((sum, [owners, n]) => sum + ((BigInt(owners) >> BigInt(slot)) & 1n ? n : 0), 0);
+  for (const v of retests) assert.equal(counted(v.slot), v.hits);
+});
+
 // 題目與環境取自私有工作專案，公開資料檔不能帶回這些字
 test("tier data stays free of private project identifiers", () => {
   const raw = JSON.stringify([data, insights]).replace("https://docs.devin.ai/desktop/models", "");

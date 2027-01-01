@@ -2,6 +2,7 @@
 import type { buildScoreboard } from "../data/tier-compare";
 import EffortPicker from "./EffortPicker.astro";
 import HarnessPicker from "./HarnessPicker.astro";
+import RetestPicker from "./RetestPicker.astro";
 
 type Board = ReturnType<typeof buildScoreboard>;
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
 
 const { model, topics, total } = Astro.props;
 const multiple = model.variants.length > 1;
-const scores = [...model.variants, ...model.harnesses.filter((v) => !v.main)];
-const isHarness = (score: Score) => score.key !== score.effort;
-const labelOf = (score: Score) => (isHarness(score) ? `改用 ${score.harness}` : `推理 ${score.effort}`);
+const scores = [...model.variants, ...model.harnesses.filter((v) => !v.main), ...model.retests];
+const isHarness = (score: Score) => score.harness !== model.variants[0].harness;
+const labelOf = (score: Score) => (isHarness(score) ? `改用 ${score.harness}` : `${score.round}推理 ${score.effort}`);
+const baseOf = (score: Score) => (score.round ? ` 12 月的 ${score.effort}` : `排名採計的 ${isHarness(score) ? model.harnesses[0].harness : model.setup.effort}`);
+const sumOf = (scores: Score[], key: "hits" | "regressions") => scores.reduce((sum, v) => sum + v[key], 0);
 type Score = Props["model"]["variants"][number];
 const whereOf = (score: Score) => score.exclusive.map(({ name, count }) => `${name} ${count} 題`).join("、");
 const resourcesOf = (score: Score) => [
@@ -44,12 +47,18 @@ const resourcesOf = (score: Score) => [
       <p class="explain effort-hint">Harness 是替模型讀檔、改碼、跑測試的工具。每種只採計一份作答，差十幾題也可能只是運氣。GPT 接上 Claude Code 時會多一層 API 轉接。</p>
     </>
   )}
+  {model.retests.length > 0 && (
+    <>
+      <RetestPicker model={model} />
+      <p class="explain effort-hint">有人說它降智，所以 2027 年 1 月 1 日五檔各重考一次。合計命中從 {sumOf(model.variants, "hits")} 題變 {sumOf(model.retests, "hits")} 題，回歸錯誤從 {sumOf(model.variants, "regressions")} 項變 {sumOf(model.retests, "regressions")} 項，看不出退步。low 和 xhigh 差最多，主要差在資源排隊那一卷。</p>
+    </>
+  )}
   {scores.map((score) => (
     <div data-effort-panel={score.key} hidden={!score.main}>
       <p class="headline">
         <strong>{score.main ? `${model.tier} 級` : labelOf(score)}，換算<span data-term="百分制">百分制</span>為 {(score.net * 100 / total).toFixed(1)} 分。</strong>{score.main
           ? model.example
-          : `跟排名採計的 ${isHarness(score) ? model.harnesses[0].harness : model.setup.effort} 相比，多修到 ${score.gained} 題，少修到 ${score.lost} 題。`}
+          : `跟${baseOf(score)} 相比，多修到 ${score.gained} 題，少修到 ${score.lost} 題。`}
       </p>
       <p class="explain">{score.unique ? `這次只有它命中的題目：${whereOf(score)}。` : "它命中的每一題，至少還有另一款模型也修對。"}</p>
       <p class="explain">作答設定：{score.tool}｜推理 {score.effort}｜{model.setup.runtime}</p>

@@ -32,7 +32,7 @@ const toggle = get("compare-toggle");
 const pins = [...document.querySelectorAll("[data-pin-model]")];
 let selected = [];
 
-// 每款目前看的是哪一份成績（推理檔位或 harness）；沒有選單的模型不在裡面，一律用預設成績。
+// 每款目前看的是哪一份成績（推理檔位、harness 或重測）；沒有選單的模型不在裡面，一律用預設成績。
 const efforts = new Map();
 const openersOf = (id) => [...document.querySelectorAll(`[data-effort-model="${id}"]`)];
 const slotOf = (id) => efforts.get(id)?.slot ?? Number(id) - 1;
@@ -47,7 +47,7 @@ function readColumn(id) {
   ]);
   const panel = detail.querySelector("[data-effort-panel]:not([hidden])");
   const effort = efforts.get(id);
-  const isHarness = effort && effort.key !== effort.effort;
+  const isHarness = effort && effort.key === effort.harness;
   const tier = row.querySelector(".sr-tier-cell").textContent;
   const resources = [...panel.querySelectorAll(".costs div")].map((item) => [
     item.querySelector("dt").textContent,
@@ -59,7 +59,7 @@ function readColumn(id) {
   ]);
   return {
     id,
-    name: effort ? `${row.dataset.model}（${effort.key}）` : row.dataset.model,
+    name: effort ? `${row.dataset.model}（${effort.round ? `${effort.round} ${effort.effort}` : effort.key}）` : row.dataset.model,
     values: [
       ["Tier", effort && !effort.main ? `${tier}（按 ${isHarness ? row.dataset.rankHarness : row.dataset.rankEffort}）` : tier],
       ...fields,
@@ -206,9 +206,10 @@ function setEffort(id, name) {
   efforts.set(id, effort);
   for (const opener of openers) {
     const { part } = opener.dataset;
-    opener.querySelector(".effort-now").textContent = effort[part];
+    const round = part === "effort" && effort.round;
+    opener.querySelector(".effort-now").textContent = round ? `${effort.effort} 重測` : effort[part];
     if (part === "effort") opener.querySelector(".effort-gauge").dataset.level = effort.level;
-    opener.classList.toggle("is-changed", effort[part] !== row.dataset[part === "effort" ? "rankEffort" : "rankHarness"]);
+    opener.classList.toggle("is-changed", Boolean(round) || effort[part] !== row.dataset[part === "effort" ? "rankEffort" : "rankHarness"]);
   }
   for (const [key, value] of Object.entries(effort.cells)) {
     const cell = row.querySelector(`.cell-metric.${key} .cell-val`);
