@@ -2,9 +2,6 @@
 // 2026-11-23 以前的日報夾帶大量私人工作脈絡，換詞遮不乾淨，所以只公開這天之後的期數。
 export const FIRST_PUBLIC_DATE = "2026-11-23";
 
-// 這天起改用街道版（daily-topic-radar 的 tools/digest-street）；更早的期數維持發布時的版面。
-export const FIRST_STREET_DATE = "2027-01-02";
-
 const DIGEST_FILE = /^digest-(\d{4}-\d{2}-\d{2})\.html$/;
 const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
 

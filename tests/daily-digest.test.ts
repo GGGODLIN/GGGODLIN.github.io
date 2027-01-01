@@ -76,7 +76,7 @@ test("deploy workflow pulls digests from the public radar repo and requires them
   assert.match(workflow, /schedule:/);
 });
 
-test("issues from the street date use the street layout and fall back to the original when it breaks", () => {
+test("every issue uses the street layout and falls back to the original when it breaks", () => {
   const root = mkdtempSync(join(tmpdir(), "daily-"));
   const reports = join(root, "src", "reports");
   const tool = join(root, "src", "tools", "digest-street");
@@ -103,7 +103,8 @@ test("issues from the street date use the street layout and fall back to the ori
 
     writeTool('return html.replace("<body>", "<body><b>street</b>")');
     const [oldStreet, newStreet] = sync();
-    assert.equal(oldStreet, oldPlain);
+    assert.notEqual(oldStreet, oldPlain);
+    assert.match(oldStreet, /<b>street<\/b>/);
     assert.match(newStreet, /<body><nav[\s\S]*<b>street<\/b>/);
     assert.doesNotMatch(newStreet, /someone/);
     assert.match(readFileSync(join(root, "public", "daily", "index.json"), "utf8"), /主題 2027-01-02/);

@@ -4,7 +4,6 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  FIRST_STREET_DATE,
   extractDigestMeta,
   injectDailyNav,
   publicDigestDate,
@@ -39,6 +38,7 @@ interface Street {
   compare: (before: string, after: string) => { problems: string[] };
 }
 
+// 版面由 daily-topic-radar 的 tools/digest-street 統一套，改那支工具，所有期數一起變。
 async function loadStreet(): Promise<Street | null> {
   const tool = join(source!, "..", "tools", "digest-street");
   try {
@@ -52,11 +52,11 @@ async function loadStreet(): Promise<Street | null> {
   }
 }
 
-const street = dates.some((date) => date >= FIRST_STREET_DATE) ? await loadStreet() : null;
+const street = await loadStreet();
 
 // 街道版少了字、連結，或轉換出錯時，那一期照舊用原版面，不擋部署。
 function readerPage(html: string, date: string): string {
-  if (!street || date < FIRST_STREET_DATE) return html;
+  if (!street) return html;
   try {
     const page = street.transform(html, { outDir, fileName: `digest-${date}.html` });
     const { problems } = street.compare(html, page);
