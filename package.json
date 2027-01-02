@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "prebuild": "npm run sync:daily && npm test && npm run check",
+    "og": "node --experimental-strip-types scripts/og-cards.mjs",
     "sync:daily": "node --experimental-strip-types scripts/sync-daily-digests.ts",
     "build": "astro build",
     "preview": "astro preview",
