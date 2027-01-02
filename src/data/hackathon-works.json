@@ -1,0 +1,739 @@
+[
+  {
+    "name": "row-42",
+    "title": "Row 42",
+    "tagline": "備份檔驗過了，還原才發現少了最後幾筆",
+    "summary": "SQLite 備份即使通過完整性檢查，也可能少了最近寫入的資料。工具從 Box 取回備份，在隔離環境實際還原，再比對筆數和最新一筆資料。",
+    "kind": "開發工具",
+    "event": "Fly.io Hack-mas 2026",
+    "month": "2026-12",
+    "tech": [
+      "SQLite",
+      "Fly.io Sprites 2",
+      "Box Sprites Connector",
+      "Python"
+    ],
+    "cover": "/images/hackathon/row-42.webp",
+    "repo": "https://github.com/GGGODLIN/row-42",
+    "live": "https://row42-keeper-canis.sprites.app/",
+    "video": "https://youtu.be/vMcdm_soPR0"
+  },
+  {
+    "name": "safeguard-tax",
+    "title": "Safeguard Tax",
+    "tagline": "模型嘴上說寫完了，實際漏做多少",
+    "summary": "模型有時交出看似完整的程式，卻把拒答藏在註解裡並省略所需功能。這套評測執行模型交出的程式並核對結果，依類型統計拒答，彙整供應商回報的費用。",
+    "kind": "資料與模擬",
+    "event": "Dr. J x Lyber Happy Holiday Hacking Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Python",
+      "Lyber",
+      "BazaarLink"
+    ],
+    "repo": "https://github.com/GGGODLIN/safeguard-tax",
+    "live": "https://blog.gggodlin.com/safeguard-tax/"
+  },
+  {
+    "name": "quits",
+    "title": "Quits",
+    "tagline": "互欠貨款的公司一次結清，誰也看不到誰的帳",
+    "summary": "多家公司彼此欠款時，逐筆付款需要較多周轉金，集中對帳又得把交易金額交給第三方。各公司提交加密金額，由鏈上合約抵銷雙方認可且有能力清償的債務，只移轉結算差額。",
+    "kind": "支付與鏈上",
+    "event": "BNB Privacy Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Zama Protocol",
+      "BNB Smart Chain",
+      "OpenZeppelin Confidential Contracts",
+      "Foundry"
+    ],
+    "cover": "/images/hackathon/quits.webp",
+    "repo": "https://github.com/GGGODLIN/quits",
+    "live": "https://quits-bnb.vercel.app",
+    "video": "https://youtu.be/tizOtKdsu9I"
+  },
+  {
+    "name": "holdfast",
+    "title": "Holdfast",
+    "tagline": "虛擬機睡著了，連線還在",
+    "summary": "同一台主機上的 virtax 虛擬機一旦休眠，其他機器原有的 TCP 連線可能中斷。工具在休眠期間代答連線探測，收到新資料時再喚醒虛擬機。",
+    "kind": "開發工具",
+    "event": "virtax Holiday Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "virtax Rust SDK",
+      "eBPF",
+      "aya",
+      "TCP"
+    ],
+    "cover": "/images/hackathon/holdfast.webp",
+    "repo": "https://github.com/GGGODLIN/holdfast",
+    "live": "https://holdfast-replay.vercel.app",
+    "video": "https://youtu.be/Qy0Q6eUzqm4"
+  },
+  {
+    "name": "signed-before-you-go",
+    "title": "Signed Before You Go",
+    "tagline": "聾人就醫前，用手語核對過的看診卡",
+    "summary": "聾人就醫前用美國手語整理資訊時，翻譯可能把時間或藥物劑量寫錯。工具讓兩個模型各讀一次影片，再由虛擬角色用手語回譯，病人確認過的內容才放上看診卡。",
+    "kind": "生活應用",
+    "event": "IRIS 5 Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Sign-Speak API",
+      "IRIS 5",
+      "IndexedDB"
+    ],
+    "cover": "/images/hackathon/signed-before-you-go.webp",
+    "repo": "https://github.com/GGGODLIN/signed-before-you-go",
+    "live": "https://signed-before-you-go.vercel.app"
+  },
+  {
+    "name": "mudlease",
+    "title": "MudLease",
+    "tagline": "認領清淤卻沒到場，時間到就換下一隊",
+    "summary": "水災後，志工隊如果臨時離開，已認領的住家可能一直等不到下一隊來清淤。它讓每次認領都有期限，逾時未回報就把任務放回待領清單，並收回原隊伍查看住址和電話的權限。",
+    "kind": "生活應用",
+    "event": "AWS Amplify Your Ideas Competition",
+    "month": "2026-12",
+    "tech": [
+      "AWS Amplify Gen 3",
+      "Amazon SQS",
+      "Postgres",
+      "Next.js"
+    ],
+    "cover": "/images/hackathon/mudlease.webp",
+    "repo": "https://github.com/GGGODLIN/mudlease",
+    "live": "https://mudlease.amplify.app"
+  },
+  {
+    "name": "envparity",
+    "title": "envparity",
+    "tagline": "同一份環境設定檔，換個工具就讀出不同的值",
+    "summary": "同一份環境設定檔交給不同工具讀取時，即使沒有報錯，也可能得到不同的值。工具比對三種讀取程式的結果，逐行標出值在哪裡不同或格式超出支援範圍。",
+    "kind": "開發工具",
+    "event": "Code Olympics Winter Championship 2026",
+    "month": "2026-12",
+    "tech": [
+      "Bash",
+      "Node.js",
+      "python-dotenv"
+    ],
+    "cover": "/images/hackathon/envparity.webp",
+    "repo": "https://github.com/GGGODLIN/envparity",
+    "live": "https://envparity.vercel.app/"
+  },
+  {
+    "name": "readtwice",
+    "title": "ReadTwice",
+    "tagline": "重複收費的運費，退款前再查一次帳",
+    "summary": "貨運帳單若有重複收費，退款前還得確認這筆費用是否已在另一份紀錄沖銷。它讓代理分別查訂單與折讓資料，比較重送整份內容和引用同一版本的做法，並核對回報的品項與金額。",
+    "kind": "AI 代理",
+    "event": "Sentry Agent Tracing Challenge",
+    "month": "2026-12",
+    "tech": [
+      "Sentry JavaScript",
+      "Groq",
+      "openai/gpt-oss-120b",
+      "Node.js"
+    ],
+    "cover": "/images/hackathon/readtwice.webp",
+    "repo": "https://github.com/GGGODLIN/readtwice"
+  },
+  {
+    "name": "skillcheck",
+    "title": "Skillcheck",
+    "tagline": "官方教學還能不能照做，去鏈上查",
+    "summary": "開發教學可能已經過時，但其中的範例程式仍會顯示執行成功，讓文件維護者漏掉錯誤。它在 Stellar 測試網執行指定版本的教學，查帳本確認本次新建的帳戶確實完成預期操作。",
+    "kind": "開發工具",
+    "event": "Stellar Hacks: Full Orbit",
+    "month": "2026-12",
+    "tech": [
+      "@stellar/stellar-sdk",
+      "Horizon",
+      "Friendbot",
+      "MDX"
+    ],
+    "repo": "https://github.com/GGGODLIN/skillcheck"
+  },
+  {
+    "name": "guildmas-crew",
+    "title": "My Guildmas crew",
+    "tagline": "四個 Droid 角色，記下四枚活動印章",
+    "summary": "Guildmas 的四枚印章各有來由，光看印章不容易回想做過哪些事。作者用四個 Droid 角色做成一張卡，記下夜間自動化、看直播、做互動薑餅村與修正程式錯誤。",
+    "kind": "AI 代理",
+    "event": "Factory 12 Days of Guildmas",
+    "month": "2026-12",
+    "tech": [
+      "Droid"
+    ],
+    "cover": "/images/hackathon/guildmas-crew.webp",
+    "repo": "https://github.com/GGGODLIN/guildmas-crew"
+  },
+  {
+    "name": "guildmas-twas-the-night",
+    "title": "'Twas the Night",
+    "tagline": "每晚翻一次專案，留下好寫法與待修清單",
+    "summary": "開發者離開電腦後，小專案裡值得保留的寫法和待修的問題仍得逐檔查看。這項排程每晚讀取指定專案，將兩類發現連同檔名和行號寫進報告，再提交這份報告。",
+    "kind": "開發工具",
+    "event": "Factory 12 Days of Guildmas",
+    "month": "2026-12",
+    "tech": [
+      "Factory Automation",
+      "Factory desktop app"
+    ],
+    "repo": "https://github.com/GGGODLIN/guildmas-twas-the-night"
+  },
+  {
+    "name": "guildmas-gingerbread-village",
+    "title": "Gingerbread Village",
+    "tagline": "飄雪的薑餅村，一間一間點燈",
+    "summary": "飄雪的村莊裡，五間薑餅屋的窗戶還暗著，等訪客逐間點亮。點一下房子就會亮燈並放下拐杖糖，計數器會顯示有幾間屋子亮著。",
+    "kind": "遊戲",
+    "event": "Factory 12 Days of Guildmas",
+    "month": "2026-12",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Factory Workstreams"
+    ],
+    "repo": "https://github.com/GGGODLIN/guildmas-gingerbread-village"
+  },
+  {
+    "name": "agent-oncall-desk",
+    "title": "Agent On-Call Desk",
+    "tagline": "用一句話問出哪個代理在等你",
+    "summary": "同時跑多個程式代理時，得翻查不同紀錄才知道誰在等你、哪個模型快用完額度。它讓使用者用問句叫出對應的清單或圖表，由畫面呼叫工具查資料，也能直接延後提醒。",
+    "kind": "AI 代理",
+    "event": "Burn The Chat",
+    "month": "2026-12",
+    "tech": [
+      "OpenUI",
+      "OpenUI Lang",
+      "Zod",
+      "Vite"
+    ],
+    "cover": "/images/hackathon/agent-oncall-desk.webp",
+    "repo": "https://github.com/GGGODLIN/agent-oncall-desk"
+  },
+  {
+    "name": "effectgate",
+    "title": "EffectGate",
+    "tagline": "先看指令會改到什麼，再決定放不放行",
+    "summary": "開發者光看代理提出的指令，很難知道它會動到共享磁碟上的哪些檔案。工具先在磁碟分支試跑並列出變動，核對允許的範圍後，等使用者批准才套用。",
+    "kind": "開發工具",
+    "event": "Archil Holiday Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Archil",
+      "Node.js",
+      "JavaScript"
+    ],
+    "repo": "https://github.com/GGGODLIN/effectgate"
+  },
+  {
+    "name": "payguard",
+    "title": "PayGuard",
+    "tagline": "廠商來電改帳戶，先回撥核對再說",
+    "summary": "有人冒充廠商要求變更收款帳戶時，付款人員可能把款項匯錯。系統發起獨立回撥，由廠商用電話按鍵輸入預先登記的驗證碼，通過才核准變更。",
+    "kind": "AI 代理",
+    "event": "Twilio Voice AI Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Twilio ConversationRelay",
+      "SQLite",
+      "Groq",
+      "Fastify"
+    ],
+    "cover": "/images/hackathon/payguard.webp",
+    "repo": "https://github.com/GGGODLIN/payguard",
+    "live": "https://payguard.gggodlin.com",
+    "video": "https://youtu.be/B4olK5_mYns"
+  },
+  {
+    "name": "takehome-solana",
+    "title": "TakeHome",
+    "tagline": "換匯之前，先算出銀行真正收到多少",
+    "summary": "把加密貨幣換成本地貨幣時，光看市價很難估出扣除費用後的入帳金額。工具用交易所的委託簿與費率估算，並引導使用者先小額測試，確認交易所入帳後再轉餘額。",
+    "kind": "支付與鏈上",
+    "event": "CoinGecko × Superteam Long Tail",
+    "month": "2026-12",
+    "tech": [
+      "CoinGecko API",
+      "Solana Pay",
+      "Jupiter",
+      "Next.js 15"
+    ],
+    "cover": "/images/hackathon/takehome-solana.webp",
+    "repo": "https://github.com/GGGODLIN/takehome-solana",
+    "live": "https://takehome-solana.vercel.app",
+    "video": "https://youtu.be/pHHs2syhsDg"
+  },
+  {
+    "name": "offboardzero",
+    "title": "OffboardZero",
+    "tagline": "代理被撤權後，舊憑證不能用，帳單也不會付錯人",
+    "summary": "鏈上代理的資格被撤銷後，舊憑證可能仍有效，交接前的帳單也可能付給新持有人。工具直接讀取鏈上資格，並在代付前核對帳單受理時與目前的所有權紀錄。",
+    "kind": "支付與鏈上",
+    "event": "Concordium × Encode Club: Trusted Agents Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "CIS-8",
+      "CIS-8004",
+      "AAuth",
+      "@x402/concordium"
+    ],
+    "cover": "/images/hackathon/offboardzero.webp",
+    "repo": "https://github.com/GGGODLIN/offboardzero",
+    "live": "https://offboardzero.vercel.app",
+    "video": "https://youtu.be/1jYOPOH0mdQ"
+  },
+  {
+    "name": "linklock",
+    "title": "LinkLock",
+    "tagline": "付款連結簽名前，先認出假代幣",
+    "summary": "手機開啟鏈上付款連結時，使用者可能碰到冒名代幣，法幣換算也會隨行情變動。工具在錢包簽名前檢查代幣與金額，並把限時報價做成可離線驗證的簽名 QR 碼。",
+    "kind": "支付與鏈上",
+    "event": "CoinGecko × Superteam Long Tail Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "Solana Pay",
+      "Mobile Wallet Adapter",
+      "CoinGecko",
+      "Ed25519"
+    ],
+    "cover": "/images/hackathon/linklock.webp",
+    "repo": "https://github.com/GGGODLIN/linklock",
+    "video": "https://youtu.be/5YJyVQcCwr0"
+  },
+  {
+    "name": "coflow-gate",
+    "title": "CoFlow Gate",
+    "tagline": "兩筆賣單湊在一起，會不會賣得更差",
+    "summary": "兩筆賣單分開看都划算，合在一起可能少收，換幣的買賣兩邊也未必能同時成交足額。它比對 Solana 同一時點的分開與合併報價，再用兩邊重疊時段的成交量估算可換多少。",
+    "kind": "支付與鏈上",
+    "event": "CoinGecko × Superteam Long Tail Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "CoinGecko",
+      "Jupiter Swap v1",
+      "Solana Mainnet RPC",
+      "BigInt"
+    ],
+    "cover": "/images/hackathon/coflow-gate.webp",
+    "repo": "https://github.com/GGGODLIN/coflow-gate",
+    "live": "https://coflow-gate.vercel.app"
+  },
+  {
+    "name": "cairnfold",
+    "title": "CairnFold",
+    "tagline": "舊名冊從鏈上刪掉，資格證明還能用",
+    "summary": "把舊名冊留在鏈上會占用儲存押金，直接刪除卻可能讓成員無法證明自己曾符合資格。它先封存名冊的驗證摘要並匯出名單，確認可重建證明後再刪除鏈上名冊並取回押金。",
+    "kind": "支付與鏈上",
+    "event": "Gnome Tavern Hackathon",
+    "month": "2026-12",
+    "tech": [
+      "GnoVM",
+      "Tendermint",
+      "Go",
+      "SimpleProof"
+    ],
+    "cover": "/images/hackathon/cairnfold.webp",
+    "repo": "https://github.com/GGGODLIN/cairnfold",
+    "video": "https://youtu.be/snaiwI5kz28"
+  },
+  {
+    "name": "sitesight-c9",
+    "title": "SiteSight",
+    "tagline": "把對手的技能點位與架槍習慣畫在地圖上",
+    "summary": "電競教練賽前得反覆看比賽錄影，才能找出對手常在哪裡放技能或架槍。工具把職業賽事資料畫在地圖上，依回合階段整理技能位置與武器使用習慣。",
+    "kind": "資料與模擬",
+    "event": "Cloud9 × JetBrains: Sky's The Limit Hackathon 2026",
+    "month": "2026-11",
+    "tech": [
+      "GRID Esports Telemetry",
+      "JetBrains WebStorm",
+      "TypeScript",
+      "React"
+    ],
+    "cover": "/images/hackathon/sitesight-c9.webp",
+    "repo": "https://github.com/GGGODLIN/sitesight-c9",
+    "live": "https://sitesight-c9.vercel.app",
+    "video": "https://youtu.be/pg6iu7GjaZ8"
+  },
+  {
+    "name": "flagradius",
+    "title": "FlagRadius",
+    "tagline": "打開功能開關前，先看會波及哪些人",
+    "summary": "測試用的功能開關如果設錯範圍，可能意外影響正式環境的使用者。工具先預覽變更會觸及哪些人，攔下不符提案意圖的變更，並用 Git 快照追查事故。",
+    "kind": "開發工具",
+    "event": "Toggle Wars",
+    "month": "2026-11",
+    "tech": [
+      "Flagsmith",
+      "MCP",
+      "Git",
+      "flagsmith-engine"
+    ],
+    "cover": "/images/hackathon/flagradius.webp",
+    "repo": "https://github.com/GGGODLIN/flagradius",
+    "video": "https://youtu.be/ucbc1Iaa-D4"
+  },
+  {
+    "name": "commitseam",
+    "title": "CommitSeam",
+    "tagline": "程式死在寫入那一刻，重試也不會重複排隊",
+    "summary": "把失敗測試排入重跑清單時，如果代理在寫入前後中斷，下一次重試可能漏排或重複排入。它把應處理的項目和已存入的工作記在 SQLite，重試時補上缺漏並沿用已存在的工作。",
+    "kind": "開發工具",
+    "event": "Cortensor Hackathon #5",
+    "month": "2026-11",
+    "tech": [
+      "OpenMinion",
+      "SQLite WAL",
+      "JUnit XML",
+      "Hypothesis"
+    ],
+    "cover": "/images/hackathon/commitseam.webp",
+    "repo": "https://github.com/GGGODLIN/commitseam",
+    "video": "https://youtu.be/yDuslZjbTJo"
+  },
+  {
+    "name": "ple-agent-harness",
+    "title": "ClauseGate",
+    "tagline": "工程考題交卷前，先對過試算表和報告",
+    "summary": "工程題的答案常分散在試算表和報告中，公式錯誤或數字前後不一都容易漏掉。這套程式讓代理使用工具解題，再檢查試算表公式並比對交付文件中的數值。",
+    "kind": "AI 代理",
+    "event": "Google — Agent Harness on Physical-Engineering's Last Exam",
+    "month": "2026-11",
+    "tech": [
+      "Python",
+      "WebSocket Protocol v1",
+      "OOXML"
+    ],
+    "repo": "https://github.com/GGGODLIN/ple-agent-harness"
+  },
+  {
+    "name": "even-pinguard",
+    "title": "PinGuard",
+    "tagline": "公告跟最新消息衝突時，先停下來不發",
+    "summary": "同一個問題在多個群組反覆出現時，管理者可能誤把舊日期回覆給大家。工具彙整 Telegram 上的重複提問，發現與管理員更新衝突就暫停發布，確認後可用眼鏡手勢發送並置頂。",
+    "kind": "硬體與 AR",
+    "event": "Heads Up: Even Realities Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "Even Hub SDK",
+      "Telegram Bot API",
+      "TypeScript",
+      "SQLite"
+    ],
+    "cover": "/images/hackathon/even-pinguard.webp",
+    "repo": "https://github.com/GGGODLIN/even-pinguard",
+    "video": "https://youtu.be/uvEBFYPUSIQ"
+  },
+  {
+    "name": "reactive-second-witness",
+    "title": "Second Witness",
+    "tagline": "大額借款前，再問另一條鏈的價格",
+    "summary": "鏈上抵押品的即時價格可能在同一筆交易中被拉高，讓可借金額跟著增加。系統針對大額借款比對兩條鏈的報價，以較低價格計算額度，低於借款人要求時就暫緩撥款。",
+    "kind": "支付與鏈上",
+    "event": "Reactive Omni Buildathon",
+    "month": "2026-11",
+    "tech": [
+      "Reactive Omni",
+      "Unichain Sepolia",
+      "Base Sepolia",
+      "Foundry"
+    ],
+    "cover": "/images/hackathon/reactive-second-witness.webp",
+    "repo": "https://github.com/GGGODLIN/reactive-second-witness",
+    "live": "https://reactive-second-witness.vercel.app",
+    "video": "https://youtu.be/nhDCMJIVbSk"
+  },
+  {
+    "name": "opengame-foldfront",
+    "title": "FoldFront",
+    "tagline": "戰場是一張可以摺起來的立方體展開圖",
+    "summary": "回合中，玩家得想辦法繞過正面防線，或在砲擊抵達前切斷路線。這款遊戲讓玩家摺合或拆開立方體展開圖的接縫，改變部隊走位、補給和砲火所能經過的格子。",
+    "kind": "遊戲",
+    "event": "OpenGame Game Jam #1",
+    "month": "2026-11",
+    "tech": [
+      "Canvas 2D",
+      "Web Audio",
+      "@opengamehq/sdk",
+      "Vite"
+    ],
+    "cover": "/images/hackathon/opengame-foldfront.webp",
+    "repo": "https://github.com/GGGODLIN/opengame-foldfront"
+  },
+  {
+    "name": "opengame-lightlag",
+    "title": "Lightlag",
+    "tagline": "光走得很慢的博物館，你看到的是幾秒前的警衛",
+    "summary": "博物館裡的光走得很慢，玩家和警衛都可能看見對方幾秒前的位置。玩家可以關門截斷還沒通過的光線，或用鏡面反光把警衛引到別的走廊。",
+    "kind": "遊戲",
+    "event": "OpenGame Game Jam #1",
+    "month": "2026-11",
+    "tech": [
+      "TypeScript",
+      "HTML5 Canvas 2D",
+      "Web Audio",
+      "fast-check"
+    ],
+    "cover": "/images/hackathon/opengame-lightlag.webp",
+    "repo": "https://github.com/GGGODLIN/opengame-lightlag",
+    "live": "https://opengame.io/g/nnweaimgqb"
+  },
+  {
+    "name": "specs-circle-check",
+    "title": "Circle Check+",
+    "tagline": "用擴增實境看見車頭前方的死角",
+    "summary": "駕駛坐在高車頭的車裡，可能看不見正前方的孩童或低矮物品。作品用等比例的擴增實境車頭呈現視線被擋住的位置，讓使用者練習繞車檢查並移開三輪車。",
+    "kind": "硬體與 AR",
+    "event": "Learn AR with SPECS (Round 2)",
+    "month": "2026-11",
+    "tech": [
+      "Snap SPECS",
+      "Lens Studio 5.25.0",
+      "InteractionKit 4.0",
+      "LEAF 4.0"
+    ],
+    "cover": "/images/hackathon/specs-circle-check.webp",
+    "repo": "https://github.com/GGGODLIN/specs-circle-check",
+    "video": "https://youtu.be/oDSh0mqP54c"
+  },
+  {
+    "name": "relate-chokepoint-lab",
+    "title": "Chokepoint Lab",
+    "tagline": "封鎖一條海峽，看全球航線怎麼繞",
+    "summary": "蘇伊士運河等航道封閉時，船隻可能得繞道，有些港口甚至會與原本相通的港口失去連線。使用者可在地圖上設定封鎖範圍，系統會重算航線並列出從基準港口無法抵達的港口。",
+    "kind": "資料與模擬",
+    "event": "Relate by Neo4j Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "Relate",
+      "Cypher 25",
+      "WASM",
+      "MapLibre"
+    ],
+    "cover": "/images/hackathon/relate-chokepoint-lab.webp",
+    "repo": "https://github.com/GGGODLIN/relate-chokepoint-lab",
+    "live": "https://relate-chokepoint-lab.vercel.app",
+    "video": "https://youtu.be/2VzyKLDZK9A"
+  },
+  {
+    "name": "reddit-last-spot",
+    "title": "Last Spot",
+    "tagline": "一座大家共用的停車場，今天輪到你停",
+    "summary": "在大家共用的停車場，隨手停一輛車就可能把空位切碎，讓後來的人停不進去。遊戲讓玩家選位置和方向，停好後會標出剩餘車位與被堵成死角的空格。",
+    "kind": "遊戲",
+    "event": "Reddit's Game of the Day Hackathon 2026",
+    "month": "2026-11",
+    "tech": [
+      "Devvit Web",
+      "Devvit Redis",
+      "React",
+      "Hono"
+    ],
+    "cover": "/images/hackathon/reddit-last-spot.webp",
+    "repo": "https://github.com/GGGODLIN/reddit-last-spot",
+    "video": "https://youtu.be/I_gax2vLqpI"
+  },
+  {
+    "name": "reserverail",
+    "title": "ReserveRail",
+    "tagline": "每筆付款都合規，加起來也不能動到薪水",
+    "summary": "多個付款代理共用一筆預算時，即使各筆付款都在限額內，累計仍可能超支。工具依序審核付款並產生可驗證的證明，讓查核者確認支出上限和薪資準備金門檻。",
+    "kind": "支付與鏈上",
+    "event": "zkVerify Agent Games",
+    "month": "2026-11",
+    "tech": [
+      "Circom 2.x",
+      "Groth16",
+      "zkVerify",
+      "Kurier"
+    ],
+    "cover": "/images/hackathon/reserverail.webp",
+    "repo": "https://github.com/GGGODLIN/reserverail",
+    "video": "https://youtu.be/NO--HeY-e3A",
+    "article": "/hackathon/reserverail/"
+  },
+  {
+    "name": "firebase-flow-witness",
+    "title": "FlowWitness",
+    "tagline": "畫面說已儲存，重新整理卻不見了",
+    "summary": "網頁顯示已儲存，重新整理後資料卻可能消失，單看畫面也容易把一般變動當成錯誤。它先比對畫面與頁面狀態，由裝置上的模型初篩，再把有疑慮的案例交給雲端模型診斷。",
+    "kind": "開發工具",
+    "event": "Google #BuildHybridAI 2026 Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "Firebase AI Logic Web SDK",
+      "Gemini Nano",
+      "Cloud Gemini",
+      "pixelmatch"
+    ],
+    "cover": "/images/hackathon/firebase-flow-witness.webp",
+    "repo": "https://github.com/GGGODLIN/firebase-flow-witness",
+    "live": "https://firebase-flow-witness.vercel.app",
+    "video": "https://youtu.be/2H3QmFD4D20"
+  },
+  {
+    "name": "gemma4-state-bridge",
+    "title": "StateBridge × TwinAPI",
+    "tagline": "換了函式庫，同名函式的行為悄悄變了",
+    "summary": "替換 Python 的網路請求函式庫時，同名函式可能改變重新導向或 Cookie 的處理方式。工具挑出相關的呼叫程式碼交給模型，再用本機 HTTP 測試逐步比對遷移前後的行為。",
+    "kind": "開發工具",
+    "event": "Google — The Gemma 4 Developer Agent Paper Track",
+    "month": "2026-11",
+    "tech": [
+      "Gemma 4",
+      "Python",
+      "requests",
+      "httpx"
+    ],
+    "repo": "https://github.com/GGGODLIN/gemma4-state-bridge"
+  },
+  {
+    "name": "near-afterlight",
+    "title": "Afterlight",
+    "tagline": "日照消失之後，太空站的電要先給誰",
+    "summary": "太空站失去日照後，即使電池有電，也可能因輸電通道容量不足而停電。玩家可調整電價、維修提撥與電池配置，讓居住艙和氧氣設備撐過交替的日照與陰影。",
+    "kind": "遊戲",
+    "event": "NEAR Hackathon 2026",
+    "month": "2026-11",
+    "tech": [
+      "NEAR",
+      "NEP-171",
+      "Rust",
+      "TypeScript"
+    ],
+    "cover": "/images/hackathon/near-afterlight.webp",
+    "repo": "https://github.com/GGGODLIN/near-afterlight",
+    "live": "https://near-afterlight.vercel.app"
+  },
+  {
+    "name": "near-ghost-shift",
+    "title": "GhostShift",
+    "tagline": "任務換人接手後，舊代理送來的付款不再算數",
+    "summary": "備援代理接手停滯的任務後，原代理如果恢復並送出舊結果，可能覆寫新成果或觸發重複付款。它在 NEAR 合約中為每次接手更新任務版本，拒絕舊版本送來的結果與結算回覆。",
+    "kind": "AI 代理",
+    "event": "NEAR Hackathon 2026",
+    "month": "2026-11",
+    "tech": [
+      "NEAR",
+      "near-sdk",
+      "Yield & Resume",
+      "NEAR Intents"
+    ],
+    "cover": "/images/hackathon/near-ghost-shift.webp",
+    "repo": "https://github.com/GGGODLIN/near-ghost-shift",
+    "live": "https://near-ghost-shift.vercel.app"
+  },
+  {
+    "name": "atlassian-clause-clock",
+    "title": "ClauseClock",
+    "tagline": "停機補償該賠幾分鐘，供應商各分攤多少",
+    "summary": "同一時段的多起故障可能在月結時被重複計入，讓客戶補償算得過高。工具合併重疊的故障時段、扣除排定的維護，再依供應商涉及的停機時間分攤補償。",
+    "kind": "開發工具",
+    "event": "Atlassian Codegeist 2026",
+    "month": "2026-11",
+    "tech": [
+      "Atlassian Forge",
+      "Jira Service Management",
+      "TypeScript",
+      "Teamwork Graph"
+    ],
+    "cover": "/images/hackathon/atlassian-clause-clock.webp",
+    "repo": "https://github.com/GGGODLIN/atlassian-clause-clock",
+    "live": "https://atlassian-clause-clock.vercel.app",
+    "video": "https://youtu.be/xFWynDts-Ow"
+  },
+  {
+    "name": "qnx-vss-warden",
+    "title": "VssWarden",
+    "tagline": "車上兩支程式搶同一個裝置，照優先級放行",
+    "summary": "車內不同程式如果同時對同一裝置下指令，後送出的指令可能蓋掉優先級更高的指令。它在 QNX 的車輛訊號介面檢查數值範圍、按優先級處理控制請求，並在程式離線時釋出控制權。",
+    "kind": "開發工具",
+    "event": "QNX Global Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "QNX Neutrino RTOS 8.0",
+      "COVESA VSS",
+      "C11",
+      "WASI"
+    ],
+    "cover": "/images/hackathon/qnx-vss-warden.webp",
+    "repo": "https://github.com/GGGODLIN/qnx-vss-warden"
+  },
+  {
+    "name": "vultr-chart-truth",
+    "title": "ChartTruth",
+    "tagline": "圖表畫得漂亮，數字可能加錯了",
+    "summary": "用模型把 CSV 做成圖表時，可能重複加總小計，或把不同幣別直接相加，圖表卻照常顯示。它讓模型產生轉換程式，再用獨立的規則重算分類金額，並用改過數值的資料查出寫死的結果。",
+    "kind": "資料與模擬",
+    "event": "Vultr: Agent Rush Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "Vultr Serverless Inference",
+      "Vultr Cloud Compute",
+      "Next.js",
+      "node:vm"
+    ],
+    "cover": "/images/hackathon/vultr-chart-truth.webp",
+    "repo": "https://github.com/GGGODLIN/vultr-chart-truth"
+  },
+  {
+    "name": "kiroween-signal-box",
+    "title": "Signal Box (LeverFrame)",
+    "tagline": "用鐵路號誌拉桿，演練代理之間搶資源",
+    "summary": "多個程式開發代理同時修改同一份資料庫結構時，單一路徑的測試難以發現衝突。作品用鐵路號誌拉桿模擬資源互斥，隨機測試操作順序，並重播縮短後的衝突案例。",
+    "kind": "開發工具",
+    "event": "Kiroween 2026",
+    "month": "2026-11",
+    "tech": [
+      "fast-check",
+      "MCP",
+      "Next.js",
+      "WebAudio"
+    ],
+    "repo": "https://github.com/GGGODLIN/kiroween-signal-box",
+    "live": "https://kiroween-signal-box.vercel.app"
+  },
+  {
+    "name": "paypal-credit-roll-live",
+    "title": "CreditRoll Live",
+    "tagline": "片尾名單剪掉了，欠的酬勞還在",
+    "summary": "影片重新剪輯後，被移除片尾署名的工作人員仍可能有合約款項未付。工具比對兩版片尾名單與合約，標出待付款項，並讓製片人在 PayPal 沙盒測試開票與付款。",
+    "kind": "支付與鏈上",
+    "event": "PayPal AI Hackathon 2026",
+    "month": "2026-11",
+    "tech": [
+      "PayPal Sandbox REST API",
+      "AG Studio 3.0",
+      "Next.js 16",
+      "OpenAI Responses API"
+    ],
+    "cover": "/images/hackathon/paypal-credit-roll-live.webp",
+    "repo": "https://github.com/GGGODLIN/paypal-credit-roll-live",
+    "live": "https://paypal-credit-roll-live.onrender.com",
+    "video": "https://youtu.be/cE3SuZF7sic"
+  },
+  {
+    "name": "shake-lab-specs",
+    "title": "Shake Lab",
+    "tagline": "在桌上搖三座樓塔，看阻尼器放哪裡有用",
+    "summary": "只看平面圖，很難觀察地震頻率如何放大樓塔的晃動，也不容易理解阻尼器擺放位置的影響。它用擴增實境呈現三座模型塔，讓使用者調整震動頻率並移動阻尼器，比較塔頂的擺幅。",
+    "kind": "硬體與 AR",
+    "event": "Learn AR with SPECS Hackathon",
+    "month": "2026-11",
+    "tech": [
+      "Snap SPECS",
+      "Lens Studio",
+      "CLAD",
+      "SpectaclesUIKit"
+    ],
+    "repo": "https://github.com/GGGODLIN/shake-lab-specs"
+  }
+]

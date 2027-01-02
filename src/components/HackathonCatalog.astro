@@ -1,0 +1,227 @@
+---
+import "../styles/hackathon.css";
+import works from "../data/hackathon-works.json";
+import { drawings } from "../data/hackathon-drawings";
+
+interface Work {
+  name: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  kind: string;
+  event: string;
+  month: string;
+  tech: string[];
+  cover?: string;
+  repo: string;
+  live?: string;
+  video?: string;
+  article?: string;
+}
+
+// 開頭三件挑不同領域，其餘照資料檔的順序（新的在前）
+const opening = ["row-42", "near-afterlight", "shake-lab-specs"];
+const rank = ({ name }: Work) => (opening.includes(name) ? opening.indexOf(name) : opening.length);
+const items = ([...works] as Work[]).sort((a, b) => rank(a) - rank(b));
+
+const counts = new Map<string, number>();
+for (const { kind } of items) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+const kinds = ["", ...[...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!)];
+
+const links = (work: Work) =>
+  [
+    { href: work.live, label: "網站" },
+    { href: work.video, label: "影片" },
+    { href: work.article, label: "文章" },
+    { href: work.repo, label: "原始碼" },
+  ].filter((link) => link.href);
+---
+
+<section class="catalog" aria-labelledby="catalog-heading">
+  <div class="catalog-head">
+    <h2 id="catalog-heading">Hackathon</h2>
+    <span class="catalog-total" role="status">{items.length} 件作品</span>
+    <div class="catalog-filters" hidden>
+      <div class="catalog-kinds" role="group" aria-label="作品類別">
+        {kinds.map((kind) => (
+          <button type="button" data-kind={kind} aria-pressed={kind ? "false" : "true"}>{kind || "全部"}</button>
+        ))}
+      </div>
+      <select class="catalog-select" aria-label="作品類別">
+        {kinds.map((kind) => <option value={kind}>{kind || "全部類別"}</option>)}
+      </select>
+    </div>
+  </div>
+  <svg class="catalog-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="catalog-hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="M-1 1L1 -1 M0 5L5 0 M4 6L6 4" stroke="var(--text-secondary)" stroke-width=".7" opacity=".6"></path>
+      </pattern>
+    </defs>
+  </svg>
+  <div class="catalog-grid">
+    {items.map((work, index) => (
+      <article class="catalog-work" data-kind={work.kind}>
+        <div class="catalog-plate">
+          {work.cover ? (
+            <img
+              src={work.cover}
+              alt={`${work.title} 作品畫面`}
+              width="960"
+              height="600"
+              loading={index < 3 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ) : drawings.has(work.name) ? (
+            <svg
+              class="catalog-drawing"
+              viewBox="0 0 336 210"
+              aria-hidden="true"
+              fill="none"
+              stroke="var(--text-primary)"
+              stroke-width="1.3"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              set:html={drawings.get(work.name)!()}
+            />
+          ) : (
+            <p class="catalog-note">{work.summary}</p>
+          )}
+        </div>
+        <div class="catalog-label">
+          <span class="catalog-number">{String(index + 1).padStart(2, "0")}</span>
+          <span>{work.kind}</span>
+        </div>
+        <h3 class="catalog-title">{work.title}</h3>
+        <p class="catalog-tagline">{work.tagline}</p>
+        <p class="catalog-event">{work.month} · {work.event}</p>
+        <div class="catalog-links">
+          {links(work).map(({ href, label }) => (
+            <a href={href} aria-label={`${work.title} 的${label}`}>{label}</a>
+          ))}
+        </div>
+        <p class="catalog-summary">{work.summary}</p>
+        <p class="catalog-tech">{work.tech.join(" · ")}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const catalog = document.querySelector<HTMLElement>(".catalog")!;
+  const works = [...catalog.querySelectorAll<HTMLElement>(".catalog-work")];
+
+  let visible = works;
+  const filters = catalog.querySelector<HTMLElement>(".catalog-filters");
+  if (filters) {
+    const buttons = [...filters.querySelectorAll("button")];
+    const select = filters.querySelector("select")!;
+
+    function filter(kind: string) {
+      select.value = kind;
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+      }
+      for (const work of works) {
+        work.hidden = !!kind && work.dataset.kind !== kind;
+      }
+      visible = works.filter(work => !work.hidden);
+      catalog.querySelector(".catalog-total")!.textContent = `${visible.length} 件作品`;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => filter(button.dataset.kind ?? ""));
+    }
+    select.addEventListener("change", () => filter(select.value));
+    filters.hidden = false;
+  }
+
+  const viewer = document.createElement("dialog");
+  viewer.className = "catalog-viewer";
+  viewer.setAttribute("aria-labelledby", "catalog-view-title");
+  viewer.innerHTML = `
+    <div class="catalog-controls">
+      <button type="button" class="catalog-prev">← 上一件</button>
+      <button type="button" class="catalog-next">下一件 →</button>
+      <button type="button" class="catalog-close" autofocus>關閉</button>
+    </div>
+    <div class="catalog-detail" aria-live="polite"></div>`;
+  catalog.append(viewer);
+
+  const detail = viewer.querySelector<HTMLElement>(".catalog-detail")!;
+  const prev = viewer.querySelector<HTMLButtonElement>(".catalog-prev")!;
+  const next = viewer.querySelector<HTMLButtonElement>(".catalog-next")!;
+  let current = works[0];
+
+  // 複製一份進檢視窗，原本的留在原地，關閉後焦點和捲動位置才會回到同一件
+  function show(work: HTMLElement) {
+    current = work;
+    const copy = work.cloneNode(true) as HTMLElement;
+    copy.querySelector(".catalog-open")!.remove();
+    copy.querySelector(".catalog-title")!.id = "catalog-view-title";
+    const plate = copy.querySelector(".catalog-plate")!;
+    plate.remove();
+    const img = plate.querySelector("img");
+    if (img) {
+      img.loading = "eager";
+      const original = document.createElement("a");
+      original.href = img.src;
+      original.setAttribute("aria-label", "開啟原圖");
+      original.append(img);
+      plate.prepend(original);
+    }
+
+    const caption = document.createElement("div");
+    const description = document.createElement("div");
+    copy.querySelectorAll(".catalog-summary, .catalog-tech").forEach(el => description.append(el));
+    caption.append(...copy.children);
+    // 沒有圖也沒有線稿時，預覽放的就是摘要，不重複顯示
+    detail.replaceChildren(caption, description);
+    if (!plate.querySelector(".catalog-note")) detail.prepend(plate);
+    prev.hidden = next.hidden = visible.length < 2;
+    viewer.scrollTop = 0;
+  }
+
+  function step(direction: number) {
+    const index = (visible.indexOf(current) + direction + visible.length) % visible.length;
+    if (detail.contains(document.activeElement)) {
+      (direction < 0 ? prev : next).focus();
+    }
+    show(visible[index]);
+  }
+
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  viewer.querySelector(".catalog-close")!.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", event => {
+    if (visible.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  viewer.addEventListener("close", () => {
+    // close 事件會排隊，執行前可能已經開了下一件
+    if (!viewer.open) detail.replaceChildren();
+  });
+
+  for (const work of works) {
+    const title = work.querySelector(".catalog-title")!.textContent;
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "catalog-open";
+    open.setAttribute("aria-label", `檢視作品 ${title}`);
+    open.setAttribute("aria-haspopup", "dialog");
+    open.innerHTML = `<svg viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true">
+      <path d="M2 7V2h5m4 0h5v5m0 4v5h-5m-4 0H2v-5"/>
+    </svg>`;
+    open.addEventListener("click", () => {
+      show(work);
+      viewer.showModal();
+    });
+    work.querySelector(".catalog-plate")!.append(open);
+  }
+</script>
