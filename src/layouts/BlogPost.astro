@@ -272,6 +272,8 @@ const serializedJsonLd = JSON.stringify(blogPostingJsonLd).replace(/</g, "\\u003
     </script>
     <style>
       .site-bar {
+        position: relative;
+        z-index: 1;
         border-bottom: 1px solid var(--border);
         animation: site-bar-reveal 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
@@ -285,8 +287,16 @@ const serializedJsonLd = JSON.stringify(blogPostingJsonLd).replace(/</g, "\\u003
         gap: calc(var(--baseline) * 2);
         flex-wrap: wrap;
       }
+      /* 360px 手機上，站名和整排選單用原字級會擠成兩行 */
+      @media (max-width: 389px) {
+        .site-bar-inner {
+          --text-sm: var(--text-xs);
+        }
+      }
       .brand {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        min-height: calc(var(--baseline) * 5);
         font-family: var(--font-mono);
         font-size: var(--text-sm);
         letter-spacing: 0.05em;

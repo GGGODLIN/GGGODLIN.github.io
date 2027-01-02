@@ -1,125 +1,153 @@
 ---
-import { resolveNavItemState } from "../data/nav-state";
+import { getNavigation } from "../data/nav-state";
 
-const email = "qwe70301@gmail.com";
-const pathname = Astro.url.pathname;
-const blogNav = resolveNavItemState(pathname, "blog");
-const workshopsNav = resolveNavItemState(pathname, "workshops");
-const hackathonNav = resolveNavItemState(pathname, "hackathon");
-const tierNav = resolveNavItemState(pathname, "tier");
-const dailyNav = resolveNavItemState(pathname, "daily");
-const demoNav = resolveNavItemState(pathname, "demo");
+const { primary, more, currentMore } = getNavigation(Astro.url.pathname);
 ---
 
-<nav class="site-nav">
-  <a
-    href="/"
-    aria-current={blogNav.ariaCurrent}
-    data-active={blogNav.active ? "true" : undefined}
-  >Blog</a>
-  <a
-    href="/workshops/"
-    aria-current={workshopsNav.ariaCurrent}
-    data-active={workshopsNav.active ? "true" : undefined}
-  >Workshops</a>
-  <a
-    href="/hackathon/"
-    aria-current={hackathonNav.ariaCurrent}
-    data-active={hackathonNav.active ? "true" : undefined}
-  >Hackathon</a>
-  <a
-    href="/tier/"
-    aria-current={tierNav.ariaCurrent}
-    data-active={tierNav.active ? "true" : undefined}
-  >Tier</a>
-  <a
-    href="/daily/"
-    aria-current={dailyNav.ariaCurrent}
-    data-active={dailyNav.active ? "true" : undefined}
-  >Daily</a>
-  <a
-    href="/demo/"
-    aria-current={demoNav.ariaCurrent}
-    data-active={demoNav.active ? "true" : undefined}
-  >Demo</a>
-  <a
-    href="/resume/lin-han-cheng-resume-zh.pdf"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Resume
-  </a>
-  <a href={`mailto:${email}`} aria-label="Email" class="icon-link">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-    </svg>
-  </a>
-  <a
-    href="https://github.com/gggodlin"
-    aria-label="GitHub"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="icon-link"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path
-        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-      ></path>
-      <path d="M9 18c-4.51 2-5-2-7-2"></path>
-    </svg>
-  </a>
+<nav class="site-nav" aria-label="主選單">
+  {primary.map((item) => (
+    <a
+      href={item.href}
+      aria-current={item.ariaCurrent}
+      data-active={item.active ? "true" : undefined}
+    >{item.label}</a>
+  ))}
+  <details class="more">
+    <summary
+      data-active={currentMore ? "true" : undefined}
+      aria-label={currentMore && `More（目前在 ${currentMore.label}）`}
+    >More</summary>
+    <div class="more-links">
+      {more.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.ariaCurrent}
+          data-active={item.active ? "true" : undefined}
+        >{item.label}</a>
+      ))}
+      <div class="profile-links">
+        <a
+          href="/resume/lin-han-cheng-resume-zh.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Resume</a>
+        <a href="mailto:qwe70301@gmail.com">Email</a>
+        <a href="https://github.com/gggodlin" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </details>
 </nav>
+
+<script>
+  const more = document.querySelector<HTMLDetailsElement>(".site-nav .more")!;
+  const summary = more.querySelector("summary")!;
+
+  document.addEventListener("click", (event) => {
+    if (!more.open || !(event.target instanceof Element)) return;
+    if (!more.contains(event.target)) {
+      more.open = false;
+    } else if (event.target.closest("a")) {
+      more.open = false;
+      summary.focus();
+    }
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (more.open && event.target instanceof Node && !more.contains(event.target)) {
+      more.open = false;
+    }
+  });
+
+  // 先關閉浮在搜尋區上方的選單，保留已展開的搜尋。
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !more.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    more.open = false;
+    summary.focus();
+  }, true);
+</script>
 
 <style>
   .site-nav {
     display: inline-flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--baseline) * 2);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
+    white-space: nowrap;
   }
-  .site-nav a {
+  .site-nav a,
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--baseline) * 5);
     color: var(--text-secondary);
     border: none;
     transition: color 0.15s ease;
   }
-  .site-nav a[data-active="true"] {
+  .site-nav [data-active="true"] {
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
   }
-  .site-nav a:hover {
+  .site-nav a:hover,
+  summary:hover {
     color: var(--accent);
-    border: none;
   }
-  .icon-link {
-    display: inline-flex;
-    align-items: center;
+  .site-nav :focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+  .more {
+    position: relative;
+  }
+  summary {
+    gap: var(--baseline);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-0.1em) rotate(45deg);
+  }
+  .more[open] summary::after {
+    transform: translateY(0.1em) rotate(225deg);
+  }
+  .more-links {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    right: 0;
+    min-width: calc(var(--baseline) * 21);
+    max-height: max(5rem, 100dvh - 12rem);
+    overflow-y: auto;
+    padding: var(--baseline);
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--baseline);
+    box-shadow: 0 var(--baseline) calc(var(--baseline) * 3) rgb(0 0 0 / 12%);
+  }
+  .more-links a {
+    padding-inline: calc(var(--baseline) * 1.5);
+    border-radius: calc(var(--baseline) / 2);
+  }
+  .more-links a:is(:hover, :focus-visible) {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+  }
+  .profile-links {
+    margin-top: var(--baseline);
+    padding-top: var(--baseline);
+    border-top: 1px solid var(--border);
   }
 </style>

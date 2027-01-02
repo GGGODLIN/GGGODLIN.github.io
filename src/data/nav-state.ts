@@ -1,4 +1,16 @@
-type NavSection = "blog" | "workshops" | "hackathon" | "tier" | "daily" | "demo";
+const primaryPages = [
+  { section: "blog", label: "Blog" },
+  { section: "tier", label: "Tier" },
+  { section: "workshops", label: "Workshops" },
+] as const;
+
+const morePages = [
+  { section: "daily", label: "Daily" },
+  { section: "hackathon", label: "Hackathon" },
+  { section: "demo", label: "Demo" },
+] as const;
+
+type NavPage = (typeof primaryPages | typeof morePages)[number];
 
 interface NavItemState {
   readonly active: boolean;
@@ -7,7 +19,7 @@ interface NavItemState {
 
 export function resolveNavItemState(
   pathname: string,
-  section: NavSection,
+  section: NavPage["section"],
 ): NavItemState {
   const normalized =
     pathname !== "/" && pathname.endsWith("/")
@@ -32,4 +44,18 @@ export function resolveNavItemState(
     return { active: true, ariaCurrent: undefined };
   }
   return { active: false, ariaCurrent: undefined };
+}
+
+export function getNavigation(pathname: string) {
+  const link = ({ section, label }: NavPage) => ({
+    label,
+    href: section === "blog" ? "/" : `/${section}/`,
+    ...resolveNavItemState(pathname, section),
+  });
+  const more = morePages.map(link);
+  return {
+    primary: primaryPages.map(link),
+    more,
+    currentMore: more.find((item) => item.active),
+  };
 }

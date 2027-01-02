@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { resolveNavItemState } from "../src/data/nav-state.ts";
+import { getNavigation, resolveNavItemState } from "../src/data/nav-state.ts";
 
 const navSource = readFileSync(
   new URL("../src/components/Nav.astro", import.meta.url),
@@ -58,8 +58,39 @@ test("resolveNavItemState marks exact page matches with aria-current='page' and 
   });
 });
 
-test("Nav component wires resolveNavItemState for aria-current and active styling", () => {
-  assert.match(navSource, /resolveNavItemState/);
-  assert.match(navSource, /aria-current=/);
-  assert.match(navSource, /data-active=/);
+test("only Blog, Tier and Workshops stay on the main row", () => {
+  const { primary, more } = getNavigation("/");
+  assert.deepEqual(primary.map(({ label, href }) => [label, href]), [
+    ["Blog", "/"], ["Tier", "/tier/"], ["Workshops", "/workshops/"],
+  ]);
+  assert.deepEqual(more.map(({ label, href }) => [label, href]), [
+    ["Daily", "/daily/"], ["Hackathon", "/hackathon/"], ["Demo", "/demo/"],
+  ]);
+});
+
+test("More reflects the active section while only exact links claim the current page", () => {
+  for (const { label, href } of getNavigation("/").more) {
+    const { primary, more, currentMore } = getNavigation(href);
+    assert.equal(currentMore?.label, label);
+    assert.deepEqual([...primary, ...more].filter((link) => link.ariaCurrent), [currentMore]);
+    assert.equal(currentMore?.ariaCurrent, "page");
+  }
+  const entry = getNavigation("/hackathon/reserverail/");
+  assert.equal(entry.currentMore?.label, "Hackathon");
+  assert.equal(entry.currentMore?.ariaCurrent, undefined);
+  for (const path of ["/", "/workshops/", "/tier/pr-review/", "/blog/post/", "/404", "/demo-other/"]) {
+    assert.equal(getNavigation(path).currentMore, undefined);
+  }
+});
+
+test("Nav renders a native disclosure and preserves profile destinations", () => {
+  assert.match(navSource, /getNavigation\(Astro.url.pathname\)/);
+  assert.match(navSource, /<details\b[^>]*>\s*<summary\b[^>]*data-active=\{currentMore/);
+  assert.match(navSource, /aria-current=\{item.ariaCurrent\}/);
+  assert.match(navSource, /data-active=\{item.active/);
+  for (const href of [
+    "/resume/lin-han-cheng-resume-zh.pdf", "mailto:qwe70301@gmail.com", "https://github.com/gggodlin",
+  ]) {
+    assert.ok(navSource.includes(`href="${href}"`));
+  }
 });
